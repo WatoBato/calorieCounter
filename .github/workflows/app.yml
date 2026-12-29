@@ -18,7 +18,7 @@ jobs:
   app:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 30
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     defaults:
@@ -35,21 +35,26 @@ jobs:
             -derivedDataPath build ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO > build.log 2>&1 || {
             grep -E '(error|fatal error):' build.log | sort -u | head -100; tail -5 build.log; exit 1; }
           grep -E 'warning:' build.log | grep -v 'appintents' | sort -u | head -60 || true
+      # This takes five minutes on GitHub's machines. Doing it during the build slows the build by as much.
+      - name: Boot the simulator
+        if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
+        run: xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
       - name: Test
         if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
         env:
           SKIP: ${{ !contains(github.event.head_commit.message, '[pictures]') && '-skip-testing:TareUITests/ScreenTests' || '' }}
-        timeout-minutes: 12
         run: |
-          time xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
-          (sleep 540; echo 'stopped after 9 minutes' >> test.log; pkill -INT xcodebuild) &
+          mkdir -p screens
+          (sleep 720; echo 'error: stopped after 12 minutes' >> screens/test.log; pkill -INT xcodebuild; sleep 60; pkill -KILL xcodebuild) &
           xcodebuild test-without-building -project Tare.xcodeproj -scheme Tare -destination 'platform=iOS Simulator,name=iPhone 17' \
             -derivedDataPath build -resultBundlePath tests.xcresult -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 180 $SKIP > test.log 2>&1 || failed=1
-          grep -E '(error:|Test Case.*(started|passed|failed)|Executed|stopped after)' test.log | head -60
-          mkdir -p screens && xcrun xcresulttool export attachments --path tests.xcresult --output-path screens > /dev/null || true
-          tail -c 400000 test.log > screens/test.log
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 $SKIP > screens/test.log 2>&1 || failed=1
+          grep -E '(error:|Test Case.*(passed|failed)|Executed)' screens/test.log | head -60
           exit ${failed:-0}
+      - name: Collect the pictures
+        if: ${{ !cancelled() && !contains(github.event.head_commit.message, '[build only]') }}
+        timeout-minutes: 3
+        run: xcrun xcresulttool export attachments --path tests.xcresult --output-path screens > /dev/null || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
