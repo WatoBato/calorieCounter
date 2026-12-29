@@ -54,10 +54,7 @@ public struct MealAnalyzer: Sendable {
     /// Applies the user's correction ("it was turkey, not beef", "half the rice") to an earlier answer.
     /// Servings and share eaten stay as set on `analysis`.
     public func refine(_ analysis: MealAnalysis, request: MealRequest, correction: String) async throws -> MealAnalysis {
-        let earlier = analysis.items.map { item in
-            "- \(MealAnalyzer.oneLine(item.name)): \(MealAnalyzer.whole(item.grams)) g, \(MealAnalyzer.whole(item.per100.kcal)) kcal per 100 g"
-        }.joined(separator: "\n")
-        let extraText = "\(Prompts.refineNote)\nEarlier answer, \(analysis.title):\n\(earlier)\nThe user says: \(correction)"
+        let extraText = "\(Prompts.refineNote)\n\(MealAnalyzer.describe(analysis))\nThe user says: \(correction)"
         let answer = try await estimate(request, research: analysis.research, sizes: analysis.sizes, extraText: extraText)
         guard !answer.items.isEmpty || analysis.items.isEmpty else { throw ModelError.badAnswer("The correction came back with no food.") }
         var refined = try await meal(from: answer, request: request, research: analysis.research, sizes: analysis.sizes)
@@ -70,6 +67,19 @@ public struct MealAnalyzer: Sendable {
             refined.items = MealAnalyzer.fit(refined.items, toGrams: scaleGrams)
         }
         return refined
+    }
+
+    static func describe(_ analysis: MealAnalysis) -> String {
+        let items = analysis.items.map { "- \(oneLine($0.name)): \(whole($0.grams)) g, \(whole($0.per100.kcal)) kcal per 100 g" }
+        return "Earlier answer, \(oneLine(analysis.title)):\n\(items.joined(separator: "\n"))"
+    }
+
+    /// A routine's answer to a correction. Servings and share eaten stay as the user set them.
+    static func keepServings(of earlier: MealAnalysis, in counted: MealAnalysis) -> MealAnalysis {
+        var kept = counted
+        kept.servings = earlier.servings
+        kept.shareEaten = earlier.shareEaten
+        return kept
     }
 
     /// Items that keep their name keep their id. They also keep figures from a barcode, the user or a

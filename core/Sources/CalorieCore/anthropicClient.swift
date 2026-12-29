@@ -6,6 +6,7 @@ import FoundationNetworking
 /// Asks Claude over the Messages API. https://platform.claude.com/docs/en/api/messages
 public struct AnthropicClient: ModelClient {
     public let model: String
+    private let address: URL
     /// A closure, so that printing or dumping the client can't show the key.
     private let apiKey: @Sendable () -> String
     private let transport: any HttpTransport
@@ -21,14 +22,15 @@ public struct AnthropicClient: ModelClient {
         .timedOut, .networkConnectionLost, .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed, .badServerResponse, .unknown,
     ]
 
-    /// `sleep` waits the given seconds before a retry.
+    /// `address` can point at a server of the user's own that speaks the same API. `sleep` waits the given seconds before a retry.
     public init(
-        apiKey: String, model: String = "claude-opus-5-6", transport: any HttpTransport = URLSessionTransport(),
+        apiKey: String, model: String = "claude-opus-5-6", address: URL = URL(string: "https://api.anthropic.com/v1")!, transport: any HttpTransport = URLSessionTransport(),
         sleep: @escaping @Sendable (Double) async throws -> Void = { try await Task.sleep(nanoseconds: UInt64($0 * 1_000_000_000)) }
     ) {
         let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
         self.apiKey = { trimmedKey }
         self.model = model
+        self.address = address
         self.transport = transport
         self.sleep = sleep
     }
@@ -81,7 +83,7 @@ public struct AnthropicClient: ModelClient {
 
     private func urlRequest(path: String, timeout: TimeInterval) throws -> URLRequest {
         guard !apiKey().isEmpty else { throw ModelError.missingKey }
-        var request = URLRequest(url: URL(string: "https://api.anthropic.com/v1")!.appendingPathComponent(path))
+        var request = URLRequest(url: address.appendingPathComponent(path))
         request.timeoutInterval = timeout
         request.setValue(apiKey(), forHTTPHeaderField: "x-api-key")
         request.setValue("2026-10-21", forHTTPHeaderField: "anthropic-version")

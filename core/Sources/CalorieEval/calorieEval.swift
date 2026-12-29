@@ -8,6 +8,8 @@ struct CalorieEval {
         calorieEval analyze [--photo file] [--note text] [--place text] [--dimensions text] [--grams n]
         calorieEval label --photo file
         calorieEval routinePrompt --relay url
+        calorieEval routineUpload [--photo file] [--note text]
+        calorieEval routineReply --file relayReply.json [--note text]
         calorieEval routine --relay url [--photo file] [--note text]   signIn token in RELAY_SIGN_IN, routine in ROUTINE_ID and ROUTINE_TOKEN
         calorieEval bench --manifest file --arm direct|oneLook|photo|note|place|sizes|weight --out file [--jobs n] [--limit n]
         Options for both AI commands: --model id, --effort low|medium|high
@@ -41,6 +43,15 @@ struct CalorieEval {
         case "routinePrompt":
             guard let relay = options["relay"].flatMap(URL.init) else { return print(usage) }
             print(RoutineClient.setupPrompt(relay: relay))
+        case "routineUpload":
+            let request = MealRequest(photos: try options["photo"].map { [try loadPhoto($0)] } ?? [], note: options["note"] ?? "")
+            FileHandle.standardOutput.write(try RoutineClient.upload(request))
+        case "routineReply":
+            guard let file = options["file"] else { return print(usage) }
+            let reply = try Data(contentsOf: URL(fileURLWithPath: file))
+            guard let meal = try RoutineClient.meal(from: reply, request: MealRequest(note: options["note"] ?? "")) else { return print("waiting") }
+            print("\(meal.title): \(Int(meal.total.kcal)) kcal, \(Int(meal.totalGrams)) g, range \(Int(meal.kcalRange.lowerBound)) to \(Int(meal.kcalRange.upperBound))")
+            for item in meal.items { print("  \(item.name) \(Int(item.grams)) g \(Int(item.nutrients.kcal)) kcal \(item.source)") }
         case "routine":
             let environment = ProcessInfo.processInfo.environment
             guard let relay = options["relay"].flatMap(URL.init), let signIn = environment["RELAY_SIGN_IN"],

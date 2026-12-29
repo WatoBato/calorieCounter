@@ -46,18 +46,8 @@ public struct RoutineClient: Sendable {
 
     /// Uploads the meal and starts the routine. Keep the id to collect the answer, also after a restart.
     public func start(_ request: MealRequest, correcting earlier: String? = nil) async throws -> String {
-        struct Upload: Encodable {
-            struct Task: Encodable { var instructions, meal, schema: String }
-            struct Photo: Encodable { var mediaType: String; var data: Data }
-            var task: Task
-            var photos: [Photo]
-        }
         struct Made: Decodable { var id, ticket: String }
-        let meal = [request.contextText, earlier.map { "\(Prompts.refineNote)\n\($0)" }].compactMap { $0 }.joined(separator: "\n\n")
-        let upload = Upload(
-            task: .init(instructions: Prompts.routine, meal: meal, schema: Prompts.routineSchema),
-            photos: request.photos.map { .init(mediaType: $0.mediaType.rawValue, data: $0.data) })
-        let made = try JSONDecoder().decode(Made.self, from: await askRelay("POST", "meals", body: JSONEncoder().encode(upload)))
+        let made = try JSONDecoder().decode(Made.self, from: await askRelay("POST", "meals", body: Self.upload(request, correcting: earlier)))
         do { try await fire("meal \(made.id) ticket \(made.ticket)") } catch {
             _ = try? await askRelay("DELETE", "meals/\(made.id)")
             throw error
@@ -67,10 +57,28 @@ public struct RoutineClient: Sendable {
 
     /// The finished meal, or nil while the routine still works. Throws `badAnswer` when the relay no longer has it.
     public func collect(_ id: String, request: MealRequest) async throws -> MealAnalysis? {
+        try Self.meal(from: await askRelay("GET", "meals/\(id)"), request: request, database: database)
+    }
+
+    /// What the relay stores for the routine.
+    public static func upload(_ request: MealRequest, correcting earlier: String? = nil) throws -> Data {
+        struct Upload: Encodable {
+            struct Task: Encodable { var instructions, meal, schema: String }
+            struct Photo: Encodable { var mediaType: String; var data: Data }
+            var task: Task
+            var photos: [Photo]
+        }
+        let meal = [request.contextText, earlier.map { "\(Prompts.refineNote)\n\($0)" }].compactMap { $0 }.joined(separator: "\n\n")
+        return try JSONEncoder().encode(Upload(
+            task: .init(instructions: Prompts.routine, meal: meal, schema: Prompts.routineSchema),
+            photos: request.photos.map { .init(mediaType: $0.mediaType.rawValue, data: $0.data) }))
+    }
+
+    /// Reads the relay's reply. Nil while the routine still works.
+    public static func meal(from reply: Data, request: MealRequest, database: FoodDatabase = .bundled) throws -> MealAnalysis? {
         struct Status: Decodable { var state: String; var answer: RoutineAnswer? }
-        let data = try await askRelay("GET", "meals/\(id)")
         let status: Status
-        do { status = try JSONDecoder().decode(Status.self, from: data) } catch { throw ModelError.badAnswer("routine: \(error)") }
+        do { status = try JSONDecoder().decode(Status.self, from: reply) } catch { throw ModelError.badAnswer("routine: \(error)") }
         guard status.state == "done" else { return nil }
         guard let answer = status.answer else { throw ModelError.badAnswer("routine: empty") }
         return MealAnalyzer(client: NoModel(), database: database).meal(fromRoutine: answer, request: request)

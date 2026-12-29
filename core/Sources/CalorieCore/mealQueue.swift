@@ -6,12 +6,26 @@ public struct QueuedMeal: Codable, Equatable, Sendable, Identifiable {
     public let request: MealRequest
     /// When the user logged it. The meal belongs to this day, however late it is counted.
     public let loggedAt: Date
+    /// Set when the user corrects a meal that was already counted. It keeps its id.
+    public var modifies: Modification?
     /// The meal's id on the relay, once a routine is working on it.
     public internal(set) var relayId: String?
+    public internal(set) var startedAt: Date?
     /// Tries that failed for a reason that may pass, such as no network.
     public internal(set) var failedTries = 0
     /// Set when waiting won't help and the user has to act. Text for the user.
     public internal(set) var problem: String?
+}
+
+/// A correction in the user's words: "it was turkey", "half the rice".
+public struct Modification: Codable, Equatable, Sendable {
+    public var meal: MealAnalysis
+    public var words: String
+
+    public init(meal: MealAnalysis, words: String) {
+        self.meal = meal
+        self.words = words
+    }
 }
 
 /// Meals waiting to be counted. Holds them through usage limits, and says when to try again.
@@ -31,8 +45,9 @@ public struct MealQueue: Codable, Equatable, Sendable {
     public init() {}
 
     @discardableResult
-    public mutating func add(_ request: MealRequest, at date: Date, id: UUID = UUID()) -> QueuedMeal {
-        let meal = QueuedMeal(id: id, request: request, loggedAt: date)
+    public mutating func add(_ request: MealRequest, at date: Date, id: UUID = UUID(), modifies: Modification? = nil) -> QueuedMeal {
+        meals.removeAll { $0.id == id }
+        let meal = QueuedMeal(id: id, request: request, loggedAt: date, modifies: modifies)
         meals.append(meal)
         return meal
     }
@@ -40,13 +55,18 @@ public struct MealQueue: Codable, Equatable, Sendable {
     /// The meal to count now: the oldest that waits for nothing. Nil during a pause.
     public func next(at now: Date) -> QueuedMeal? {
         if let pausedUntil, now < pausedUntil { return nil }
-        return meals.first { $0.problem == nil }
+        return meals.first { $0.problem == nil && $0.relayId == nil }
     }
 
-    /// Call when a routine has started on a meal, or with nil when it has to start again.
-    public mutating func setRelayId(_ relayId: String?, for id: UUID) {
-        guard let index = meals.firstIndex(where: { $0.id == id }) else { return }
+    /// Meals a routine has in hand. A limit on new ones does not stop their answers.
+    public var inHand: [QueuedMeal] { meals.filter { $0.problem == nil && $0.relayId != nil } }
+
+    /// Call when a routine has started on a meal.
+    public mutating func start(_ id: UUID, relayId: String, at now: Date) {
+        guard let index = meals.firstIndex(where: { $0.id == id }), meals[index].relayId == nil else { return }
         meals[index].relayId = relayId
+        meals[index].startedAt = now
+        endPause()
     }
 
     /// Call when a meal was counted, or when the user deletes it.
@@ -58,6 +78,13 @@ public struct MealQueue: Codable, Equatable, Sendable {
     /// Call when counting a meal failed. With `waitsForReset` off, a limit is a problem for the user to solve.
     public mutating func fail(_ id: UUID, with error: any Error, at now: Date, waitsForReset: Bool = true) {
         guard let index = meals.firstIndex(where: { $0.id == id }) else { return }
+        // A lost connection while a routine works is no failure of the meal: its answer waits on the relay.
+        if meals[index].relayId != nil {
+            switch error as? ModelError {
+            case .network, .overloaded, .rateLimited: return
+            default: (meals[index].relayId, meals[index].startedAt) = (nil, nil)
+            }
+        }
         switch error as? ModelError {
         case .rateLimited(let retryAfter):
             guard waitsForReset else {
@@ -92,6 +119,7 @@ public struct MealQueue: Codable, Equatable, Sendable {
     public mutating func retryAll() {
         endPause()
         for index in meals.indices {
+            guard meals[index].problem != nil else { continue }
             meals[index].problem = nil
             meals[index].failedTries = 0
         }
