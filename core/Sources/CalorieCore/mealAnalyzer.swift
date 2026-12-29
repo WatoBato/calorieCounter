@@ -3,38 +3,38 @@ import Foundation
 /// Turns photos and notes into a meal with sourced nutrition.
 ///
 /// 1. When the user names a place or brand, in its own field or in the note, look it up on the web.
-/// 2. Ask the model what the foods are and how much there is of each.
-/// 3. Match each food to USDA data here, in code. The model's own figures serve as a check on the
-///    match, and stand in when nothing matches. All sums are done in code, never by the model.
+/// 2. Measure the food: real sizes first, volume worked out in code.
+/// 3. Ask the model what the foods are and how much there is of each.
+/// 4. Match each food to a USDA row. The model picks from a short list; code drops a pick whose
+///    figures are far off. Where nothing fits, the model's own figures stand in.
+/// Code does all the sums.
 public struct MealAnalyzer: Sendable {
     public var client: any ModelClient
     public var database: FoodDatabase
     public var effort: ModelRequest.Effort
-    public var matching: Matching
-
+    /// Uses USDA figures where a row fits. Off, the model's own figures stand.
+    public var matchesFoodTable: Bool
     /// Works out real sizes in a step of its own before judging weight.
     public var measuresFirst: Bool
     /// Off keeps the app from searching the web.
     public var looksUpPlaces: Bool
 
-    public enum Matching: String, Sendable { case none, numbers, model }
-
     public init(
-        client: any ModelClient, database: FoodDatabase = .bundled, effort: ModelRequest.Effort = .medium, matching: Matching = .model,
-        measuresFirst: Bool = false, looksUpPlaces: Bool = true
+        client: any ModelClient, database: FoodDatabase = .bundled, effort: ModelRequest.Effort = .medium,
+        matchesFoodTable: Bool = true, measuresFirst: Bool = true, looksUpPlaces: Bool = true
     ) {
         self.client = client
         self.database = database
         self.effort = effort
-        self.matching = matching
+        self.matchesFoodTable = matchesFoodTable
         self.measuresFirst = measuresFirst
         self.looksUpPlaces = looksUpPlaces
     }
 
     public func analyze(_ request: MealRequest) async throws -> MealAnalysis {
         async let research = research(request)
-        async let sizes = measuresFirst && !request.photos.isEmpty ? measure(request) : ""
-        return try await estimate(request, research: research, extraText: sizes)
+        async let sizes = measuresFirst && !request.photos.isEmpty ? measure(request) : nil
+        return try await estimate(request, research: research, sizes: sizes, extraText: "")
     }
 
     /// Applies the user's correction ("it was turkey, not beef", "half the rice") to an earlier answer.
@@ -43,7 +43,7 @@ public struct MealAnalyzer: Sendable {
             "- \(item.name): \(Int(item.grams.rounded())) g, \(Int(item.per100.kcal.rounded())) kcal per 100 g"
         }.joined(separator: "\n")
         let extraText = "\(Prompts.refineNote)\nEarlier answer, \(analysis.title):\n\(earlier)\nThe user says: \(correction)"
-        var refined = try await estimate(request, research: analysis.research, extraText: extraText)
+        var refined = try await estimate(request, research: analysis.research, sizes: analysis.sizes, extraText: extraText)
         refined.servings = analysis.servings
         return refined
     }
@@ -74,11 +74,14 @@ public struct MealAnalyzer: Sendable {
         return found?.isEmpty == false ? found : nil
     }
 
-    /// Sizes and volumes as text for the estimate step. The volumes are worked out here, not by the model.
-    private func measure(_ request: MealRequest) async throws -> String {
+    private func measure(_ request: MealRequest) async throws -> MeasuredScene? {
         let reply = try await client.answer(ModelRequest(
             system: Prompts.measure, userText: request.contextText, photos: request.photos, schemaJson: Prompts.measureSchema, effort: effort))
-        guard let scene = try? JSONDecoder().decode(MeasuredScene.self, from: reply.json), !scene.foods.isEmpty else { return "" }
+        guard let scene = try? JSONDecoder().decode(MeasuredScene.self, from: reply.json), !scene.foods.isEmpty else { return nil }
+        return scene
+    }
+
+    private func text(for scene: MeasuredScene) -> String {
         func short(_ value: Double) -> String { String(format: "%.1f", value) }
         let foods = scene.foods.map { food in
             "- \(food.name): \(short(food.lengthCm)) x \(short(food.widthCm)) cm, \(short(food.heightCm)) cm high, about \(Int(food.volumeMl.rounded())) ml of food"
@@ -87,12 +90,13 @@ public struct MealAnalyzer: Sendable {
         return "Sizes measured from the photo in an earlier step (take these as the scale; correct one only if the photo plainly shows it is wrong). \(vessel)\n\(foods)"
     }
 
-    private func estimate(_ request: MealRequest, research: Research?, extraText: String) async throws -> MealAnalysis {
+    private func estimate(_ request: MealRequest, research: Research?, sizes: MeasuredScene?, extraText: String) async throws -> MealAnalysis {
         var text = request.contextText
         if let research {
             text += "\n\nResearch on the place\(research.isConfirmed ? "" : " (not confirmed)"): \(research.summary)\n"
             text += research.facts.map { "- \($0.text) [\($0.url)]" }.joined(separator: "\n")
         }
+        if let sizes { text += "\n\n\(self.text(for: sizes))" }
         if !extraText.isEmpty { text += "\n\n\(extraText)" }
         let reply = try await client.answer(ModelRequest(
             system: Prompts.estimate, userText: text, photos: request.photos, schemaJson: Prompts.estimateSchema, effort: effort))
@@ -101,12 +105,12 @@ public struct MealAnalyzer: Sendable {
             throw ModelError.badAnswer("estimate: \(error)")
         }
         let answerItems = answer.items.filter { $0.grams > 0 }
-        let rows = try await matchRows(answerItems)
+        let rows = matchesFoodTable ? try await pickRows(answerItems) : answerItems.map { _ in nil }
         var items = zip(answerItems, rows).map { item(from: $0, row: $1, research: research) }
         if let knownGrams = request.knownGrams, knownGrams > 0 { items = MealAnalyzer.fit(items, toGrams: knownGrams) }
         return MealAnalysis(
             title: answer.title, items: items, shareEaten: min(1, max(0, request.shareEaten)),
-            confidence: min(1, max(0, answer.confidence)), question: answer.question, research: research,
+            confidence: min(1, max(0, answer.confidence)), question: answer.question, research: research, sizes: sizes,
             kind: HealthScore.Kind(rawValue: answer.kind) ?? .food, plantShare: min(1, max(0, answer.plantShare)))
     }
 
@@ -125,14 +129,6 @@ public struct MealAnalyzer: Sendable {
     }
 
     /// Finds a USDA row for each food, or nil where none fits.
-    private func matchRows(_ items: [EstimateAnswer.Item]) async throws -> [Food?] {
-        switch matching {
-        case .none: return items.map { _ in nil }
-        case .numbers: return items.map { bestMatch(query: $0.usdaQuery, own: $0.per100.nutrients) }
-        case .model: return try await pickRows(items)
-        }
-    }
-
     private func pickRows(_ items: [EstimateAnswer.Item]) async throws -> [Food?] {
         let candidates = items.map { database.search($0.usdaQuery, limit: 12) }
         guard candidates.contains(where: { !$0.isEmpty }) else { return items.map { _ in nil } }
@@ -189,17 +185,6 @@ public struct MealAnalyzer: Sendable {
         return (values, .published(url: url))
     }
 
-    /// The USDA row that fits the search phrase and roughly agrees with the model's own figures.
-    /// A row that disagrees is likely the wrong food or the wrong state (raw, dry), so it is dropped.
-    func bestMatch(query: String, own: Nutrients) -> Food? {
-        let hits = database.rankedSearch(query, limit: 12)
-        let scored = hits.compactMap { hit -> (food: Food, score: Double)? in
-            let gap = MealAnalyzer.distance(hit.food.per100, own)
-            return gap <= 1 ? (hit.food, hit.score - 0.5 * gap) : nil
-        }
-        return scored.max { $0.score < $1.score }?.food
-    }
-
     /// 0 for the same make-up; above 1 means too far apart to be the same food.
     static func distance(_ row: Nutrients, _ own: Nutrients) -> Double {
         let energyGap = abs(row.kcal - own.kcal) / max(25, 0.3 * own.kcal)
@@ -207,16 +192,6 @@ public struct MealAnalyzer: Sendable {
             / max(60, 0.7 * own.kcal)
         return max(energyGap, macroGap)
     }
-}
-
-struct MeasuredScene: Decodable {
-    struct MeasuredFood: Decodable {
-        var name: String
-        var lengthCm, widthCm, heightCm, fillShare: Double
-        var volumeMl: Double { max(0, lengthCm * widthCm * heightCm * min(1, max(0, fillShare))) }
-    }
-    var vesselWidthCm: Double?
-    var foods: [MeasuredFood]
 }
 
 struct RowAnswer: Decodable {

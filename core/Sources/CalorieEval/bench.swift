@@ -5,7 +5,9 @@ import Foundation
 enum Arm: String, CaseIterable {
     /// Photo only, one plain question, no USDA match: what a thin wrapper around an AI would do.
     case direct
-    /// Photo only, full pipeline.
+    /// Photo only, full analyzer without the measuring step.
+    case oneLook
+    /// Photo only, full analyzer.
     case photo
     /// Photo plus the note in the manifest, web look-ups off.
     case note
@@ -29,6 +31,9 @@ struct BenchCase: Decodable, Sendable {
     var truth: Truth?
     var kcal, grams, protein, carbs, fat: Double?
     var note, dimensions: String?
+    var ingredients: [Ingredient]?
+
+    struct Ingredient: Decodable, Sendable { var name: String }
 
     var target: Truth {
         truth ?? Truth(kcal: kcal ?? 0, protein: protein ?? 0, carbs: carbs ?? 0, fat: fat ?? 0, grams: grams)
@@ -42,6 +47,7 @@ struct BenchRow: Encodable {
     var low, high, confidence: Double?
     var error: String?
     var seconds: Double
+    var ingredientCount: Int?
     var analysis: MealAnalysis?
 }
 
@@ -57,9 +63,9 @@ func loadPhoto(_ path: String) throws -> MealPhoto {
     return MealPhoto(data: try Data(contentsOf: URL(fileURLWithPath: path)), mediaType: type)
 }
 
-func runCase(_ item: BenchCase, arm: Arm, imageFolder: String, client: any ModelClient, effort: ModelRequest.Effort, matching: MealAnalyzer.Matching, measuresFirst: Bool) async -> BenchRow {
+func runCase(_ item: BenchCase, arm: Arm, imageFolder: String, client: any ModelClient, effort: ModelRequest.Effort) async -> BenchRow {
     let start = Date()
-    var row = BenchRow(id: item.id, arm: arm.rawValue, truth: item.target, seconds: 0)
+    var row = BenchRow(id: item.id, arm: arm.rawValue, truth: item.target, seconds: 0, ingredientCount: item.ingredients?.count)
     do {
         let name = item.image ?? item.localImage ?? ""
         let photo = try loadPhoto(name.hasPrefix("/") ? name : imageFolder + "/" + name)
@@ -75,7 +81,7 @@ func runCase(_ item: BenchCase, arm: Arm, imageFolder: String, client: any Model
             if arm == .note || arm == .place { request.note = item.note ?? "" }
             if arm == .sizes { request.dimensions = item.dimensions ?? "" }
             if arm == .weight { request.knownGrams = item.target.grams }
-            let analysis = try await MealAnalyzer(client: client, effort: effort, matching: matching, measuresFirst: measuresFirst, looksUpPlaces: arm == .place).analyze(request)
+            let analysis = try await MealAnalyzer(client: client, effort: effort, measuresFirst: arm != .oneLook, looksUpPlaces: arm == .place).analyze(request)
             let total = analysis.total
             row.estimate = Truth(kcal: total.kcal, protein: total.protein, carbs: total.carbs, fat: total.fat, grams: analysis.totalGrams)
             row.low = analysis.kcalRange.lowerBound
@@ -89,7 +95,7 @@ func runCase(_ item: BenchCase, arm: Arm, imageFolder: String, client: any Model
 }
 
 /// Runs every case not yet in the output file, so a stopped run can be picked up again.
-func runBench(manifest: String, arm: Arm, output: String, jobs: Int, limit: Int?, client: any ModelClient, effort: ModelRequest.Effort, matching: MealAnalyzer.Matching, measuresFirst: Bool) async throws {
+func runBench(manifest: String, arm: Arm, output: String, jobs: Int, limit: Int?, client: any ModelClient, effort: ModelRequest.Effort) async throws {
     let data = try Data(contentsOf: URL(fileURLWithPath: manifest))
     var cases = try JSONDecoder().decode([BenchCase].self, from: data)
     if let limit { cases = Array(cases.prefix(limit)) }
@@ -109,7 +115,7 @@ func runBench(manifest: String, arm: Arm, output: String, jobs: Int, limit: Int?
             guard next < waiting.count else { return }
             let item = waiting[next]
             next += 1
-            group.addTask { await runCase(item, arm: arm, imageFolder: folder, client: client, effort: effort, matching: matching, measuresFirst: measuresFirst) }
+            group.addTask { await runCase(item, arm: arm, imageFolder: folder, client: client, effort: effort) }
         }
         for _ in 0..<jobs { addOne() }
         var finished = 0

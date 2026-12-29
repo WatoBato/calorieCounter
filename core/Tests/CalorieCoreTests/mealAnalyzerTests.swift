@@ -71,7 +71,7 @@ private func meal(_ items: String...) -> String {
 
 @Test func scaleWeightIsMetExactlyAndSharesAreKept() async throws {
     let model = ScriptedModel([.estimate: meal(item("A", grams: 100, kcal: 100), item("B", grams: 300, kcal: 200))])
-    let analysis = try await MealAnalyzer(client: model, matching: .none, measuresFirst: false)
+    let analysis = try await MealAnalyzer(client: model, matchesFoodTable: false, measuresFirst: false)
         .analyze(MealRequest(photos: [photo], knownGrams: 200))
     #expect(analysis.items.map(\.grams) == [50, 150])
     #expect(analysis.total.kcal == 350)  // 50 g x 1 + 150 g x 2
@@ -84,7 +84,7 @@ private func meal(_ items: String...) -> String {
             """,
         .estimate: meal(item("Tofu", grams: 80, kcal: 100)),
     ])
-    _ = try await MealAnalyzer(client: model, matching: .none, measuresFirst: true).analyze(MealRequest(photos: [photo]))
+    _ = try await MealAnalyzer(client: model, matchesFoodTable: false, measuresFirst: true).analyze(MealRequest(photos: [photo]))
     let text = await model.text(of: .estimate)
     #expect(text.contains("about 80 ml of food"))  // 10 x 5 x 2 x 0.8
     #expect(text.contains("20.0 cm wide"))
@@ -96,7 +96,7 @@ private func meal(_ items: String...) -> String {
         .research: #"{"isConfirmed":true,"summary":"s","facts":[{"text":"Soup is 300 kcal a bowl","url":"https://deli.example.com/menu"},{"text":"bad","url":"javascript:x"}]}"#,
         .estimate: meal(item("Soup", grams: 400, kcal: 60, publishedKcal: "300", url: #""https://deli.example.com/menu""#)),
     ])
-    let analysis = try await MealAnalyzer(client: model, matching: .none, measuresFirst: false).analyze(MealRequest(note: "soup from Corner Deli"))
+    let analysis = try await MealAnalyzer(client: model, matchesFoodTable: false, measuresFirst: false).analyze(MealRequest(note: "soup from Corner Deli"))
     #expect(await model.text(of: .research).contains("Corner Deli, Oakland"))
     #expect(analysis.research?.facts.count == 1)
     #expect(analysis.items[0].source == .published(url: "https://deli.example.com/menu"))
@@ -105,16 +105,16 @@ private func meal(_ items: String...) -> String {
 
 @Test func publishedFiguresNeedAPageThatWasRead() async throws {
     let model = ScriptedModel([.estimate: meal(item("Soup", grams: 400, kcal: 60, publishedKcal: "300", url: #""https://made.example.com/up""#))])
-    let analysis = try await MealAnalyzer(client: model, matching: .none, measuresFirst: false).analyze(MealRequest(photos: [photo]))
+    let analysis = try await MealAnalyzer(client: model, matchesFoodTable: false, measuresFirst: false).analyze(MealRequest(photos: [photo]))
     #expect(analysis.items[0].source == .modelEstimate)
 }
 
 @Test func noPlaceAndLookupsOffMeanNoSearch() async throws {
     let homeMade = ScriptedModel([.findPlace: #"{"place":null}"#, .estimate: meal(item("Soup", grams: 400, kcal: 60))])
-    let first = try await MealAnalyzer(client: homeMade, matching: .none, measuresFirst: false).analyze(MealRequest(note: "home made soup"))
+    let first = try await MealAnalyzer(client: homeMade, matchesFoodTable: false, measuresFirst: false).analyze(MealRequest(note: "home made soup"))
     #expect(first.research == nil)
     let off = ScriptedModel([.estimate: meal(item("Soup", grams: 400, kcal: 60))])
-    _ = try await MealAnalyzer(client: off, matching: .none, measuresFirst: false, looksUpPlaces: false)
+    _ = try await MealAnalyzer(client: off, matchesFoodTable: false, measuresFirst: false, looksUpPlaces: false)
         .analyze(MealRequest(note: "soup", place: "Corner Deli"))
     #expect(await off.steps() == [.estimate])
 }
@@ -126,7 +126,7 @@ private func meal(_ items: String...) -> String {
         items: [MealItem(name: "White rice", grams: 120, gramsLow: 100, gramsHigh: 140, per100: Nutrients(kcal: 130, protein: 3, carbs: 28, fat: 0), source: .modelEstimate)],
         confidence: 0.6)
     earlier.servings = 2
-    let refined = try await MealAnalyzer(client: model, matching: .none, measuresFirst: false)
+    let refined = try await MealAnalyzer(client: model, matchesFoodTable: false, measuresFirst: false)
         .refine(earlier, request: MealRequest(photos: [photo]), correction: "It was brown rice and I left half")
     let text = await model.text(of: .estimate)
     #expect(text.contains("White rice: 120 g") && text.contains("It was brown rice and I left half"))
@@ -139,13 +139,15 @@ private func meal(_ items: String...) -> String {
             name: "", grams: 100, gramsLow: low, gramsHigh: high, per100: Nutrients(kcal: 200, protein: 0, carbs: 50, fat: 0), source: .modelEstimate)],
             confidence: 1)
     }
-    #expect(analysis(low: 80, high: 130).kcalRange == 160...260)
+    // 20 g under and 30 g over at 2 kcal/g, widened 1.8 times: 200 - 72 and 200 + 108.
+    #expect(abs(analysis(low: 80, high: 130).kcalRange.lowerBound - 128) < 0.001)
+    #expect(abs(analysis(low: 80, high: 130).kcalRange.upperBound - 308) < 0.001)
     #expect(analysis(low: 100, high: 100).kcalRange == 200...200)
 }
 
 @Test func shareEatenScalesTheTotal() async throws {
     let model = ScriptedModel([.estimate: meal(item("Pizza", grams: 200, kcal: 250))])
-    let analysis = try await MealAnalyzer(client: model, matching: .none, measuresFirst: false)
+    let analysis = try await MealAnalyzer(client: model, matchesFoodTable: false, measuresFirst: false)
         .analyze(MealRequest(photos: [photo], shareEaten: 0.5))
     #expect(analysis.total.kcal == 250)
     #expect(analysis.totalGrams == 100)

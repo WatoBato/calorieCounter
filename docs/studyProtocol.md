@@ -25,9 +25,10 @@ We do not start from a claim that it is accurate. The study reports what we meas
 ## Arms on the test set
 
 1. **direct**: the photo and one plain question to the same model. This is what a thin wrapper would do.
-2. **photo**: the photo through the full analyzer.
-3. **sizes**: photo plus plate width and food height, taken from the depth camera the way a phone could. If the sizes prove too noisy on training dishes, we drop this arm and say so.
-4. **weight**: photo plus the total weight of the food, as from a kitchen scale.
+2. **oneLook**: the photo through the analyzer without its measuring step.
+3. **photo**: the photo through the full analyzer.
+4. **sizes**: photo plus plate width, food area, height and volume, taken from the depth camera the way a phone could (`tools/measureDepth.py`). It never reads a label.
+5. **weight**: photo plus the total weight of the food, as from a kitchen scale.
 
 Each dish runs once per arm. We never rerun a dish because the answer looks wrong. A failed call is retried by the client as in the app; if it still fails it counts as a failure and we report it.
 
@@ -54,4 +55,12 @@ Each dish runs once per arm. We never rerun a dish because the answer looks wron
 
 ## Changes
 
-1. Before any test run: added the Tune set. Forty dishes were too few to tell versions apart.
+All of these came before any test run.
+
+1. Added the Tune set. Forty dishes were too few to tell versions apart.
+2. Added a measuring step to the analyzer. On the Tune set it cut calorie error from about 36% to about 29%. Added the **oneLook** arm so that the test set can confirm or refute that gain.
+3. Dropped two ideas that did not help on the Tune set: higher model effort (35%) and averaging three runs (29%, the same as one).
+4. The model's own ranges held the truth 50% to 57% of the time on the Tune set, so the app now widens them 1.8 times. The factor was chosen to reach 80% there.
+5. The sizes arm passed its check on training dishes: camera volume ranks true weight at 0.83 (185 dishes).
+6. Checked the measuring step against the depth camera on the Tune set. Its plate widths are right (median 0.99 of the true width, 80% between 0.93 and 1.15), but its volumes run small (median 0.78). We left this alone rather than fit a correction to one camera rig.
+7. Froze the engine in the commit that adds this line. The test run uses that commit.

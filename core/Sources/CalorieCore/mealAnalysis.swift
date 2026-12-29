@@ -69,6 +69,19 @@ public struct Research: Codable, Equatable, Sendable {
     }
 }
 
+/// Real sizes read from the photo before weights are judged.
+public struct MeasuredScene: Codable, Equatable, Sendable {
+    public struct MeasuredFood: Codable, Equatable, Sendable {
+        public var name: String
+        public var lengthCm, widthCm, heightCm: Double
+        /// Share of the length x width x height box that is food.
+        public var fillShare: Double
+        public var volumeMl: Double { max(0, lengthCm * widthCm * heightCm * min(1, max(0, fillShare))) }
+    }
+    public var vesselWidthCm: Double?
+    public var foods: [MeasuredFood]
+}
+
 public struct MealAnalysis: Codable, Equatable, Sendable {
     public var title: String
     public var items: [MealItem]
@@ -80,13 +93,15 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
     /// The one question whose answer would narrow the range the most, if any.
     public var question: String?
     public var research: Research?
+    public var sizes: MeasuredScene?
     public var kind: HealthScore.Kind
     /// Share of the weight that is vegetables, fruit, beans or whole grains.
     public var plantShare: Double?
 
     public init(
         title: String, items: [MealItem], servings: Double = 1, shareEaten: Double = 1, confidence: Double,
-        question: String? = nil, research: Research? = nil, kind: HealthScore.Kind = .food, plantShare: Double? = nil
+        question: String? = nil, research: Research? = nil, sizes: MeasuredScene? = nil, kind: HealthScore.Kind = .food,
+        plantShare: Double? = nil
     ) {
         self.title = title
         self.items = items
@@ -95,6 +110,7 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
         self.confidence = confidence
         self.question = question
         self.research = research
+        self.sizes = sizes
         self.kind = kind
         self.plantShare = plantShare
     }
@@ -110,14 +126,19 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
 
     public var totalGrams: Double { items.reduce(0) { $0 + $1.grams } * servings * shareEaten }
 
+    static let rangeWidening = 1.8
+
     /// Likely calorie range. Item errors partly cancel out, so half of each spread is added in
     /// quadrature and half in line, the middle ground between unrelated and fully linked errors.
+    ///
+    /// The model's own spreads are too narrow: on 120 tuning dishes they held the truth only about
+    /// half the time. `rangeWidening` brings that to about 80%.
     public var kcalRange: ClosedRange<Double> {
         func spread(_ width: (MealItem) -> Double) -> Double {
             let widths = items.map { max(0, width($0)) * $0.per100.kcal / 100 }
             let linked = widths.reduce(0, +)
             let unrelated = widths.reduce(0) { $0 + $1 * $1 }.squareRoot()
-            return (linked + unrelated) / 2 * servings * shareEaten
+            return Self.rangeWidening * (linked + unrelated) / 2 * servings * shareEaten
         }
         let middle = total.kcal
         return max(0, middle - spread { $0.grams - $0.gramsLow })...(middle + spread { $0.gramsHigh - $0.grams })
