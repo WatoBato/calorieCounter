@@ -4,7 +4,9 @@ An open-source iOS calorie tracker that shows its working. Take a photo, add wha
 
 "Tare" is a working name, after the zero button on a kitchen scale.
 
-**State:** the engine in `core/` and the relay work and have tests. The app is being built.
+![Today, the camera, a counted meal, its label, and the week](docs/figures/app.png)
+
+**State:** the app builds and its tests pass on the iOS simulator. It has not run on a real iPhone yet, and a Claude routine has not been tried from the app. There is no App Store version.
 
 ## What it does differently
 
@@ -14,6 +16,18 @@ An open-source iOS calorie tracker that shows its working. Take a photo, add wha
 - **It shows its doubt.** Every estimate comes with a range.
 
 How close does it get? From a photo alone, about 25% off on average. With a kitchen scale, 16%. For chain food with the item and place named, under 4%, since it finds the published figures. See [the study](docs/study.md), limits and all.
+
+## Build the app
+
+You need a Mac with Xcode 26. Open `app/Tare.xcodeproj`. To run it on your own iPhone, first put your values in `app/Config/Local.xcconfig`, which git ignores:
+
+```
+DEVELOPMENT_TEAM = your team id
+BUNDLE_ID = your.own.id
+RELAY_URL = https:/$()/your-relay.example.com
+```
+
+The relay is only for the Claude routine. With an API key, leave that line out. Then open You, AI Provider.
 
 ## Try the engine
 
@@ -40,6 +54,7 @@ print(meal.total.kcal, meal.kcalRange)
 
 | Path | What |
 | --- | --- |
+| `app/` | The iOS app and its widgets, in SwiftUI |
 | `core/` | Swift package: analyzer, food data, barcodes, label, goals, streaks, exercise, progress |
 | `relay/` | Go server that passes a photo to a Claude routine and the answer back |
 | `docs/` | Plan, study rules, study |

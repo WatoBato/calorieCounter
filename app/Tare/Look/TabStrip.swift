@@ -53,12 +53,18 @@ struct PlusButton: View {
             .scaleEffect(isPressed ? 0.92 : 1)
             .contentShape(.circle)
             .animation(.snappy(duration: 0.2), value: isPressed)
+            // One gesture for both: with SwiftUI's own two, a hold also counted as a tap, or a tap as nothing.
             .gesture(
-                LongPressGesture(minimumDuration: 0.35, maximumDistance: 30)
-                    .updating($isPressed) { pressing, isPressed, _ in isPressed = pressing }
-                    .onEnded { _ in model.showsMenu = true }
-                    // Without this, letting go after a hold would count as a tap too.
-                    .exclusively(before: TapGesture().onEnded { model.cover = .camera(.photo) }))
+                DragGesture(minimumDistance: 0)
+                    .updating($isPressed) { _, isPressed, _ in isPressed = true }
+                    .onEnded { touch in
+                        let moved = max(abs(touch.translation.width), abs(touch.translation.height))
+                        if !model.showsMenu, moved < 30 { model.cover = .camera(.photo) }
+                    })
+            .task(id: isPressed) {
+                guard isPressed, (try? await Task.sleep(for: .milliseconds(350))) != nil else { return }
+                model.showsMenu = true
+            }
             .sensoryFeedback(.impact, trigger: model.showsMenu) { _, isOpen in isOpen }
             .accessibilityIdentifier("plus")
     }

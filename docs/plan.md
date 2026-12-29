@@ -19,8 +19,8 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 | 2. Engine in `core/`, with tests | Done |
 | 3. Accuracy study, rules fixed in advance | Done, see [study.md](study.md) |
 | 4. Screen designs | Approved |
-| 5. SwiftUI app | In progress |
-| 6. Simulator tests on GitHub Actions, within 190 minutes | In progress |
+| 5. SwiftUI app | Built. Not yet run on a real iPhone |
+| 6. Simulator tests on GitHub Actions, within 190 minutes | Done |
 
 ## Features
 
@@ -35,7 +35,8 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 | Progress | Weight trend, goal percent, BMI, photos, average calories, eaten against burned |
 | Habit | Two streaks, for logging and for meeting the goal, with one free rest day a month, milestones, reminders |
 | Limits | Meals wait for a usage limit to reset |
-| System | Widgets, Live Activity, Apple Health, dark mode, units, languages, PDF report |
+| System | Widgets, Live Activity, Control Center button, Apple Health, dark mode, units, PDF report |
+| Not yet | Languages other than English |
 | Left out | Groups, paywall, ads, tracking |
 
 ## How an estimate is made
