@@ -7,3 +7,8 @@ xcuserdata/
 .env
 __pycache__/
 relay/data/
+Local.xcconfig
+app/build/
+app/screens/
+*.xcresult
+*.log

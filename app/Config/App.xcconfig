@@ -1,0 +1,14 @@
+// Settings shared by every target. Put your own values in Local.xcconfig, which git ignores.
+
+BUNDLE_ID = dev.transbay.tare
+DEVELOPMENT_TEAM =
+
+// Where people sign in, and the relay that a Claude routine needs. See relay/.
+// "//" starts a comment here, so write it as "/$()/".
+ACCOUNTS_URL = https:/$()/accounts.transbay.dev
+RELAY_URL =
+
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+
+#include? "Local.xcconfig"

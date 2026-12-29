@@ -3,7 +3,7 @@ name: core
 on:
   push:
     branches: ["**"]
-    paths: &paths ["core/**", "tools/**", "relay/**", ".github/**"]
+    paths: &paths ["core/**", "tools/**", "relay/**", ".github/workflows/core.yml"]
   pull_request:
     paths: *paths
 
