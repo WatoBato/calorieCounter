@@ -1,7 +1,7 @@
 import Foundation
 
-public struct MealPhoto: Sendable, Equatable {
-    public enum MediaType: String, Sendable { case jpeg = "image/jpeg", png = "image/png", webp = "image/webp" }
+public struct MealPhoto: Sendable, Equatable, Codable {
+    public enum MediaType: String, Sendable, Codable { case jpeg = "image/jpeg", png = "image/png", webp = "image/webp" }
     public let data: Data
     public let mediaType: MediaType
 
@@ -32,7 +32,7 @@ public enum Vessel: String, CaseIterable, Codable, Sendable {
 }
 
 /// Everything the user gives us about one meal. Only one of `photos` and `note` is needed.
-public struct MealRequest: Sendable, Equatable {
+public struct MealRequest: Sendable, Equatable, Codable {
     public var photos: [MealPhoto]
     /// Free text: "from Delica in the Ferry Building", "cooked in a tablespoon of butter".
     public var note: String

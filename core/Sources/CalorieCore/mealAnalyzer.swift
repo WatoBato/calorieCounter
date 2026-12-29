@@ -40,11 +40,13 @@ public struct MealAnalyzer: Sendable {
         return analysis
     }
 
-    /// Runs a step the answer can do without. Nil when it fails; still throws when the user cancels.
+    /// Runs a step the answer can do without. Nil when it fails; still throws at a usage limit or when the user cancels.
     private func attempt<Answer: Sendable>(_ step: @Sendable () async throws -> Answer?) async throws -> Answer? {
         do { return try await step() } catch {
             try Task.checkCancellation()
             if error is CancellationError { throw error }
+            // At a usage limit the meal waits in `MealQueue` for a full answer.
+            if case .rateLimited = error as? ModelError { throw error }
             return nil
         }
     }

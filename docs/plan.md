@@ -32,7 +32,8 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 | Day | Calories left, macros, fibre, sugar, sodium, water, steps, burned calories, roll over, day score |
 | Exercise | Run, weights, common activities, describe, type calories |
 | Progress | Weight trend, goal percent, BMI, photos, average calories, eaten against burned |
-| Habit | Streak with one free rest day a month, milestones, reminders |
+| Habit | Two streaks, for logging and for meeting the goal, with one free rest day a month, milestones, reminders |
+| Limits | Meals wait for a usage limit to reset |
 | System | Widgets, Live Activity, Apple Health, dark mode, units, languages, PDF report |
 | Left out | Groups, paywall, ads, tracking |
 
@@ -44,18 +45,26 @@ photo ──> measure sizes ──> volume ────┼──> foods and gram
 sizes, weight, container ──────────────┘
 ```
 
-## The AI key
+## The AI provider
 
-The app talks straight to the Claude API with a key the user pastes in. The phone keeps it in the Keychain. No server of ours sees a photo or a key.
+The user picks one in You, under AI Provider.
 
-We looked at a Claude Code routine instead. It does not fit:
+| | Claude routine | Claude API key |
+| --- | --- | --- |
+| Paid by | The user's Claude plan | Per use, at API prices |
+| Photo | Small, sent as text (65,536 characters at most) | Full size |
+| Answer | The routine writes it to the user's private GitHub repo; the app reads it there | Comes straight back |
+| Speed | Slower. Not measured yet | About 25 seconds a meal in our tests |
+| Limits | 30 runs an hour for each routine, and the plan's own limits | The API account's limits |
+| Set-up | Create a routine, make a token, link a private repo | Paste a key |
 
-- Its [trigger](https://platform.claude.com/docs/en/api/claude-code/routines-fire) takes text only, so no photo.
-- It returns a link to a session, not the answer, and the docs give no way to read the answer back.
-- It allows 30 runs an hour and is still marked experimental.
-- [Anthropic's terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through a Claude subscription.
+The routine needs that detour because its [trigger](https://platform.claude.com/docs/en/api/claude-code/routines-fire) returns a link to a session, not the answer. Anthropic marks it experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. Nothing here has run on a real routine yet.
 
-A direct call takes the photo and gives back the answer. `ModelClient` is a small protocol, so another AI or your own server can take its place.
+Tokens and keys stay in the phone's Keychain. We run no server. `ModelClient` is a small protocol, so another AI or your own server can take its place.
+
+### When a limit is reached
+
+`MealQueue` keeps the meal, its photo and the time it was logged. It waits until the reset time the provider gives, or tries again after 5, 15, 30 and then 60 minutes when it gives none. The meal then counts on the day it was eaten. The user can turn waiting off. iOS decides when an app may run in the background, so the app also sends a notice at the reset time, and counts the meals as soon as it opens.
 
 ## Safety
 

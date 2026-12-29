@@ -395,3 +395,16 @@ func anImpossibleScaleWeightIsIgnored(_ knownGrams: Double) async throws {
     let total = analysis.total
     #expect([total.fiber, total.sugar, total.saturatedFat, total.sodium] == [100, 100, 100, 38_758])
 }
+
+private struct LimitedAtMeasuring: ModelClient {
+    func answer(_ request: ModelRequest) async throws -> ModelReply {
+        if request.system == Prompts.measure { throw ModelError.rateLimited(retryAfter: 60) }
+        return ModelReply(json: Data(meal(item("Soup", grams: 400, kcal: 60)).utf8))
+    }
+}
+
+@Test func aLimitInAnOptionalStepStopsTheMeal() async {
+    await #expect(throws: ModelError.rateLimited(retryAfter: 60)) {
+        try await MealAnalyzer(client: LimitedAtMeasuring(), matchesFoodTable: false).analyze(MealRequest(photos: [photo]))
+    }
+}

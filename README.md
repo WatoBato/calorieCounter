@@ -47,7 +47,7 @@ print(meal.total.kcal, meal.kcalRange)
 
 ## Privacy
 
-Photos go from the phone straight to the AI provider, under your own key. The key stays in the Keychain. There is no account, no tracking and no server of ours. Claude Opus 5.6 needs 30-day data retention at Anthropic.
+Photos go from the phone to the AI provider you choose, under your own key or plan. Keys stay in the Keychain. If you choose a Claude routine, its answers pass through a private GitHub repo of yours. There is no account, no tracking and no server of ours. Claude Opus 5.6 needs 30-day data retention at Anthropic.
 
 ## Not medical advice
 
