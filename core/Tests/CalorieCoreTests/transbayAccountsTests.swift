@@ -15,14 +15,14 @@ private func token(expiresIn seconds: Double) -> String {
 }
 
 private actor Server: HttpTransport {
-    var status: Int
+    let status: Int, delay: UInt64
     private(set) var bodies: [String] = []
-    init(status: Int = 200) { self.status = status }
+    init(status: Int = 200, delayMs: UInt64 = 20) { (self.status, delay) = (status, delayMs * 1_000_000) }
 
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         bodies.append(String(decoding: request.httpBody ?? Data(), as: UTF8.self))
         let count = bodies.count
-        try await Task.sleep(nanoseconds: 20_000_000)
+        try await Task.sleep(nanoseconds: delay)
         let body = status == 200 ? #"{"account":{"username":"ann"},"accessToken":"\#(token(expiresIn: 900))","refreshToken":"r\#(count)"}"# : #"{"error":"No."}"#
         return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
     }
@@ -64,6 +64,16 @@ private func signIn(_ server: Server, expiresIn: Double, _ saved: Saved = Saved(
     let kept = signIn(Server(status: 503), expiresIn: 10)
     await #expect(throws: ModelError.overloaded) { try await kept.accessToken() }
     #expect(await kept.username == "ann")
+}
+
+@Test func aSignInDuringARefreshWins() async throws {
+    let server = Server(delayMs: 500), saved = Saved(), signIn = signIn(server, expiresIn: 10, saved)
+    let old = Task { try await signIn.accessToken() }
+    while await server.bodies.isEmpty { await Task.yield() }
+    let new = AccountSession(username: "bo", accessToken: token(expiresIn: 800), refreshToken: "b0")
+    await signIn.set(new)
+    #expect(try await old.value == new.accessToken)
+    #expect(await signIn.username == "bo" && saved.all == [new])
 }
 
 @Test func onlyOurOwnCallbackIsAccepted() throws {

@@ -162,7 +162,8 @@ private struct WeightGoalEditor: View {
     private var target: some View {
         VStack(spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                NumberField(value: targetWeight, decimals: 1).bigNumberStyle().fixedSize()
+                // A new field for each direction, so that one the user is typing in shows the target that `goal` moved.
+                NumberField(value: targetWeight, decimals: 1).id(person.goal).bigNumberStyle().fixedSize()
                 Text(units == .metric ? "kg" : "lb").font(.system(size: 20)).foregroundStyle(.muted)
             }
             .foregroundStyle(.ink)
@@ -178,7 +179,7 @@ private struct WeightGoalEditor: View {
                 if let date = plan.goalDate { ValueRow("Goal date") { Text(date, format: .dateTime.day().month(.wide).year()) } }
                 ValueRow("Daily goal") { Text(Double(plan.kcal).whole).monospacedDigit() }
             }
-            ForEach(plan.notes, id: \.text) { note in NoteText(note.text) }
+            ForEach(plan.advice, id: \.self) { NoteText($0) }
         case .failure(let refusal):
             NoteText(refusal.reason)
         }
@@ -240,21 +241,15 @@ private struct PersonalDetailsEditor: View {
     var body: some View {
         SettingsPage("Personal details", save: person == saved ? nil : { save() }) {
             RowGroup {
-                MenuRow("Sex", [(.female, "Female"), (.male, "Male"), (.unspecified, "Prefer not to say")], selection: $person.sex)
+                MenuRow("Sex", Profile.Sex.choices, selection: $person.sex)
                 ValueRow("Birth date") {
                     DatePicker("Birth date", selection: birthDate, in: ...model.now, displayedComponents: .date).labelsHidden()
                 }
                 if model.settings.units == .metric { NumberRow("Height", unit: "cm", value: $person.heightCm) } else { feetAndInches }
             }
             RowGroup {
-                MenuRow(
-                    "Workouts a week", [(.zeroToTwo, "0 to 2"), (.threeToFive, "3 to 5"), (.sixOrMore, "6 or more")], selection: $person.workouts)
-                MenuRow(
-                    "Diet",
-                    [
-                        (.balanced, "Balanced"), (.highProtein, "High protein"), (.lowCarb, "Low carb"), (.keto, "Keto"),
-                        (.pescatarian, "Pescatarian"), (.vegetarian, "Vegetarian"), (.vegan, "Vegan"),
-                    ], selection: $person.diet)
+                MenuRow("Workouts a week", Profile.Workouts.choices, selection: $person.workouts)
+                MenuRow("Diet", Profile.Diet.choices, selection: $person.diet)
             }
             if let refusal { NoteText(refusal.reason) }
         }
@@ -275,7 +270,8 @@ private struct PersonalDetailsEditor: View {
             HStack(spacing: 4) {
                 part(Binding { Double(height.feet) } set: { setHeight(feet: $0, inches: Double(height.inches)) })
                 Text("ft")
-                part(Binding { Double(height.inches) } set: { setHeight(feet: Double(height.feet), inches: $0) })
+                // Twelve or more would move the feet too.
+                part(Binding { Double(height.inches) } set: { setHeight(feet: Double(height.feet), inches: min(11, $0)) })
                 Text("in")
             }
         }

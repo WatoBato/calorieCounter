@@ -30,30 +30,59 @@ func main() {
 	s := &server{
 		accounts: newVerifier(accounts, "transbay", cmp.Or(os.Getenv("ACCOUNTS_KEYS_URL"), accounts+"/.well-known/jwks.json")),
 		store:    &store{folder: folder, now: time.Now},
-		budget:   newBudget(folder, limit),
+		budget:   newBudget(folder, limit-refusalDollars),
 		uploads:  make(chan struct{}, 3),
-	}
-	s.budget.tick()
-	web := &http.Server{
-		Addr: ":" + cmp.Or(os.Getenv("PORT"), "8080"), Handler: s.routes(),
-		ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10,
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
+	for ctx.Err() == nil {
+		s.budget.tick()
+		if wait := s.budget.shutFor(); wait > 0 {
+			log.Print("the month's money is spent; shut until the next one")
+			select {
+			case <-ctx.Done():
+			case <-time.After(wait + time.Second):
+			}
+			continue
+		}
+		s.serve(ctx, ":"+cmp.Or(os.Getenv("PORT"), "8080"))
+	}
+}
+
+// serve runs until ctx ends or the money is spent.
+func (s *server) serve(ctx context.Context, address string) {
+	ctx, stop := context.WithCancel(ctx)
+	defer stop()
+	web := &http.Server{
+		Addr: address, Handler: s.routes(),
+		ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10,
+	}
 	go func() {
 		ticker := time.NewTicker(time.Minute)
-		for range ticker.C {
+		defer ticker.Stop()
+		for minute := 0; ; minute++ {
+			holdsMeals := s.store.clean()
+			// Railway puts a service to sleep after ten minutes without outgoing traffic. A meal that nobody
+			// picks up has to go after a day, so until then this keeps it awake.
+			if holdsMeals && minute%5 == 0 {
+				s.accounts.fetch(ctx)
+			}
+			select {
+			case <-ctx.Done():
+			case <-ticker.C:
+				s.budget.tick()
+				if s.budget.shutFor() == 0 {
+					continue
+				}
+			}
 			s.budget.tick()
+			closing, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			web.Shutdown(closing)
+			return
 		}
 	}()
-	go func() {
-		<-ctx.Done()
-		s.budget.tick()
-		closing, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-		defer cancel()
-		web.Shutdown(closing)
-	}()
-	log.Printf("listening on %s", web.Addr)
+	log.Printf("listening on %s", address)
 	if err := web.ListenAndServe(); err != http.ErrServerClosed {
 		log.Fatal(err)
 	}

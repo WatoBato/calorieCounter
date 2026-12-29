@@ -12,7 +12,7 @@ app ── sign-in ──> GET /meals/<id> ──────> the answer
 - The app starts the routine, so the relay never sees a Claude token.
 - A ticket opens one meal and nothing else.
 - Photos go once there is an answer. Everything goes after a day.
-- One account can send 80 meals a day.
+- One account can send 80 meals a day, hold 30 MB and fetch 60 MB a day.
 
 ## Run your own
 
@@ -25,7 +25,7 @@ go test ./... && go run .
 | `ACCOUNTS_URL` | `https://accounts.transbay.dev` | Who issues the sign-in tokens: ES256, audience `transbay` |
 | `ACCOUNTS_KEYS_URL` | the address above and `/.well-known/jwks.json` | Its public keys |
 | `DATA_FOLDER` | `data` | Put it on a volume, so that answers outlive a restart |
-| `MONTHLY_BUDGET_DOLLARS` | `0.40` | It adds up its own cost at Railway's prices and answers 429 past this sum |
+| `MONTHLY_BUDGET_DOLLARS` | `0.40` | It adds up its own cost at Railway's prices. It answers 429 from 5 cents below this sum, and stops listening until the next month once it is spent |
 | `PORT` | `8080` | |
 
 On Railway: set the root folder to `relay`, add a 0.5 GB volume at `/data`, and turn on Serverless so that it sleeps. Then put its address in `app/Config/Local.xcconfig` as `RELAY_URL`.

@@ -20,28 +20,20 @@ struct StartPlan: View {
                 NumberTile("\(plan.fat) g", "Fat", icon: .fat)
             }
             if let date = plan.goalDate {
+                let target = answers.targetKg.asWeight(answers.units, decimals: 0...1)
                 HStack(spacing: 10) {
                     Icon(.target)
                     Text("\(target) by \(date, format: .dateTime.day().month(.wide).year())").font(.system(size: 17, weight: .medium))
                 }
             }
-            if !notes.isEmpty {
+            if !plan.advice.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
-                    ForEach(notes, id: \.self) { Text($0) }
+                    ForEach(plan.advice, id: \.self) { Text($0) }
                 }
                 .font(.system(size: 15)).foregroundStyle(.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .animation(.snappy, value: plan.kcal)
-    }
-
-    private var target: String {
-        answers.units == .us ? "\(BodyUnits.pounds(kilograms: answers.targetKg).short) lb" : "\(answers.targetKg.short) kg"
-    }
-
-    /// The cap on protein changes nothing for the user, so it stays out.
-    private var notes: [String] {
-        plan.notes.filter { if case .proteinCapped = $0 { false } else { true } }.map(\.text)
     }
 }

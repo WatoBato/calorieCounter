@@ -44,6 +44,6 @@ struct DayLiveActivity: Widget {
 }
 
 private extension ActivityViewContext<DayAttributes> {
-    /// Past midnight a new day begins, with nothing eaten until the app says otherwise.
-    var day: DaySnapshot { isStale ? state.fresh(on: state.day.adding(1)) : state }
+    /// Goes stale at midnight, when a new day begins.
+    var day: DaySnapshot { isStale ? state.on(state.day.adding(1)) : state }
 }

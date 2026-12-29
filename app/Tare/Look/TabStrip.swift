@@ -21,7 +21,11 @@ struct TabStrip: View {
     }
 
     private func tab(_ tab: AppTab, _ icon: IconName, _ title: LocalizedStringKey) -> some View {
-        Button { model.tab = tab } label: {
+        Button {
+            // On Today already, it leads back from an older day.
+            if tab == .today, model.tab == .today { model.shownDay = model.today }
+            model.tab = tab
+        } label: {
             VStack(spacing: 2) {
                 Icon(icon, size: 23)
                 Text(title).font(.system(size: 11, weight: .semibold))
@@ -63,11 +67,12 @@ struct PlusButton: View {
 /// Nine ways to log. Its close button takes the place of the plus.
 struct LogMenu: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
             if model.showsMenu {
-                Color.black.opacity(0.22).ignoresSafeArea().onTapGesture(perform: close).transition(.opacity)
+                Color.black.opacity(scheme == .dark ? 0.5 : 0.22).ignoresSafeArea().onTapGesture(perform: close).transition(.opacity)
                 VStack(alignment: .trailing, spacing: 14) {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                         tile(.photos, "Photos") { model.cover = .photos }

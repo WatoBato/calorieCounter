@@ -5,7 +5,7 @@ import Speech
 /// Writes down what the user says. The sound stays on the phone.
 @Observable
 final class Dictation {
-    enum Phase { case off, starting, listening }
+    enum Phase { case off, starting, listening, ending }
 
     private(set) var phase = Phase.off
     var problem: String?
@@ -18,7 +18,7 @@ final class Dictation {
         phase = .starting
         work = Task {
             do { try await listen(after: text, write) } catch {
-                if !Task.isCancelled { problem = (error as? Problem ?? .failed).message }
+                if !Task.isCancelled, phase != .ending { problem = (error as? Problem ?? .failed).message }
             }
             if !Task.isCancelled { (phase, work) = (.off, nil) }
         }
@@ -26,13 +26,13 @@ final class Dictation {
 
     /// Returns once the last words are written.
     func stop() async {
-        phase = .off
         if let microphone {
+            phase = .ending
             microphone.stop()
             await work?.value
         } else {
             work?.cancel()
-            work = nil
+            (phase, work) = (.off, nil)
         }
     }
 
@@ -88,9 +88,21 @@ private nonisolated final class Microphone {
     let sound: AsyncStream<AnalyzerInput>
     private let line: AsyncStream<AnalyzerInput>.Continuation
     private let engine = AVAudioEngine()
+    private var observers: [any NSObjectProtocol] = []
 
     init(format: AVAudioFormat) throws {
         (sound, line) = AsyncStream<AnalyzerInput>.makeStream()
+        do { try start(format) } catch {
+            stop()
+            throw error
+        }
+        // A call, Siri or new headphones stop the engine. The words so far stay.
+        observers = [AVAudioSession.interruptionNotification, Notification.Name.AVAudioEngineConfigurationChange].map {
+            NotificationCenter.default.addObserver(forName: $0, object: nil, queue: nil) { [line] _ in line.finish() }
+        }
+    }
+
+    private func start(_ format: AVAudioFormat) throws {
         try AVAudioSession.sharedInstance().setCategory(.record, mode: .measurement)
         try AVAudioSession.sharedInstance().setActive(true)
         let heard = engine.inputNode.outputFormat(forBus: 0)
@@ -104,6 +116,7 @@ private nonisolated final class Microphone {
     }
 
     func stop() {
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
         line.finish()

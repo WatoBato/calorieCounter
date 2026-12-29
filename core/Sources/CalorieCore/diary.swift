@@ -17,12 +17,14 @@ public struct LoggedMeal: Codable, Equatable, Identifiable, Sendable {
     /// What the user told the AI, without the photos. Used again when they modify the meal.
     public var request: MealRequest?
 
+    /// Give `day` when it is known. Otherwise it is the day of `date` where the phone is now.
     public init(
-        id: UUID = UUID(), date: Date, calendar: Calendar, origin: Origin, meal: MealAnalysis, photo: String? = nil, request: MealRequest? = nil
+        id: UUID = UUID(), date: Date, day: Day? = nil, calendar: Calendar, origin: Origin, meal: MealAnalysis, photo: String? = nil,
+        request: MealRequest? = nil
     ) {
         self.id = id
         self.date = date
-        day = Day(date, calendar: calendar)
+        self.day = day ?? Day(date, calendar: calendar)
         self.origin = origin
         self.meal = meal
         self.photo = photo
@@ -160,8 +162,11 @@ public struct Diary: Equatable, Sendable {
 
     /// Adds a meal, or replaces the one with the same id, on whichever day that was.
     public mutating func log(_ meal: LoggedMeal) {
+        // Taking out the only meal of a day drops the day, and its plan with it.
+        let plan = days[meal.day]?.plan
         remove(mealId: meal.id)
         change(meal.day) { record in
+            record.plan = plan
             record.meals.append(meal)
             record.meals.sort { $0.date < $1.date }
         }

@@ -68,10 +68,16 @@ nonisolated struct Secrets: Sendable {
     }
 
     private func write(_ data: Data?, _ name: String) {
-        SecItemDelete(query(name) as CFDictionary)
-        guard let data else { return }
+        let place = query(name)
+        guard let data else {
+            SecItemDelete(place as CFDictionary)
+            return
+        }
         // Readable after the first unlock, so that a meal can be counted in the background.
-        let item = query(name).merging([kSecValueData: data, kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]) { $1 }
-        SecItemAdd(item as CFDictionary, nil)
+        let item: [CFString: Any] = [kSecValueData: data, kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+        // Changed in place, so that the old one is not lost when the new one can't be saved.
+        if SecItemUpdate(place as CFDictionary, item as CFDictionary) == errSecItemNotFound {
+            SecItemAdd(place.merging(item) { $1 } as CFDictionary, nil)
+        }
     }
 }

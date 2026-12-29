@@ -64,7 +64,7 @@ struct ModifySheet: View {
     var body: some View {
         SheetPage("Modify") {
             if let question { Text(question).font(.system(size: 17, weight: .medium)) }
-            TextField(example, text: $words, axis: .vertical).font(.system(size: 20)).lineLimit(3...6).focused($isTyping).padding(18).card()
+            TextField(example, text: $words, axis: .vertical).font(.system(size: 20)).lineLimit(3...4).focused($isTyping).padding(18).card()
             WideButton("Send") {
                 // The AI does not see its own question again, so it goes with the answer.
                 send([question, trimmed].compactMap { $0 }.joined(separator: " "))
@@ -114,7 +114,7 @@ struct ItemSheet: View {
                 Spacer()
                 MacroLine(edited.nutrients)
             }
-            .padding(.horizontal, 18)
+            .lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 18)
             RowGroup {
                 TextField("Name", text: $name).font(.system(size: 17)).frame(minHeight: 54)
                 VStack(spacing: 0) {
@@ -149,7 +149,7 @@ struct ItemSheet: View {
 struct AddItemSheet: View {
     let pick: (MealItem) -> Void
     @State private var query = ""
-    /// Nil before the first search.
+    /// Nil until something is typed and looked up.
     @State private var foods: [MealItem]?
     @FocusState private var isTyping: Bool
 
@@ -160,7 +160,7 @@ struct AddItemSheet: View {
                 TextField("Search", text: $query).font(.system(size: 17)).autocorrectionDisabled().focused($isTyping)
             }
             .padding(.horizontal, 16).frame(height: 48).background(.track, in: .capsule)
-            if let foods, !query.isEmpty {
+            if let foods {
                 if foods.isEmpty { Text("Nothing found").foregroundStyle(.muted).padding(.horizontal, 18) } else {
                     RowGroup {
                         ForEach(foods) { food in Button { pick(food) } label: { MealItemRow(item: food) }.buttonStyle(.plain) }
@@ -172,13 +172,13 @@ struct AddItemSheet: View {
         .onAppear { isTyping = true }
         .task(id: query) {
             let found = await Self.find(query)
-            if !Task.isCancelled { foods = found }
+            if !Task.isCancelled { foods = query.isEmpty ? nil : found }
         }
     }
 
     /// Off the main thread, because the first search loads the table.
     @concurrent private static func find(_ query: String) async -> [MealItem] {
-        FoodDatabase.bundled.search(query, limit: 20).flatMap { FoodChoice($0).meal.items }
+        FoodDatabase.bundled.search(typed: query, limit: 20).flatMap { FoodChoice($0).meal.items }
     }
 }
 

@@ -14,7 +14,8 @@ struct StartView: View {
     }
 
     private func screen(_ step: StartStep) -> some View {
-        StartQuestion(step: step, answers: answers, next: { path.append($0) }, finish: finish)
+        // A second quick tap on Continue does not open the same screen twice.
+        StartQuestion(step: step, answers: answers, next: { if path.last != $0 { path.append($0) } }, finish: finish)
     }
 
     private func finish() {

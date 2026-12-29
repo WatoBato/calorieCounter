@@ -24,14 +24,14 @@ struct WeightsView: View {
             .scrollContentBackground(.hidden)
         }
         .presentationDetents([.medium, .large])
+        .presentationBackground(.base)
     }
 
     private func row(_ entry: WeightEntry) -> some View {
-        let weight = model.shown(weightKg: entry.kg)
-        return HStack {
+        HStack {
             Text(entry.day.noon(in: model.calendar).formatted(date: .abbreviated, time: .omitted))
             Spacer()
-            Text("\(weight.number) \(weight.unit)").foregroundStyle(.muted)
+            Text(entry.kg.asWeight(model.settings.units)).foregroundStyle(.muted)
         }
         .font(.system(size: 17)).monospacedDigit().foregroundStyle(.ink)
         .frame(minHeight: 32)

@@ -67,7 +67,11 @@ struct DayView: View {
                 if !record.water.isEmpty {
                     waterButton(Image(systemName: "minus").font(.system(size: 17, weight: .medium))) { model.removeLastWater(on: day) }
                 }
-                waterButton(Icon(.plus, size: 20)) { model.panel = .water }
+                waterButton(Icon(.plus, size: 20)) {
+                    // The sheet logs on the day that Today shows, which moves on at midnight.
+                    model.shownDay = day
+                    model.panel = .water
+                }
             }
             .foregroundStyle(.ink)
             .frame(minHeight: 68)

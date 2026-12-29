@@ -42,6 +42,14 @@ func portionsReadWell(name: String, short: String?) { #expect(food("Milk", porti
     #expect(FoodDatabase.bundled.foods.allSatisfy { !$0.shortName.isEmpty && $0.shortPortion?.isEmpty != true })
 }
 
+@Test func aHalfTypedWordFindsFoods() {
+    let table = FoodDatabase.bundled
+    for (typed, whole) in [("yog", "yogurt"), ("Banan", "banana"), ("avoc", "avocado"), ("2 strawb", "2 strawberries"), ("rice", "rice")] {
+        #expect(table.search(typed: typed, limit: 5) == table.search(whole, limit: 5), "\(typed)")
+    }
+    for typed in ["", "yo", "zzzq", "yog1"] { #expect(table.search(typed: typed, limit: 5).isEmpty, "\(typed)") }
+}
+
 @Test func theUsersFoodsAreFoundByEveryWord() {
     var diary = Diary()
     for (index, title) in ["Greek yogurt", "Crème brûlée", "Oats with yogurt", "greek yogurt"].enumerated() {
@@ -77,6 +85,9 @@ func portionsReadWell(name: String, short: String?) { #expect(food("Milk", porti
     #expect(full.grams == 50)
     #expect(abs(full.sodium! - 120) < 1e-9)
     #expect(full.sugar == nil)
+    var juice = try #require(typed.meal)
+    juice.kind = .drink
+    #expect(TypedFood(juice).meal?.kind == .drink)
 
     for wrong in [0, -5, .nan, .infinity] {
         typed.grams = wrong

@@ -52,8 +52,10 @@ public struct DiaryStore: Sendable {
         }
     }
 
-    public func loadQueue() -> MealQueue {
-        (try? JSONDecoder().decode(MealQueue.self, from: Data(contentsOf: queueFile))) ?? MealQueue()
+    /// Throws when the file exists and can't be read, like `load`.
+    public func loadQueue() throws -> MealQueue {
+        guard FileManager.default.fileExists(atPath: queueFile.path) else { return MealQueue() }
+        return try JSONDecoder().decode(MealQueue.self, from: Data(contentsOf: queueFile))
     }
 
     public func save(_ queue: MealQueue) throws { try write(queue, to: queueFile) }
@@ -70,7 +72,7 @@ public struct DiaryStore: Sendable {
     /// `waiting` names the photos of meals in the queue, which can wait for days.
     public func removeUnusedPhotos(_ diary: Diary, waiting: [String] = [], now: Date = Date()) {
         let used = Set(waiting + diary.days.values.flatMap(\.meals).compactMap(\.photo) + diary.about.saved.compactMap(\.photo) + diary.about.bodyPhotos.map(\.photo))
-        let files = (try? FileManager.default.contentsOfDirectory(at: folder.appendingPathComponent("photos"), includingPropertiesForKeys: [.creationDateKey, .contentModificationDateKey])) ?? []
+        let files = (try? FileManager.default.contentsOfDirectory(at: folder.appendingPathComponent("photos"), includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
         for file in files where !used.contains(file.lastPathComponent) {
             let changed = (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? now
             if now.timeIntervalSince(changed) > 86_400 { try? FileManager.default.removeItem(at: file) }

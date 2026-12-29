@@ -16,20 +16,13 @@ nonisolated struct DaySnapshot: Codable, Hashable {
     var fat = Part()
     var loggingStreak = 0
     var goalStreak = 0
+    /// The days after this one as they will be if nothing more is logged. The last one stands for all that follow.
+    var ahead: [DaySnapshot] = []
 
     var caloriesLeft: Double { calories.goal - calories.eaten }
 
-    /// The same goals with nothing eaten, for when the day has turned and the app has not run.
-    func fresh(on day: Day) -> DaySnapshot {
-        guard day != self.day else { return self }
-        var next = self
-        next.day = day
-        next.calories.eaten = 0
-        next.protein.eaten = 0
-        next.carbs.eaten = 0
-        next.fat.eaten = 0
-        return next
-    }
+    /// This day, or a later one when the day has turned and the app has not run.
+    func on(_ day: Day) -> DaySnapshot { day > self.day ? ahead.first { $0.day == day } ?? ahead.last ?? self : self }
 }
 
 /// The folder that the app and its widgets share.

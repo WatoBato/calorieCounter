@@ -3,15 +3,15 @@ import SwiftUI
 
 /// Big plain choices, one below the other.
 struct StartChoices<Value: Hashable>: View {
-    let choices: [(value: Value, title: LocalizedStringKey)]
+    let choices: [(Value, LocalizedStringKey)]
     @Binding var selection: Value?
 
     var body: some View {
         VStack(spacing: 10) {
-            ForEach(choices, id: \.value) { choice in
-                let isChosen = choice.value == selection
-                Button { selection = choice.value } label: {
-                    Text(choice.title).font(.system(size: 19, weight: .semibold)).foregroundStyle(isChosen ? Color.onInk : Color.ink)
+            ForEach(choices, id: \.0) { choice in
+                let isChosen = choice.0 == selection
+                Button { selection = choice.0 } label: {
+                    Text(choice.1).font(.system(size: 19, weight: .semibold)).foregroundStyle(isChosen ? Color.onInk : Color.ink)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 22).frame(height: 66)
                         .background(isChosen ? Color.ink : Color.tile, in: .rect(cornerRadius: 22))
                         .contentShape(.rect(cornerRadius: 22))

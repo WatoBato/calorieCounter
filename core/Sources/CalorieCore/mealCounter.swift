@@ -31,10 +31,12 @@ public struct MealCounter: Sendable {
                 let earlier = meal.modifies.map { "\(MealAnalyzer.describe($0.meal))\nThe user says: \($0.words)" }
                 return .working(relayId: try await client.start(meal.request, correcting: earlier))
             }
-            if let counted = try await client.collect(id, request: meal.request) {
-                return .counted(meal.modifies.map { MealAnalyzer.keepServings(of: $0.meal, in: counted) } ?? counted)
-            }
-            if let startedAt = meal.startedAt, now.timeIntervalSince(startedAt) > Self.longestRoutine {
+            let isLate = meal.startedAt.map { now.timeIntervalSince($0) > Self.longestRoutine } ?? false
+            do {
+                if let counted = try await client.collect(id, request: meal.request, correcting: meal.modifies) { return .counted(counted) }
+            } catch ModelError.rateLimited where isLate, ModelError.overloaded where isLate {}  // The relay is shut, perhaps for days.
+            if isLate {
+                await client.discard(id)
                 throw ModelError.badAnswer("The routine did not answer.")
             }
             return .working(relayId: id)

@@ -3,12 +3,10 @@ import Foundation
 /// Calories by day for a chart that pans by week, and the numbers for each week it can rest on.
 /// The days run from the first with food to today, in whole weeks that end today.
 public struct IntakePages: Sendable {
-    public struct Bar: Equatable, Identifiable, Sendable {
+    public struct Bar: Sendable {
         public let day: Day
         /// Zero when nothing was logged.
         public let kcal: Double
-
-        public var id: Int { day.number }
     }
 
     /// What is in view with the chart at rest.

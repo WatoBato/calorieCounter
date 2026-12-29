@@ -18,8 +18,8 @@ struct ExerciseView: View {
             }
             .foot {
                 HStack(spacing: 10) {
-                    WideButton("Describe", isMain: false) { path.append(.describe) }
-                    WideButton("Type calories", isMain: false) { path.append(.calories) }
+                    WideButton("Describe", isMain: false) { path = [.describe] }
+                    WideButton("Type calories", isMain: false) { path = [.calories] }
                 }
             }
             .closeButton { model.panel = nil }
@@ -37,7 +37,7 @@ struct ExerciseView: View {
     }
 
     private func tile(_ activity: Exercise.Activity) -> some View {
-        Button { path.append(.workout(Workout(kind: .known(activity)))) } label: {
+        Button { path = [.workout(Workout(kind: .known(activity)))] } label: {
             VStack(spacing: 9) {
                 Image(systemName: activity.symbol).font(.system(size: 25, weight: .medium)).frame(height: 30)
                 Text(LocalizedStringKey(activity.title)).font(.system(size: 15, weight: .medium)).lineLimit(1).minimumScaleFactor(0.75)
@@ -52,6 +52,8 @@ struct ExerciseView: View {
     }
 
     private func save(_ exercise: Exercise) {
+        // A second tap on the way out does nothing.
+        guard model.panel != nil else { return }
         model.log(exercise)
         isSaved = true
         model.panel = nil
@@ -96,6 +98,7 @@ private struct WorkoutForm: View {
     @State var workout: Workout
     let save: (Exercise) -> Void
     @Environment(AppModel.self) private var model
+    @FocusState private var isTyping: Bool
 
     private var exercise: Exercise { workout.exercise(at: model.logDate, weightKg: model.diary.weightKg ?? 70) }
 
@@ -122,6 +125,7 @@ private struct WorkoutForm: View {
             workout.meters > 0 ? Exercise.runEffort(meters: workout.meters, minutes: Double(workout.minutes)) : workout.effort
         } set: {
             (workout.effort, workout.meters) = ($0, 0)
+            isTyping = false
         }
     }
 
@@ -132,7 +136,7 @@ private struct WorkoutForm: View {
             ValueRow("Distance") {
                 HStack(spacing: 4) {
                     NumberField(value: Binding { workout.meters / unit } set: { workout.meters = $0 * unit }, decimals: 1)
-                        .multilineTextAlignment(.trailing).foregroundStyle(.ink)
+                        .multilineTextAlignment(.trailing).foregroundStyle(.ink).focused($isTyping)
                     Text(isUs ? "mi" : "km")
                 }
             }
@@ -189,7 +193,7 @@ private struct WorkoutWords: View {
         }
     }
 
-    private func whole(_ minutes: Double) -> Int { min(Workout.mostMinutes, max(1, Int(minutes.rounded()))) }
+    private func whole(_ minutes: Double) -> Int { Int(min(Double(Workout.mostMinutes), max(1, minutes.rounded()))) }
 }
 
 /// For a number from a watch or a machine.

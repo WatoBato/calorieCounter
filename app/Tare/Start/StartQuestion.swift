@@ -30,9 +30,7 @@ struct StartQuestion: View {
                 StartChoices(choices: [(.lose, "Lose weight"), (.maintain, "Hold my weight"), (.gain, "Gain weight")], selection: $answers.goal)
             }
         case .sex:
-            page("Sex") {
-                StartChoices(choices: [(.female, "Female"), (.male, "Male"), (.unspecified, "Prefer not to say")], selection: $answers.sex)
-            }
+            page("Sex") { StartChoices(choices: Profile.Sex.choices, selection: $answers.sex) }
         case .birthDate:
             page("Birth date") {
                 DatePicker("Birth date", selection: $answers.birthDate, in: ...model.now, displayedComponents: .date)
@@ -52,14 +50,12 @@ struct StartQuestion: View {
             page("Target weight") { StartWeightWheels(kg: $answers.targetKg, units: answers.units) }
         case .pace:
             page("Pace") {
-                StartChoices(choices: answers.paces.indices.map { (value: $0, title: paceTitle(answers.paces[$0])) }, selection: $answers.pace)
+                StartChoices(choices: answers.paces.indices.map { ($0, paceTitle(answers.paces[$0])) }, selection: $answers.pace)
             }
         case .workouts:
-            page("Workouts a week") {
-                StartChoices(choices: [(.zeroToTwo, "0 to 2"), (.threeToFive, "3 to 5"), (.sixOrMore, "6 or more")], selection: $answers.workouts)
-            }
+            page("Workouts a week") { StartChoices(choices: Profile.Workouts.choices, selection: $answers.workouts) }
         case .diet:
-            page("Diet") { StartChoices(choices: diets, selection: Binding($answers.diet)) }
+            page("Diet") { StartChoices(choices: Profile.Diet.choices, selection: Binding($answers.diet)) }
         case .plan:
             page("Your plan") {
                 if case .success(let plan) = plan { StartPlan(plan: plan, answers: answers) }
@@ -73,13 +69,6 @@ struct StartQuestion: View {
 
     private var unitPicker: some View {
         PillPicker([(CalorieCore.Settings.Units.metric, "Metric"), (.us, "US")], selection: $answers.units)
-    }
-
-    private var diets: [(value: Profile.Diet, title: LocalizedStringKey)] {
-        [
-            (.balanced, "Balanced"), (.highProtein, "High protein"), (.lowCarb, "Low carb"), (.keto, "Keto"), (.pescatarian, "Pescatarian"),
-            (.vegetarian, "Vegetarian"), (.vegan, "Vegan"),
-        ]
     }
 
     private func paceTitle(_ pace: Double) -> LocalizedStringKey {
@@ -111,6 +100,8 @@ struct StartQuestion: View {
         }
         .foregroundStyle(.ink)
         .background(.base)
+        // Without this the bar keeps an empty line for a large title.
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) { ProgressView(value: Double(place), total: Double(steps.count)).frame(width: 160) }
         }

@@ -20,6 +20,7 @@ const (
 	maxPhotos      = 4
 	maxOpenMeals   = 40        // per account
 	maxMealsPerDay = 80        // per account
+	maxOwnBytes    = 30 << 20  // per account
 	maxStoredBytes = 100 << 20 // for everyone together
 )
 
@@ -50,6 +51,8 @@ type store struct {
 	mu     sync.Mutex
 	folder string
 	now    func() time.Time
+	day    string
+	sent   map[string]int // uploads by account on that day, deleted ones too
 }
 
 func randomHex(bytes int) string {
@@ -71,17 +74,22 @@ func (s *store) path(id string, name ...string) string {
 func (s *store) add(account string, task json.RawMessage, photos []photo) (meal, string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	open, today, bytes := 0, 0, int64(0)
+	if day := s.now().UTC().Format(time.DateOnly); day != s.day {
+		s.day, s.sent = day, map[string]int{}
+	}
+	open, today, own, bytes := 0, 0, int64(0), int64(0)
 	for _, other := range s.sweep() {
-		bytes += s.size(other.ID)
+		size := s.size(other.ID)
+		bytes += size
 		if other.Account == account {
 			today++
+			own += size
 			if _, err := os.Stat(s.path(other.ID, "answer.json")); err != nil {
 				open++
 			}
 		}
 	}
-	if open >= maxOpenMeals || today >= maxMealsPerDay || bytes >= maxStoredBytes {
+	if open >= maxOpenMeals || max(today, s.sent[account]) >= maxMealsPerDay || own >= maxOwnBytes || bytes >= maxStoredBytes {
 		return meal{}, "", errTooMany
 	}
 	ticket := randomHex(32)
@@ -101,6 +109,7 @@ func (s *store) add(account string, task json.RawMessage, photos []photo) (meal,
 		os.RemoveAll(s.path(added.ID))
 		return meal{}, "", err
 	}
+	s.sent[account]++
 	return added, ticket, nil
 }
 
@@ -158,6 +167,13 @@ func (s *store) remove(id string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	os.RemoveAll(s.path(id))
+}
+
+// clean deletes what is older than a day and says whether any meal is left.
+func (s *store) clean() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.sweep()) > 0
 }
 
 // sweep deletes what is older than a day and returns the rest.

@@ -103,12 +103,16 @@ func (v *verifier) key(ctx context.Context, id string) (*ecdsa.PublicKey, error)
 	}
 	if now.Sub(v.triedAt) >= 30*time.Second {
 		v.triedAt = now
-		if keys, err := v.fetch(ctx); err == nil {
+		// Not cut short when this caller hangs up: the others need the keys too.
+		if keys, err := v.fetch(context.WithoutCancel(ctx)); err == nil {
 			v.keys, v.fetchedAt = keys, now
 			key, known = keys[id]
 		} else if !known {
 			return nil, fmt.Errorf("accounts service: %w", err)
 		}
+	}
+	if !known && v.fetchedAt.Before(v.triedAt) {
+		return nil, errors.New("accounts service: no keys yet")
 	}
 	if !known {
 		return nil, errToken

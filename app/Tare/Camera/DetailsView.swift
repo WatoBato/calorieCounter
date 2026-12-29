@@ -17,11 +17,11 @@ struct DetailsView: View {
     @State private var grams: String
     @FocusState private var focus: Field?
 
-    init(request: Binding<MealRequest>, focus: Field = .note) {
+    init(request: Binding<MealRequest>, focus: Field) {
         _request = request
         start = focus
         _draft = State(initialValue: request.wrappedValue)
-        _grams = State(initialValue: request.wrappedValue.knownGrams?.whole ?? "")
+        _grams = State(initialValue: request.wrappedValue.knownGrams?.formatted(.number.precision(.fractionLength(0)).grouping(.never)) ?? "")
     }
 
     var body: some View {
@@ -32,7 +32,7 @@ struct DetailsView: View {
                     note
                     RowGroup {
                         row("Place", .pin, .place, text: $draft.place)
-                        ValueRow("Container", icon: .bowl) { container }
+                        container
                         row("Size", .ruler, .size, text: $draft.dimensions)
                         row("Weight", .scale, .weight, text: $grams, unit: "g").keyboardType(.numberPad)
                     }
@@ -73,11 +73,13 @@ struct DetailsView: View {
 
     private var container: some View {
         ContainerMenu(vessel: $draft.vessel) {
-            HStack(spacing: 4) {
-                Text(draft.vessel?.name ?? "Add")
-                Icon(.chevron, size: 16).rotationEffect(.degrees(90))
+            ValueRow("Container", icon: .bowl) {
+                HStack(spacing: 4) {
+                    Text(draft.vessel?.name ?? "Add")
+                    Icon(.chevron, size: 16).rotationEffect(.degrees(90))
+                }
+                .foregroundStyle(draft.vessel == nil ? Color.muted : .ink)
             }
-            .foregroundStyle(draft.vessel == nil ? Color.muted : .ink)
         }
     }
 
@@ -93,7 +95,6 @@ struct DetailsView: View {
                 if let unit, !text.wrappedValue.isEmpty { Text(unit) }
             }
             .foregroundStyle(.ink)
-            .layoutPriority(1)
         }
         .onTapGesture { focus = field }
     }

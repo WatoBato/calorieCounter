@@ -55,8 +55,7 @@ private struct LabelForm: View {
     @State private var name = ""
     @State private var reading: LabelReading
     @State private var keeps = false
-    @State private var logged = 0
-    @FocusState private var focus: LabelReading.Figure?
+    @State private var isSaved = false
 
     init(reading: LabelReading, photo: Data?) {
         self.photo = photo
@@ -106,21 +105,12 @@ private struct LabelForm: View {
         .safeAreaBar(edge: .bottom) {
             WideButton(saveTitle, action: save).disabled(meal == nil).padding(.horizontal, 20).accessibilityIdentifier("save")
         }
-        .sensoryFeedback(.success, trigger: logged)
+        .sensoryFeedback(.success, trigger: isSaved)
     }
 
     private func row(_ title: LocalizedStringKey, _ figure: LabelReading.Figure, unit: String = "g", isNeeded: Bool = false) -> some View {
-        ValueRow(title) {
-            HStack(spacing: 4) {
-                if reading.unsure.contains(figure.rawValue) || photo != nil && isNeeded && reading[figure] == nil {
-                    Text("Check").font(.system(size: 13, weight: .semibold)).foregroundStyle(.ink)
-                        .padding(.horizontal, 10).frame(height: 26).background(.track, in: .capsule)
-                }
-                LabelField(value: value(figure)).focused($focus, equals: figure)
-                if !unit.isEmpty { Text(unit) }
-            }
-        }
-        .onTapGesture { focus = figure }
+        let isMissing = photo != nil && isNeeded && reading[figure] == nil
+        return AmountRow(title, value(figure), unit: unit, needsCheck: isMissing || reading.unsure.contains(figure.rawValue))
     }
 
     /// A figure that the user has typed is sure.
@@ -132,33 +122,15 @@ private struct LabelForm: View {
     }
 
     private func save() {
-        guard let meal else { return }
+        guard let meal, !isSaved else { return }
         let new = model.newMeal(meal, origin: .label)
-        model.log(new, photo: photo)
+        guard model.log(new, photo: photo) else { return }
         if keeps {
             let food = SavedFood(meal: meal, photo: model.diary.meal(new.id)?.photo, isOwn: true)
             model.change { $0.about.saved.insert(food, at: 0) }
         }
-        logged += 1
+        isSaved = true
         model.cover = nil
-    }
-}
-
-/// A number to type. It counts from the first digit, without a return key.
-private struct LabelField: View {
-    @Binding var value: Double?
-    @State private var text: String
-
-    init(value: Binding<Double?>) {
-        _value = value
-        _text = State(initialValue: value.wrappedValue?.formatted(.number.precision(.fractionLength(0...2)).grouping(.never)) ?? "")
-    }
-
-    var body: some View {
-        TextField("Add", text: $text)
-            .keyboardType(.decimalPad).multilineTextAlignment(.trailing).monospacedDigit().foregroundStyle(.ink)
-            .frame(width: 80)
-            .onChange(of: text) { value = try? Double(text, format: .number) }
     }
 }
 

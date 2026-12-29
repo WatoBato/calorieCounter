@@ -20,7 +20,7 @@ enum Notices {
     static func ask() async -> Bool { (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false }
 
     /// One a day at each time. They repeat by themselves, so logging does not change them.
-    static func setReminders(_ settings: Settings, hasLoggedToday: Bool) {
+    static func setReminders(_ settings: Settings) {
         let times = Array(Set(settings.remindsMe ? settings.reminderTimes : []).sorted().prefix(mostReminders))
         guard times != reminders else { return }
         reminders = times
@@ -36,6 +36,9 @@ enum Notices {
         guard let wait = date?.timeIntervalSinceNow, wait > 0 else { return center.removePendingNotificationRequests(withIdentifiers: ["limit"]) }
         add("limit", String(localized: "Your limit has reset"), at: UNTimeIntervalNotificationTrigger(timeInterval: wait, repeats: false))
     }
+
+    /// Takes back what still shows in Notification Center.
+    static func clear() { center.removeAllDeliveredNotifications() }
 
     static func counted(_ meal: LoggedMeal) {
         add(meal.id.uuidString, String(localized: "\(meal.meal.title), \(meal.meal.total.kcal.whole) calories"))

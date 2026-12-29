@@ -7,6 +7,7 @@ struct TodayView: View {
     @State private var pauseIsOver = false
 
     private var record: DayRecord { model.diary[model.shownDay] }
+    private var isPaused: Bool { !pauseIsOver && model.queue.pausedUntil.map { $0 > model.now } ?? false }
 
     var body: some View {
         ScrollView {
@@ -40,11 +41,10 @@ struct TodayView: View {
         if let first = waiting.first?.id ?? logged.first?.id {
             VStack(spacing: 0) {
                 ForEach(waiting) { meal in
-                    WaitingRow(meal: meal, isPaused: model.queue.pausedUntil != nil && !pauseIsOver)
-                        .overlay(alignment: .top) { if meal.id != first { Thin() } }
+                    WaitingRow(meal: meal, isPaused: isPaused).overlay(alignment: .top) { if meal.id != first { Thin() } }
                 }
                 ForEach(logged) { meal in
-                    MealRow(meal: meal).overlay(alignment: .top) { if meal.id != first { Thin() } }
+                    MealRow(meal: meal, isPaused: isPaused).overlay(alignment: .top) { if meal.id != first { Thin() } }
                 }
             }
             .padding(.horizontal, 8)
@@ -136,12 +136,12 @@ private struct DayCard: View {
     private func macro(_ title: LocalizedStringKey, _ icon: IconName, _ eaten: Double, _ progress: DayBudget.Progress?) -> some View {
         VStack(spacing: 8) {
             Ring(progress?.fraction ?? 0, width: 7) { Icon(icon, size: 27) }.frame(width: 74, height: 74)
-            VStack(spacing: 0) {
+            VStack(spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                     Text(eaten.whole).font(.system(size: 17, weight: .semibold)).contentTransition(.numericText())
                     if let progress { Text("/ \(progress.goal.whole) g").smallStyle() } else { Text("g").smallStyle() }
                 }
-                .monospacedDigit()
+                .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                 Text(title).smallStyle()
             }
         }

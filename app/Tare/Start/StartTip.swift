@@ -6,6 +6,8 @@ struct StartTip: View {
     let finish: () -> Void
     @Environment(AppModel.self) private var model
     @State private var isPulsing = false
+    /// As in `RootView`, so that the plus stays where it is when the app opens.
+    @State private var foot: CGFloat = 0
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,10 +26,12 @@ struct StartTip: View {
         .overlay(alignment: .bottomTrailing) {
             HStack(spacing: 26) {
                 Text("Try it").font(.system(size: 20, weight: .semibold))
-                PlusButton().background { pulse }
+                // The group keeps the endless animation out of a move of the button.
+                PlusButton().background { pulse }.geometryGroup()
             }
-            .padding(.trailing, 20)
+            .padding(.trailing, 20).padding(.bottom, foot)
         }
+        .onGeometryChange(for: CGFloat.self) { max(0, 16 - $0.safeAreaInsets.bottom) } action: { foot = $0 }
         .foregroundStyle(.ink)
         .background(.base)
         .toolbarVisibility(.hidden, for: .navigationBar)

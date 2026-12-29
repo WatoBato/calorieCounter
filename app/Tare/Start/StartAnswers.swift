@@ -7,7 +7,10 @@ enum StartStep: CaseIterable { case goal, sex, birthDate, height, weight, target
 /// What the user has answered so far. Choices start empty, and wheels start in the middle.
 @Observable
 final class StartAnswers {
-    var goal: Profile.Goal?
+    var goal: Profile.Goal? {
+        // A target to lose does not fit a goal to gain.
+        didSet { if goal != oldValue { chosenTargetKg = nil } }
+    }
     var sex: Profile.Sex?
     var birthDate = Calendar.autoupdatingCurrent.date(byAdding: .year, value: -30, to: .now) ?? .now
     var units: CalorieCore.Settings.Units = Locale.current.measurementSystem == .us ? .us : .metric

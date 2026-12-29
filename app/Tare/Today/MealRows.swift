@@ -4,23 +4,27 @@ import SwiftUI
 /// A meal in the diary. Tap to open it, hold for more.
 struct MealRow: View {
     let meal: LoggedMeal
+    let isPaused: Bool
     @Environment(AppModel.self) private var model
     @State private var isCopying = false
     @State private var isDeleting = false
     @State private var copies = 0
 
     var body: some View {
+        // The user's correction, until the AI has worked it in.
+        let change = model.queue.meals.first { $0.id == meal.id }
         NavigationLink(value: Route.meal(meal.id)) {
-            FoodRow(meal.meal.title, nutrients: meal.meal.total, photo: meal.photo, origin: meal.origin) {
+            FoodRow(meal.meal.title, detail: change?.problem, nutrients: meal.meal.total, photo: meal.photo, origin: meal.origin) {
                 VStack(alignment: .trailing, spacing: 1) {
-                    if model.isBeingModified(meal) {
-                        TurningRing()
+                    if let change, change.problem == nil {
+                        if isPaused, change.relayId == nil { Icon(.clock, size: 21) } else { TurningRing() }
                     } else {
                         Text(meal.meal.total.kcal.whole).font(.system(size: 17, weight: .semibold)).monospacedDigit()
                     }
                     Text(meal.date, format: .dateTime.hour().minute()).smallStyle()
                 }
             }
+            .multilineTextAlignment(.leading)
         }
         .buttonStyle(.plain)
         .contextMenu {
@@ -52,6 +56,8 @@ struct WaitingRow: View {
     let isPaused: Bool
     @Environment(AppModel.self) private var model
     @State private var isDeleting = false
+    /// The other meals, counted or not, once the user has gone to type this one in.
+    @State private var others: Set<UUID>?
 
     /// A routine that has the meal in hand goes on through a pause.
     private var isWaiting: Bool { isPaused && meal.relayId == nil }
@@ -59,19 +65,29 @@ struct WaitingRow: View {
     var body: some View {
         HStack(spacing: 13) {
             Menu {
-                if isWaiting || meal.problem != nil { RowAction("Try again", .repeat) { model.retry() } }
-                RowAction("Type it in", .pencil) { model.cover = .search(.mine) }
+                if isWaiting || meal.problem != nil, model.hasProvider { RowAction("Try again", .repeat) { model.retry() } }
+                RowAction("Type it in", .pencil) {
+                    others = Set(model.diary[model.shownDay].meals.map(\.id) + model.queue.meals.map(\.id))
+                    model.cover = .search(.mine)
+                }
                 RowAction("Delete", .trash, role: .destructive) { isDeleting = true }
             } label: {
                 FoodRow(title, detail: detail, photo: AppModel.photoName(meal.id), origin: meal.request.photos.isEmpty ? .describe : .photo) {
                     if meal.problem == nil { state }
                 }
+                .multilineTextAlignment(.leading)
             }
             .buttonStyle(.plain)
             if meal.problem != nil { mainButton }
         }
         .confirmationDialog("Delete this meal?", isPresented: $isDeleting, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { model.drop(meal) }
+        }
+        .onChange(of: model.cover) { _, cover in
+            guard cover == nil, let others else { return }
+            // What was typed in takes this meal's place. Otherwise the AI would count it a second time.
+            if model.diary[model.shownDay].meals.contains(where: { !others.contains($0.id) }) { model.drop(meal) }
+            self.others = nil
         }
     }
 
@@ -102,8 +118,7 @@ struct WaitingRow: View {
             if model.hasProvider {
                 model.retry()
             } else {
-                model.path[.you] = [.provider]
-                model.tab = .you
+                model.setUpAI()
             }
         } label: {
             Text(model.hasProvider ? "Try again" : "Set up").font(.system(size: 15, weight: .semibold)).foregroundStyle(.onInk)

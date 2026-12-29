@@ -56,15 +56,23 @@ public struct MealAnalyzer: Sendable {
     public func refine(_ analysis: MealAnalysis, request: MealRequest, correction: String) async throws -> MealAnalysis {
         let extraText = "\(Prompts.refineNote)\n\(MealAnalyzer.describe(analysis))\nThe user says: \(correction)"
         let answer = try await estimate(request, research: analysis.research, sizes: analysis.sizes, extraText: extraText)
-        guard !answer.items.isEmpty || analysis.items.isEmpty else { throw ModelError.badAnswer("The correction came back with no food.") }
-        var refined = try await meal(from: answer, request: request, research: analysis.research, sizes: analysis.sizes)
-        refined.items = MealAnalyzer.keep(analysis.items, in: refined.items, answers: answer.items, correction: correction)
-        refined.servings = analysis.servings
-        refined.shareEaten = analysis.shareEaten
+        let refined = try await meal(from: answer, request: request, research: analysis.research, sizes: analysis.sizes)
+        return try MealAnalyzer.merge(refined, answers: answer.items, into: analysis, request: request, correction: correction)
+    }
+
+    /// Joins the answer to a correction with the earlier meal, which keeps what the user did not touch.
+    private static func merge(
+        _ answer: MealAnalysis, answers: [EstimateAnswer.Item], into earlier: MealAnalysis, request: MealRequest, correction: String
+    ) throws -> MealAnalysis {
+        guard !answers.isEmpty || earlier.items.isEmpty else { throw ModelError.badAnswer("The correction came back with no food.") }
+        var refined = answer
+        refined.items = keep(earlier.items, in: refined.items, answers: answers, correction: correction)
+        refined.servings = earlier.servings
+        refined.shareEaten = earlier.shareEaten
         // The user's words outrank the scale. Without a number in them, a small gap is only rounding.
         if let scaleGrams = request.scaleGrams, !correction.contains(where: \.isNumber),
            abs(refined.items.reduce(0) { $0 + $1.grams } - scaleGrams) <= 0.05 * scaleGrams {
-            refined.items = MealAnalyzer.fit(refined.items, toGrams: scaleGrams)
+            refined.items = fit(refined.items, toGrams: scaleGrams)
         }
         return refined
     }
@@ -72,14 +80,6 @@ public struct MealAnalyzer: Sendable {
     static func describe(_ analysis: MealAnalysis) -> String {
         let items = analysis.items.map { "- \(oneLine($0.name)): \(whole($0.grams)) g, \(whole($0.per100.kcal)) kcal per 100 g" }
         return "Earlier answer, \(oneLine(analysis.title)):\n\(items.joined(separator: "\n"))"
-    }
-
-    /// A routine's answer to a correction. Servings and share eaten stay as the user set them.
-    static func keepServings(of earlier: MealAnalysis, in counted: MealAnalysis) -> MealAnalysis {
-        var kept = counted
-        kept.servings = earlier.servings
-        kept.shareEaten = earlier.shareEaten
-        return kept
     }
 
     /// Items that keep their name keep their id. They also keep figures from a barcode, the user or a
@@ -177,12 +177,14 @@ public struct MealAnalyzer: Sendable {
     }
 
     /// Turns a routine's one answer into a meal. A routine can't be asked again cheaply, so code picks the USDA rows.
-    func meal(fromRoutine answer: RoutineAnswer, request: MealRequest) -> MealAnalysis {
+    func meal(fromRoutine answer: RoutineAnswer, request: MealRequest, correcting change: Modification? = nil) throws -> MealAnalysis {
         var estimate = answer.estimate
         estimate.items.removeAll { !($0.grams > 0) }
         let rows = matchesFoodTable ? estimate.items.map { likelyRow(for: $0) } : nil
         var analysis = meal(
-            from: estimate, rows: rows, request: request, research: answer.research?.onlyWebFacts, sizes: answer.sizes?.plausible)
+            from: estimate, rows: rows, request: request, research: answer.research?.onlyWebFacts ?? change?.meal.research,
+            sizes: answer.sizes?.plausible ?? change?.meal.sizes)
+        if let change { return try Self.merge(analysis, answers: estimate.items, into: change.meal, request: request, correction: change.words) }
         if let scaleGrams = request.scaleGrams { analysis.items = MealAnalyzer.fit(analysis.items, toGrams: scaleGrams) }
         return analysis
     }

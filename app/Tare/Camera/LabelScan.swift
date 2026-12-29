@@ -4,7 +4,7 @@ import Vision
 
 extension LabelText {
     /// Reads the panel on the phone itself. Nil when the photo shows none.
-    static func reading(in photo: Data) async -> LabelReading? {
+    @concurrent static func reading(in photo: Data) async -> LabelReading? {
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.recognitionLanguages = ["en-US", "de-DE", "fr-FR", "es-ES", "it-IT"].map { Locale.Language(identifier: $0) }
@@ -20,7 +20,7 @@ extension LabelText {
         return nil
     }
 
-    private static func line(_ found: RecognizedTextObservation) -> Line? {
+    nonisolated private static func line(_ found: RecognizedTextObservation) -> Line? {
         let start = found.topLeft, end = found.topRight
         guard let text = found.topCandidates(1).first, end.x > start.x else { return nil }
         // Vision counts from the bottom of the photo.

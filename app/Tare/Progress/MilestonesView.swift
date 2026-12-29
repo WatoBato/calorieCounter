@@ -32,9 +32,12 @@ private struct MilestoneMark: View {
     var body: some View {
         Button { showsDetail = true } label: {
             VStack(spacing: 10) {
-                Ring(isReached ? 1 : milestone.progress, width: 5) { picture.foregroundStyle(isReached ? Color.onInk : Color.muted) }
-                    .frame(width: 88, height: 88)
-                    .background(isReached ? Color.ink : Color.clear, in: .circle)
+                Ring(milestone.progress, width: 5) {
+                    // Over the ring, which would leave a thin line inside it.
+                    if isReached { Circle().fill(Color.ink) }
+                    picture.foregroundStyle(isReached ? Color.onInk : Color.muted)
+                }
+                .frame(width: 88, height: 88)
                 Text(milestone.title).font(.system(size: 13, weight: .medium)).foregroundStyle(isReached ? Color.ink : Color.muted)
                     .multilineTextAlignment(.center)
             }

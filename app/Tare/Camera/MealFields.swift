@@ -107,7 +107,7 @@ extension AppModel {
         guard cover != nil else { return }
         var request = request
         request.photos = shot.photos
-        count(request, photo: shot.photos.first?.data)
+        count(request)
         cover = nil
     }
 }

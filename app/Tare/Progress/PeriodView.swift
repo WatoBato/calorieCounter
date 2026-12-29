@@ -36,13 +36,14 @@ struct PeriodView: View {
     private var header: some View {
         HStack(alignment: .lastTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(page.average?.kcal.whole ?? "–").bigNumberStyle(48).foregroundStyle(.ink)
+                Text(page.average?.kcal.whole ?? "–").bigNumberStyle(48).foregroundStyle(.ink).minimumScaleFactor(0.5)
                 Text("calories a day")
             }
             Spacer()
-            Text((noon(page.first)..<noon(page.last)).formatted(.interval.day().month(.abbreviated))).monospacedDigit()
+            Text((noon(page.first)..<noon(page.last)).formatted(.interval.day().month(.abbreviated)))
+                .monospacedDigit().minimumScaleFactor(0.7)
         }
-        .font(.system(size: 17)).foregroundStyle(.muted)
+        .font(.system(size: 17)).foregroundStyle(.muted).lineLimit(1)
         .contentTransition(.numericText())
         .animation(.snappy, value: page)
     }

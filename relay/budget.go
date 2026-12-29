@@ -23,7 +23,8 @@ const (
 )
 
 // budget adds up what this service costs in a calendar month and says when to stop taking work.
-// It meters itself, so it is an estimate. The limit sits below the real one to leave room.
+// It meters itself, so it is an estimate. Past the limit it answers 429. A little later it shuts, because
+// saying no costs money too when someone floods it.
 type budget struct {
 	mu       sync.Mutex
 	file     string
@@ -85,6 +86,20 @@ func (b *budget) left() (bool, time.Time) {
 	reset := time.Date(now.Year(), now.Month()+1, 1, 0, 0, 0, 0, time.UTC)
 	spent := b.Dollars + float64(b.bytesOut)/gigabyte*pricePerGBOut
 	return now.Format("2006-01") != b.Month || spent < b.limit, reset
+}
+
+// The money for refusals between the limit and shutting.
+const refusalDollars = 0.05
+
+// shutFor says how long the server has to stay shut, or 0.
+func (b *budget) shutFor() time.Duration {
+	ok, reset := b.left()
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if ok || b.Dollars < b.limit+refusalDollars {
+		return 0
+	}
+	return reset.Sub(b.now())
 }
 
 func processCPU() time.Duration {

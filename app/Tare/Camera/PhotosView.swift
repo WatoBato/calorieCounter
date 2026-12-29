@@ -36,7 +36,7 @@ struct PhotosView: View {
             shot = await Shot(picked)
             hasFailed = shot == nil
         }
-        .alert("That picture could not be opened. Try another one.", isPresented: $hasFailed) {
+        .alert("A picture could not be opened. Check your connection, or pick another one.", isPresented: $hasFailed) {
             Button("OK") {
                 picked = []
                 showsLibrary = true
@@ -44,10 +44,10 @@ struct PhotosView: View {
         }
     }
 
-    /// The picker does not say that it was cancelled, and what was picked may come a moment after it closes.
+    /// The picker does not say that it was cancelled. What was picked may come a moment later, and the picker has to be gone first.
     private func closeWhenEmpty() {
         Task {
-            try? await Task.sleep(for: .seconds(0.4))
+            try? await Task.sleep(for: .seconds(0.6))
             if picked.isEmpty, !showsLibrary { model.cover = nil }
         }
     }

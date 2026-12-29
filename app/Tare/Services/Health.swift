@@ -30,7 +30,15 @@ final class Health {
         await replace(meal.id, foodTypes + [HKCorrelationType(.food)], with: food)
     }
 
-    /// Takes the nutrients away too: Health keeps them when only the meal goes.
+    /// Deletes all that the app ever saved to Health.
+    func removeAll() async {
+        await lastChange?.value
+        let ours = HKQuery.predicateForObjects(from: HKSource.default())
+        for type in foodTypes + [HKCorrelationType(.food), HKQuantityType(.dietaryWater), HKQuantityType(.bodyMass)] {
+            _ = try? await store.deleteObjects(of: type, predicate: ours)
+        }
+    }
+
     func remove(waterId: UUID) async { await remove(waterId, .init(.dietaryWater)) }
     func remove(weightId: UUID) async { await remove(weightId, .init(.bodyMass)) }
 
@@ -39,6 +47,7 @@ final class Health {
         await replace(id, [type], with: nil)
     }
 
+    /// Takes the nutrients away too: Health keeps them when only the meal goes.
     func remove(mealId: UUID) async {
         guard foodTypes.contains(where: isAllowed) else { return }
         await replace(mealId, foodTypes + [HKCorrelationType(.food)], with: nil)

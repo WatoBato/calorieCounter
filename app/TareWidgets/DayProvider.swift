@@ -21,7 +21,7 @@ struct DayProvider: TimelineProvider {
     }
 
     private func entry(at date: Date) -> DayEntry {
-        DayEntry(date: date, day: (SharedFolder.readSnapshot() ?? DaySnapshot()).fresh(on: Day(date, calendar: .current)))
+        DayEntry(date: date, day: (SharedFolder.readSnapshot() ?? DaySnapshot()).on(Day(date, calendar: .current)))
     }
 }
 

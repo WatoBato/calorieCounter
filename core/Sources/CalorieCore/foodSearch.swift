@@ -31,7 +31,9 @@ public struct FoodChoice: Equatable, Identifiable, Sendable {
         // The table's usual portion of many drinks is one fluid ounce, a sip. A cup is eight.
         let isSip = food.shortPortion == "1 fl oz"
         portion = isSip ? "1 cup" : food.shortPortion
-        meal = MealAnalysis(name: food.shortName, grams: food.portionGrams.map { isSip ? 8 * $0 : $0 } ?? 100, per100: food.per100, source: .usda(id: food.id, name: food.name))
+        meal = MealAnalysis(
+            name: food.shortName, grams: food.portionGrams.map { isSip ? 8 * $0 : $0 } ?? 100, per100: food.per100,
+            source: .usda(id: food.id, name: food.name))
         origin = .search
     }
 }
@@ -52,6 +54,22 @@ extension Diary {
         guard !words.isEmpty else { return [] }
         let known = about.saved.map { FoodChoice($0) } + recentMeals(limit: .max).map { FoodChoice($0) }
         return known.filter { food in words.allSatisfy { food.meal.title.localizedStandardContains($0) } }.eachTitleOnce
+    }
+}
+
+extension FoodDatabase {
+    /// `search` while the user types. When nothing fits, the last word stands for the commonest one that starts with it: "yog" is yogurt.
+    public func search(typed query: String, limit: Int) -> [Food] {
+        let found = search(query, limit: limit)
+        guard found.isEmpty, query.last?.isLetter == true, let last = query.split(whereSeparator: { !$0.isLetter }).last, last.count > 2
+        else { return found }
+        let start = last.lowercased()
+        var counts: [Substring: Int] = [:]
+        for food in foods {
+            for word in food.name.lowercased().split(whereSeparator: { !$0.isLetter }) where word.hasPrefix(start) { counts[word, default: 0] += 1 }
+        }
+        guard let word = counts.max(by: { ($0.value, $1.key) < ($1.value, $0.key) })?.key else { return [] }
+        return search(String(query[..<last.startIndex] + word), limit: limit)
     }
 }
 
@@ -85,12 +103,15 @@ private extension String {
 public struct TypedFood: Equatable, Sendable {
     public var name = ""
     public var grams, kcal, protein, carbs, fat, fiber, sugar, saturatedFat, sodium: Double?
+    /// Not on the form. A drink stays a drink.
+    private var kind = HealthScore.Kind.food
 
     public init() {}
 
     public init(_ meal: MealAnalysis) {
         let total = meal.total
         name = meal.title
+        kind = meal.kind
         (grams, kcal, protein, carbs, fat) = (meal.totalGrams, total.kcal, total.protein, total.carbs, total.fat)
         (fiber, sugar, saturatedFat, sodium) = (total.fiber, total.sugar, total.saturatedFat, total.sodium)
     }
@@ -103,7 +124,7 @@ public struct TypedFood: Equatable, Sendable {
         let serving = Nutrients(
             kcal: kcal, protein: protein ?? 0, carbs: carbs ?? 0, fat: fat ?? 0,
             fiber: fiber, sugar: sugar, saturatedFat: saturatedFat, sodium: sodium)
-        return MealAnalysis(name: name, grams: grams, per100: serving.scaled(by: 100 / grams), source: .user)
+        return MealAnalysis(name: name, grams: grams, per100: serving.scaled(by: 100 / grams), source: .user, kind: kind)
     }
 }
 

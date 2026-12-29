@@ -175,6 +175,25 @@ struct NumberRow: View {
     }
 }
 
+// What a profile can hold, for the first launch and for Personal details.
+
+extension Profile.Sex {
+    static var choices: [(Self, LocalizedStringKey)] { [(.female, "Female"), (.male, "Male"), (.unspecified, "Prefer not to say")] }
+}
+
+extension Profile.Workouts {
+    static var choices: [(Self, LocalizedStringKey)] { [(.zeroToTwo, "0 to 2"), (.threeToFive, "3 to 5"), (.sixOrMore, "6 or more")] }
+}
+
+extension Profile.Diet {
+    static var choices: [(Self, LocalizedStringKey)] {
+        [
+            (.balanced, "Balanced"), (.highProtein, "High protein"), (.lowCarb, "Low carb"), (.keto, "Keto"), (.pescatarian, "Pescatarian"),
+            (.vegetarian, "Vegetarian"), (.vegan, "Vegan"),
+        ]
+    }
+}
+
 extension Double {
     /// Kilograms as the user reads them, such as "71.0 kg" or "156.5 lb".
     func asWeight(_ units: CalorieCore.Settings.Units, decimals: ClosedRange<Int> = 1...1) -> String {

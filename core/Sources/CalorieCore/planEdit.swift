@@ -6,6 +6,9 @@ extension GoalPlan {
         notes.contains(.underEighteen) || notes.contains(.underweight) ? max(minimumKcal, maintenanceKcal) : minimumKcal
     }
 
+    /// What to tell the user about the plan. The cap on protein changes nothing for them, so it stays out.
+    public var advice: [String] { notes.compactMap { if case .proteinCapped = $0 { nil } else { $0.text } } }
+
     /// The plan with calories set by hand, never under `leastKcal`. The macros keep their shares and the goal date moves.
     public func changed(toKcal wanted: Int, for profile: Profile, on today: Date, calendar: Calendar) -> GoalPlan {
         var plan = self

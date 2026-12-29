@@ -90,7 +90,11 @@ extension Diary {
             "Date,Time,Type,Meal,Name,Amount,Unit,Calories,Protein (g),Carbs (g),Fat (g),Fiber (g),Sugar (g),Saturated fat (g),Trans fat (g),"
                 + "Cholesterol (mg),Sodium (mg),Potassium (mg),Calcium (mg),Iron (mg),Vitamin D (µg)"
         ]
-        func text(_ text: String) -> String { "\"\(text.replacingOccurrences(of: "\"", with: "\"\""))\"" }
+        /// A name can come from a public list. One that starts like a formula must stay text in a spreadsheet.
+        func text(_ text: String) -> String {
+            let plain = text.first.map { "=+-@".contains($0) } == true ? "'" + text : text
+            return "\"\(plain.replacingOccurrences(of: "\"", with: "\"\""))\""
+        }
         func number(_ number: Double?) -> String { number.map { String(($0 * 100).rounded() / 100) } ?? "" }
         func add(
             _ day: Day, _ date: Date?, _ type: String, meal: String = "", name: String = "", _ amount: Double?, _ unit: String,

@@ -47,17 +47,19 @@ public struct RoutineClient: Sendable {
     /// Uploads the meal and starts the routine. Keep the id to collect the answer, also after a restart.
     public func start(_ request: MealRequest, correcting earlier: String? = nil) async throws -> String {
         struct Made: Decodable { var id, ticket: String }
-        let made = try JSONDecoder().decode(Made.self, from: await askRelay("POST", "meals", body: Self.upload(request, correcting: earlier)))
+        let reply = try await askRelay("POST", "meals", body: Self.upload(request, correcting: earlier))
+        guard let made = try? JSONDecoder().decode(Made.self, from: reply) else { throw ModelError.badAnswer("The relay did not take the meal.") }
         do { try await fire("meal \(made.id) ticket \(made.ticket)") } catch {
-            _ = try? await askRelay("DELETE", "meals/\(made.id)")
+            // On its own, because this task may be cancelled.
+            Task { await discard(made.id) }
             throw error
         }
         return made.id
     }
 
     /// The finished meal, or nil while the routine still works. Throws `badAnswer` when the relay no longer has it.
-    public func collect(_ id: String, request: MealRequest) async throws -> MealAnalysis? {
-        try Self.meal(from: await askRelay("GET", "meals/\(id)"), request: request, database: database)
+    public func collect(_ id: String, request: MealRequest, correcting change: Modification? = nil) async throws -> MealAnalysis? {
+        try Self.meal(from: await askRelay("GET", "meals/\(id)"), request: request, correcting: change, database: database)
     }
 
     /// What the relay stores for the routine.
@@ -75,13 +77,15 @@ public struct RoutineClient: Sendable {
     }
 
     /// Reads the relay's reply. Nil while the routine still works.
-    public static func meal(from reply: Data, request: MealRequest, database: FoodDatabase = .bundled) throws -> MealAnalysis? {
+    public static func meal(
+        from reply: Data, request: MealRequest, correcting change: Modification? = nil, database: FoodDatabase = .bundled
+    ) throws -> MealAnalysis? {
         struct Status: Decodable { var state: String; var answer: RoutineAnswer? }
         let status: Status
         do { status = try JSONDecoder().decode(Status.self, from: reply) } catch { throw ModelError.badAnswer("routine: \(error)") }
         guard status.state == "done" else { return nil }
         guard let answer = status.answer else { throw ModelError.badAnswer("routine: empty") }
-        return MealAnalyzer(client: NoModel(), database: database).meal(fromRoutine: answer, request: request)
+        return try MealAnalyzer(client: NoModel(), database: database).meal(fromRoutine: answer, request: request, correcting: change)
     }
 
     /// Call once the meal is saved on the phone.
@@ -117,9 +121,13 @@ public struct RoutineClient: Sendable {
         switch response.statusCode {
         case 401, 403: throw isRoutine ? ModelError.badKey : ModelError.server(status: 401, message: "Sign in to Transbay again.")
         case 404: throw isRoutine ? ModelError.badKey : ModelError.badAnswer("The relay no longer has this meal.")
-        case 429, 503: throw ModelError.rateLimited(retryAfter: response.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init))
+        case 429: throw ModelError.rateLimited(retryAfter: response.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init))
         case 500...: throw ModelError.overloaded
-        default: throw ModelError.server(status: response.statusCode, message: "Something went wrong (\(response.statusCode)).")
+        case 400 where isRoutine: throw ModelError.server(status: 400, message: "Your routine is paused. Turn it on at claude.ai.")
+        default:
+            struct Reply: Decodable { var error: String }
+            let reason = (try? JSONDecoder().decode(Reply.self, from: data))?.error
+            throw ModelError.server(status: response.statusCode, message: reason ?? "Something went wrong (\(response.statusCode)).")
         }
     }
 

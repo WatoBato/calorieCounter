@@ -30,7 +30,9 @@ public struct ExerciseText: Hashable, Sendable {
             }
         }
         minutes = minutes.flatMap { $0 > 0 && $0 <= 1440 ? $0 : nil }
-        if let metersPerHour, let minutes { meters = metersPerHour * minutes / 60 }
+        if let metersPerHour, metersPerHour > 0 {
+            if let minutes { meters = metersPerHour * minutes / 60 } else if let meters { minutes = (meters / metersPerHour * 60).rounded() }
+        }
         if activity == nil || minutes == nil || (meters != nil && activity != .run) { isSure = false }
         if activity != .run { meters = nil }
         // A run without a time: 6 mph, the pace of medium effort.

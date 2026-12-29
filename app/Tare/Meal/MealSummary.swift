@@ -11,15 +11,17 @@ struct MealSummary: View {
     @State private var name = ""
 
     private var total: Nutrients { meal.meal.total }
+    /// The AI's answer takes the place of the meal, so a change made now would be lost.
+    private var isLocked: Bool { model.isBeingModified(meal) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            title
+            title.disabled(isLocked)
             calories
             RangeBar(range: meal.meal.kcalRange, kcal: total.kcal).padding(.top, 14)
             macros.padding(.top, 12)
             MealNote(meal: meal, open: open)
-            items.padding(.top, 10)
+            items.disabled(isLocked).padding(.top, 10)
             amounts.padding(.top, 14)
         }
         .foregroundStyle(.ink)
@@ -50,6 +52,7 @@ struct MealSummary: View {
             Spacer()
             Text("calories").font(.system(size: 17)).foregroundStyle(.muted)
         }
+        .lineLimit(1).minimumScaleFactor(0.5)
     }
 
     private var macros: some View {
@@ -97,6 +100,7 @@ struct MealSummary: View {
                     Text(meal.meal.servings.formatted(.number.precision(.fractionLength(0...2)))).monospacedDigit().padding(.trailing, 6)
                 }
             }
+            .disabled(isLocked)
             Thin()
             ValueRow("Amount eaten") {
                 Picker("Amount eaten", selection: binding(\.shareEaten)) {
@@ -106,6 +110,7 @@ struct MealSummary: View {
                 }
                 .labelsHidden().tint(.muted).padding(.trailing, -12)
             }
+            .disabled(isLocked)
             Thin()
             Button { open(.sources) } label: {
                 ValueRow("Health score and sources") { Icon(.chevron, size: 16).foregroundStyle(.mid) }
@@ -183,23 +188,24 @@ private struct MealNote: View {
 
     var body: some View {
         if let waiting = model.queue.meals.first(where: { $0.id == meal.id }) {
+            // A routine that has the meal in hand goes on through a limit.
+            let isPaused = waiting.relayId == nil && (model.queue.pausedUntil.map { $0 > model.now } ?? false)
             VStack(alignment: .leading, spacing: 10) {
-                if let problem = waiting.problem {
-                    Text(problem)
-                    HStack(spacing: 24) {
-                        Button("Try again") { model.retry() }
-                        Button("Discard") { model.drop(waiting) }
-                    }
-                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(.ink)
+                if let problem = waiting.problem { Text(problem) } else if isPaused {
+                    if model.queue.isAtLimit { Text("Waiting for your limit to reset") } else { Text("Waiting to try again") }
                 } else {
                     HStack(spacing: 10) {
-                        // A routine that has the meal in hand goes on through a limit.
-                        if model.queue.isAtLimit, waiting.relayId == nil { Text("Waiting for your limit to reset") } else {
-                            TurningRing()
-                            Text("Counting again")
-                        }
+                        TurningRing()
+                        Text("Counting again")
                     }
                 }
+                HStack(spacing: 24) {
+                    if waiting.problem != nil || isPaused {
+                        if model.hasProvider { Button("Try again") { model.retry() } } else { Button("Set up") { model.setUpAI() } }
+                    }
+                    Button("Discard") { model.drop(waiting) }
+                }
+                .font(.system(size: 15, weight: .semibold)).foregroundStyle(.ink)
             }
             .buttonStyle(.plain).font(.system(size: 15)).foregroundStyle(.muted).padding(.top, 14)
         } else if let question = meal.meal.question {

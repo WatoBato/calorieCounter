@@ -51,6 +51,16 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     #expect(diary.loggingStreak(now: noon, calendar: calendar).current == 2)
 }
 
+@Test func editingTheOnlyMealOfADayKeepsThePlanOfThatDay() {
+    var diary = Diary()
+    let id = UUID()
+    diary.setPlan(plan(2500), profile: nil, today: today.adding(-5))
+    diary.log(food(2500, days: -1, id: id))
+    diary.setPlan(plan(1800), profile: nil, today: today)
+    diary.log(food(2450, days: -1, id: id))
+    #expect(diary.budget(on: today.adding(-1), calendar: calendar)?.calories.goal == 2500)
+}
+
 @Test func burnedCaloriesCountOnceTheWeekPassesThePlan() {
     var diary = Diary()
     let plan = plan(2000)
@@ -103,6 +113,9 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     defer { try? FileManager.default.removeItem(at: store.folder) }
     try Data("{".utf8).write(to: store.folder.appendingPathComponent("days/2027-01.json"))
     #expect(throws: (any Error).self) { try store.load() }
+    #expect(try store.loadQueue() == MealQueue())
+    try Data("{".utf8).write(to: store.folder.appendingPathComponent("queue.json"))
+    #expect(throws: (any Error).self) { try store.loadQueue() }
 }
 
 @Test func photosNobodyUsesGoAfterADay() throws {
@@ -140,8 +153,15 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     #expect(queue.inHand.map(\.id) == [first.id])
     queue.fail(first.id, with: ModelError.network("offline"), at: noon)
     #expect(queue.inHand.map(\.id) == [first.id])  // the answer still waits on the relay
+    queue.fail(first.id, with: ModelError.server(status: 401, message: "Sign in again."), at: noon)
+    #expect(queue.inHand.isEmpty && queue.meals[0].problem == "Sign in again.")
+    queue.retryAll()
+    #expect(queue.inHand.map(\.id) == [first.id])  // collected after the sign-in, not started again
     queue.fail(first.id, with: ModelError.badAnswer("gone"), at: noon)
     #expect(queue.inHand.isEmpty && queue.meals.count == 2)
+    queue.start(first.id, relayId: "m2", at: noon)
+    queue.takeBack()
+    #expect(queue.next(at: noon)?.id == first.id)
 }
 
 @Test func aRoutineThatNeverAnswersIsGivenUp() async throws {
@@ -156,5 +176,20 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     let client = RoutineClient(routine: .init(id: "r", token: "t"), relay: URL(string: "https://relay.example.com")!, transport: Waiting()) { "signIn" }
     let counter = MealCounter(.routine(client))
     guard case .working("m1") = try await counter.work(on: queue.inHand[0], now: noon.addingTimeInterval(60)) else { Issue.record("not working"); return }
+    await #expect(throws: ModelError.badAnswer("The routine did not answer.")) { try await counter.work(on: queue.inHand[0], now: noon.addingTimeInterval(1900)) }
+}
+
+@Test func aRelayThatIsShutHoldsAMealNoLongerThanARoutineNeeds() async throws {
+    var queue = MealQueue()
+    let meal = queue.add(MealRequest(note: "a"), at: noon)
+    queue.start(meal.id, relayId: "m1", at: noon)
+    struct Shut: HttpTransport {
+        func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            (Data(), HTTPURLResponse(url: request.url!, statusCode: 429, httpVersion: nil, headerFields: ["Retry-After": "864000"])!)
+        }
+    }
+    let client = RoutineClient(routine: .init(id: "r", token: "t"), relay: URL(string: "https://relay.example.com")!, transport: Shut()) { "signIn" }
+    let counter = MealCounter(.routine(client))
+    await #expect(throws: ModelError.rateLimited(retryAfter: 864_000)) { try await counter.work(on: queue.inHand[0], now: noon.addingTimeInterval(60)) }
     await #expect(throws: ModelError.badAnswer("The routine did not answer.")) { try await counter.work(on: queue.inHand[0], now: noon.addingTimeInterval(1900)) }
 }

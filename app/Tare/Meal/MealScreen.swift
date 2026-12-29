@@ -1,18 +1,19 @@
 import CalorieCore
 import SwiftUI
 
-/// A meal in the diary, by id. Empty when it is gone.
+/// A meal in the diary, by id. Goes back when it is gone.
 struct MealScreen: View {
     let id: UUID
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let meal = model.diary.meal(id)
-        Group {
-            if let meal { MealView(draft: Draft(meal: meal), isNew: false) }
+        if let meal = model.diary.meal(id) {
+            MealView(draft: Draft(meal: meal), isNew: false)
+        } else {
+            // A real view, because an empty one would never appear.
+            Color.base.ignoresSafeArea().onAppear { dismiss() }
         }
-        .onChange(of: meal == nil, initial: true) { _, isGone in if isGone { dismiss() } }
     }
 }
 
@@ -90,17 +91,18 @@ struct MealView: View {
     private var bar: some View {
         GlassEffectContainer(spacing: 12) {
             HStack(spacing: 12) {
-                if isNew {
-                    WideButton("Modify", isMain: false) { open(.modify(question: nil)) }.frame(width: 121)
-                    WideButton("Save", action: save).accessibilityIdentifier("save")
-                } else {
-                    WideButton("Modify", isMain: false) { open(.modify(question: nil)) }.disabled(model.isBeingModified(meal))
-                    more
-                }
+                WideButton("Modify", isMain: false) { open(.modify(question: nil)) }
+                    .frame(maxWidth: isNew ? 121 : .infinity).disabled(model.isBeingModified(meal))
+                if isNew { WideButton("Save", action: save).accessibilityIdentifier("save") } else { more }
             }
         }
         .padding(.horizontal, 20)
-        .alert("Set up AI in You first", isPresented: $needsAI) { Button("OK") {} } message: { Text("You can also tap an item to change it.") }
+        .alert("Set up AI first", isPresented: $needsAI) {
+            Button("Set up") { model.setUpAI() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("You can also tap an item to change it.")
+        }
     }
 
     private var more: some View {
@@ -136,17 +138,19 @@ struct MealView: View {
         if let item = meal.meal.items.first, meal.meal.items.count == 1 { panel = .item(item) } else { needsAI = true }
     }
 
-    /// Adds the new meal to the diary and closes the cover that holds this screen.
+    private var isLogged: Bool { model.diary.meal(draft.id) != nil }
+
+    /// Adds the new meal to the diary and closes the cover that holds this screen. A meal that could not be saved stays open.
     private func save() {
         model.log(draft, photo: picture)
+        guard isLogged else { return }
         logged += 1
         model.cover = nil
-        model.panel = nil
     }
 
     private func send(_ words: String) {
         if isNew { save() }
-        model.modify(meal, words: words)
+        if isLogged { model.modify(meal, words: words) }
     }
 
     private func put(_ item: MealItem) {
@@ -187,5 +191,14 @@ private struct MealBanner: View {
             .visualEffect { content, geometry in
                 content.scaleEffect(1 + max(0, geometry.frame(in: .scrollView).minY) / 270, anchor: .bottom)
             }
+    }
+}
+
+extension AppModel {
+    /// Closes the cover and opens the page where the AI is set up.
+    func setUpAI() {
+        cover = nil
+        path[.you] = [.provider]
+        tab = .you
     }
 }

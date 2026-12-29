@@ -54,3 +54,9 @@ func nobodyAtRiskCanSetALossByHand(profile: Profile) throws {
     let more = ours.changed(toKcal: ours.kcal + 200, for: profile, on: today, calendar: calendar)
     #expect(more.leastKcal == ours.leastKcal)
 }
+
+@Test func adviceLeavesOutTheCapOnProtein() throws {
+    var ours = try plan(person())
+    ours.notes = [.proteinCapped(grams: 120), .ketoCare]
+    #expect(ours.advice == [PlanNote.ketoCare.text])
+}

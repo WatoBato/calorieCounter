@@ -5,15 +5,18 @@ import SwiftUI
 /// Progress photos, newest first, after a button that adds one.
 struct BodyPhotoStrip: View {
     @Environment(AppModel.self) private var model
+    /// Set until the photo is in the diary. One that is in iCloud can take a while.
     @State private var picked: PhotosPickerItem?
     @State private var opened: BodyPhoto?
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: 8) {
+            LazyHStack(spacing: 8) {
                 PhotosPicker(selection: $picked, matching: .images) {
                     Icon(.plus).foregroundStyle(.ink).frame(width: 72, height: 96).background(.track, in: .rect(cornerRadius: 16))
                 }
+                .disabled(picked != nil)
+                if picked != nil { ProgressView().frame(width: 72, height: 96).background(.track, in: .rect(cornerRadius: 16)) }
                 ForEach(model.diary.about.bodyPhotos.reversed()) { photo in
                     Button { opened = photo } label: { thumbnail(photo) }
                 }
@@ -22,11 +25,14 @@ struct BodyPhotoStrip: View {
             .padding(.horizontal, 16)
         }
         .scrollIndicators(.hidden)
+        .frame(height: 96)
         .animation(.snappy, value: model.diary.about.bodyPhotos)
         .onChange(of: picked) { _, item in
             guard let item else { return }
-            picked = nil
-            Task { await add(item) }
+            Task {
+                await add(item)
+                picked = nil
+            }
         }
         .fullScreenCover(item: $opened) { BodyPhotosView(shown: $0.id) }
     }
@@ -40,17 +46,9 @@ struct BodyPhotoStrip: View {
     }
 
     private func add(_ item: PhotosPickerItem) async {
-        if let picture = await smallCopy(of: item) { model.addBodyPhoto(picture) } else {
+        if let data = try? await item.loadTransferable(type: Data.self), let picture = await smallJpeg(data) { model.addBodyPhoto(picture) } else {
             model.notice = String(localized: "That photo could not be opened. Check your connection, or pick another one.")
         }
-    }
-
-    /// Without the time and place that a photo carries.
-    private func smallCopy(of item: PhotosPickerItem) async -> Data? {
-        guard let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else { return nil }
-        let scale = min(1, 1600 / max(image.size.width, image.size.height))
-        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-        return await image.byPreparingThumbnail(ofSize: size)?.jpegData(compressionQuality: 0.85)
     }
 }
 
@@ -59,6 +57,7 @@ private struct BodyPhotosView: View {
     @State var shown: UUID
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
     @State private var compares = false
     @State private var asksToDelete = false
 
@@ -83,6 +82,8 @@ private struct BodyPhotosView: View {
         }
         .padding(16)
         .background(.base)
+        // Not in the picture that iOS keeps for the app switcher.
+        .overlay { if phase != .active { Color.base.ignoresSafeArea() } }
     }
 
     private var bar: some View {

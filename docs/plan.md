@@ -65,7 +65,7 @@ The relay ([`relay/`](../relay)) is one small Go program:
 
 - People sign in with Transbay Accounts. The relay checks the sign-in itself, against the published keys.
 - The app starts the routine, so the relay never holds a Claude token.
-- It uses 5 to 10 MB of memory and sleeps when idle. On Railway that is about 2 cents a month at five meals a day, and about 10 cents if it never slept. It meters itself and stops taking work at 40 cents, until the next month.
+- It uses 5 to 10 MB of memory and sleeps when idle. On Railway that is about 2 cents a month at five meals a day, and about 10 cents if it never slept. It meters itself, stops taking work at 35 cents, and stops listening at 40, until the next month.
 
 Anthropic marks the trigger experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. The prompt, the relay and the reply have run together on one machine. A real routine has not been tried yet.
 

@@ -43,16 +43,15 @@ struct WeightProgress: View {
     }
 
     private func header(hasWeights: Bool) -> some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 0) {
             if let kg = model.diary.weightKg {
-                let weight = model.shown(weightKg: kg)
+                let isUs = model.settings.units == .us
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(weight.number).bigNumberStyle(48).foregroundStyle(.ink).contentTransition(.numericText())
-                    Text(weight.unit)
+                    Text((isUs ? BodyUnits.pounds(kilograms: kg) : kg).short).bigNumberStyle(48).foregroundStyle(.ink).contentTransition(.numericText())
+                    Text(isUs ? "lb" : "kg")
                 }
             }
-            RoundButton(.plus) { model.panel = .weight }.foregroundStyle(.ink)
-            Spacer(minLength: 0)
+            Spacer()
             if hasWeights { spanMenu }
         }
         .font(.system(size: 17)).foregroundStyle(.muted)
@@ -79,9 +78,8 @@ struct WeightProgress: View {
         if let plan = model.diary.about.plan, plan.goal != .maintain, let target = model.diary.about.profile?.targetWeightKg,
            let kg = model.diary.weightKg {
             let left = max(0, plan.goal == .lose ? kg - target : target - kg)
-            let weight = model.shown(weightKg: left)
             HStack(spacing: 10) {
-                NumberTile("\(weight.number) \(weight.unit)", "to your goal")
+                NumberTile(left.asWeight(model.settings.units, decimals: 0...1), "to your goal")
                 if left > 0, let day = history.goalDate(goalKg: target, today: model.today) { NumberTile(about(day), "at this pace") }
             }
         }
@@ -184,12 +182,5 @@ private extension BodyMassIndex.Band {
         case .overweight: "overweight"
         case .obese: "obese"
         }
-    }
-}
-
-extension AppModel {
-    /// A body weight in the user's units: "74.6" and "kg".
-    func shown(weightKg kg: Double) -> (number: String, unit: String) {
-        settings.units == .us ? (BodyUnits.pounds(kilograms: kg).short, "lb") : (kg.short, "kg")
     }
 }

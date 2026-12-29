@@ -1,4 +1,5 @@
 import CalorieCore
+import Network
 import SwiftUI
 import UIKit
 
@@ -13,7 +14,10 @@ final class AppModel {
     /// The day that Today shows. New meals go on this day.
     var shownDay: Day
 
-    var tab = AppTab.today
+    var tab = AppTab.today {
+        // Only Today shows which day it is on, so elsewhere new things go on today.
+        didSet { if tab != .today { shownDay = today } }
+    }
     var path: [AppTab: [Route]] = [:]
     var cover: Cover?
     var panel: Panel?
@@ -32,11 +36,19 @@ final class AppModel {
     @ObservationIgnored private let store: DiaryStore
     @ObservationIgnored private let clock: () -> Date
     @ObservationIgnored private var runner: Task<Void, Never>?
+    /// Goes on with the queue when a pause ends while the app is open.
+    @ObservationIgnored private var alarm: Task<Void, Never>?
+    @ObservationIgnored private let network = NWPathMonitor()
+    @ObservationIgnored private var isOnline = true
     @ObservationIgnored private let thumbnails = NSCache<NSString, UIImage>()
     /// Set when the diary on disk could not be read. Nothing is saved then, so nothing is lost.
     private(set) var loadProblem: String?
 
-    var now: Date { clock() }
+    /// Reads `today` too, so that views that use it look again when the day turns.
+    var now: Date {
+        _ = today
+        return clock()
+    }
     var settings: Settings { diary.about.settings }
     var plan: GoalPlan? { diary.plan(on: shownDay) }
 
@@ -48,30 +60,44 @@ final class AppModel {
         // Only an unwritable phone could fail here, and then no app would run.
         store = try! DiaryStore(folder: folder)
         accounts = TransbayAccounts(address: AppConfig.accounts)
+        // iOS keeps the Keychain when an app is deleted. A new install starts without the old keys.
+        if !FileManager.default.fileExists(atPath: folder.appending(path: "about.json").path) { secrets.deleteAll() }
         let session = secrets.session
         username = session?.username
         signIn = SignIn(accounts: accounts, session: session) { secrets.session = $0 }
-        do { diary = try store.load() } catch { loadProblem = "Your diary could not be opened. Nothing was changed. Close the app and try again." }
-        queue = store.loadQueue()
+        load()
+        network.pathUpdateHandler = { path in
+            let isOnline = path.status == .satisfied
+            Task { @MainActor in self.networkChanged(isOnline: isOnline) }
+        }
+        network.start(queue: .main)
+    }
+
+    private func load() {
+        do { (diary, queue, loadProblem) = (try store.load(), try store.loadQueue(), nil) } catch {
+            loadProblem = String(localized: "Your diary could not be opened. Nothing was changed. Close the app and try again.")
+        }
     }
 
     // MARK: Changing the diary
 
-    /// The one way to change the diary: it saves, and tells the widgets.
-    func change(_ edit: (inout Diary) -> Void) {
+    /// The one way to change the diary: it saves, and tells the widgets. False when nothing could be saved; the user then hears why.
+    @discardableResult
+    func change(_ edit: (inout Diary) -> Void) -> Bool {
         guard loadProblem == nil else {
             notice = loadProblem
-            return
+            return false
         }
         let old = diary
         edit(&diary)
-        guard diary != old else { return }
+        guard diary != old else { return true }
         do { try store.save(diary, replacing: old) } catch {
             diary = old
-            notice = "That could not be saved. Your phone may be out of space."
-            return
+            notice = String(localized: "That could not be saved. Your phone may be out of space.")
+            return false
         }
         publish()
+        return true
     }
 
     func changeSettings(_ edit: (inout Settings) -> Void) { change { edit(&$0.about.settings) } }
@@ -91,13 +117,15 @@ final class AppModel {
         LoggedMeal(date: logDate, calendar: calendar, origin: origin, meal: meal, photo: photo, request: request)
     }
 
-    /// Adds a meal, or saves the changes to one.
-    func log(_ meal: LoggedMeal, photo: Data? = nil) {
+    /// Adds a meal, or saves the changes to one. False when it could not be saved.
+    @discardableResult
+    func log(_ meal: LoggedMeal, photo: Data? = nil) -> Bool {
         var meal = meal
         if let photo { meal.photo = (try? store.savePhoto(photo)) ?? meal.photo }
-        change { $0.log(meal) }
+        guard change({ $0.log(meal) }) else { return false }
         celebrate()
         if settings.usesHealth { Task { await health.save(meal) } }
+        return true
     }
 
     func log(_ draft: Draft) { log(draft.meal, photo: draft.photo) }
@@ -107,14 +135,13 @@ final class AppModel {
 
     /// Puts a copy on another day, at the same time of day.
     func copy(_ meal: LoggedMeal, to day: Day) {
-        let date = calendar.date(byAdding: .day, value: day.number - meal.day.number, to: meal.date) ?? day.noon(in: calendar)
-        log(LoggedMeal(date: date, calendar: calendar, origin: meal.origin, meal: meal.meal, photo: meal.photo, request: meal.request))
+        let date = calendar.date(byAdding: .day, value: day.number - Day(meal.date, calendar: calendar).number, to: meal.date) ?? day.noon(in: calendar)
+        log(LoggedMeal(date: date, day: day, calendar: calendar, origin: meal.origin, meal: meal.meal, photo: meal.photo, request: meal.request))
     }
 
     func delete(_ meal: LoggedMeal) {
         if let waiting = queue.meals.first(where: { $0.id == meal.id }) { drop(waiting) }
-        change { $0.remove(mealId: meal.id) }
-        Task { await health.remove(mealId: meal.id) }
+        if change({ $0.remove(mealId: meal.id) }) { Task { await health.remove(mealId: meal.id) } }
     }
 
     func delete(_ exercise: Exercise) {
@@ -125,18 +152,17 @@ final class AppModel {
     }
 
     func delete(_ weight: WeightEntry) {
-        change { diary in
+        let isGone = change { diary in
             diary.about.weights.removeAll { $0.id == weight.id }
             diary.about.deletedIds.insert(weight.id)
         }
-        Task { await health.remove(weightId: weight.id) }
+        if isGone { Task { await health.remove(weightId: weight.id) } }
     }
 
     /// Takes back the last drink of a day.
     func removeLastWater(on day: Day) {
         guard let drink = diary[day].water.last else { return }
-        change { $0.removeLastWater(on: day) }
-        Task { await health.remove(waterId: drink.id) }
+        if change({ $0.removeLastWater(on: day) }) { Task { await health.remove(waterId: drink.id) } }
     }
 
     func log(_ exercise: Exercise) {
@@ -146,20 +172,26 @@ final class AppModel {
 
     func log(water ml: Double) {
         let drink = Water(date: logDate, ml: ml, calendar: calendar)
-        change { $0.log(drink) }
+        guard change({ $0.log(drink) }) else { return }
         celebrate()
         if settings.usesHealth { Task { await health.save(drink) } }
     }
 
     func log(weightKg kg: Double) {
-        let entry = WeightEntry(date: logDate, kg: kg, calendar: calendar)
-        change { $0.log(entry) }
+        let date = logDate
+        // One weigh-in a day: a second one takes the place of the first, in Apple Health too.
+        let earlier = diary.about.weights.first { $0.day == Day(date, calendar: calendar) }
+        let entry = WeightEntry(id: earlier?.id ?? UUID(), date: date, kg: kg, calendar: calendar)
+        guard change({ $0.log(entry) }) else { return }
         celebrate()
         if settings.usesHealth { Task { await health.save(entry) } }
     }
 
     func addBodyPhoto(_ picture: Data) {
-        guard let name = try? store.savePhoto(picture) else { return }
+        guard let name = try? store.savePhoto(picture) else {
+            notice = String(localized: "That photo could not be saved. Your phone may be out of space.")
+            return
+        }
         change { $0.about.bodyPhotos.append(BodyPhoto(day: today, photo: name)) }
     }
 
@@ -195,11 +227,10 @@ final class AppModel {
     // MARK: Counting with AI
 
     /// Puts a meal in line for the AI and starts on it. It shows on Today at once.
-    /// `photo` is the picture to keep in the diary.
-    func count(_ request: MealRequest, photo: Data? = nil) {
+    func count(_ request: MealRequest) {
         let id = UUID()
-        if let picture = photo ?? request.photos.first?.data { _ = try? store.savePhoto(picture, name: Self.photoName(id)) }
-        changeQueue { $0.add(request, at: logDate, id: id) }
+        if let picture = request.photos.first?.data { _ = try? store.savePhoto(picture, name: Self.photoName(id)) }
+        changeQueue { $0.add(request, at: logDate, calendar: calendar, id: id) }
         run()
         // Asks once, now that there is something to tell the user about.
         Task { _ = await Notices.ask() }
@@ -211,14 +242,19 @@ final class AppModel {
         if let picture = meal.photo.flatMap({ try? Data(contentsOf: store.photoFile($0)) }), meal.origin == .photo {
             request.photos = [MealPhoto(data: picture, mediaType: .jpeg)]
         }
-        changeQueue { $0.add(request, at: meal.date, id: meal.id, modifies: Modification(meal: meal.meal, words: words)) }
+        changeQueue { $0.add(request, at: meal.date, calendar: calendar, id: meal.id, modifies: Modification(meal: meal.meal, words: words)) }
         run()
     }
 
     func drop(_ meal: QueuedMeal) {
         changeQueue { $0.remove(meal.id, wasCounted: false) }
-        if let id = meal.relayId, let client = routineClient { Task { await client.discard(id) } }
+        discard(meal.relayId)
         planAhead()
+    }
+
+    /// Deletes a meal from the relay.
+    private func discard(_ relayId: String?) {
+        if let relayId, let client = routineClient { Task { await client.discard(relayId) } }
     }
 
     /// Tries everything in the queue again now.
@@ -232,7 +268,7 @@ final class AppModel {
 
     /// Meals in the queue that belong to a day. A meal being modified is not here: it already has its row.
     func waiting(on day: Day) -> [QueuedMeal] {
-        queue.meals.filter { Day($0.loggedAt, calendar: calendar) == day && $0.modifies == nil }
+        queue.meals.filter { $0.day == day && $0.modifies == nil }
     }
 
     func isBeingModified(_ meal: LoggedMeal) -> Bool { queue.meals.contains { $0.id == meal.id && $0.problem == nil } }
@@ -265,14 +301,25 @@ final class AppModel {
     private var keyChanges = 0
 
     /// True once meals can be counted.
-    var hasProvider: Bool {
+    var hasProvider: Bool { settings.provider.map { state(of: $0) == .connected } ?? false }
+
+    func state(of provider: Settings.Provider) -> ProviderState {
         _ = keyChanges
-        return counter != nil && (settings.provider != .routine || username != nil)
+        switch provider {
+        case .routine:
+            guard secrets.routine != nil, secrets.relay != nil else { return .notSetUp }
+            return username == nil ? .signedOut : .connected
+        case .apiKey: return secrets.apiKey == nil ? .notSetUp : .connected
+        case .ownServer: return secrets.ownServer == nil ? .notSetUp : .connected
+        }
     }
 
     private func changeQueue(_ edit: (inout MealQueue) -> Void) {
-        edit(&queue)
-        do { try store.save(queue) } catch { notice = "That meal could not be saved. Your phone may be out of space." }
+        var next = queue
+        edit(&next)
+        guard loadProblem == nil, next != queue else { return }
+        queue = next
+        do { try store.save(queue) } catch { notice = String(localized: "That meal could not be saved. Your phone may be out of space.") }
     }
 
     /// Works through the queue until nothing is left to do now. Safe to call at any time.
@@ -283,15 +330,35 @@ final class AppModel {
             await work()
             runner = nil
             planAhead()
-            if !Task.isCancelled, queue.next(at: now) != nil { run() }
+            // Cancelled in the background, it waits for the app to open. Cancelled in the open app, it starts afresh with the new provider.
+            let goesOn = !Task.isCancelled || UIApplication.shared.applicationState == .active
+            if goesOn, queue.next(at: now) != nil || !queue.inHand.isEmpty { run() }
             UIApplication.shared.endBackgroundTask(background)
         }
     }
 
-    /// Wakes the app, and tells the user, when the queue can go on.
+    /// Sees to it that the queue goes on when its pause ends, with the app open or closed, and that the user hears of it.
     private func planAhead() {
         Background.scheduleNext(queue)
         Notices.limitResets(at: queue.limitResets)
+        alarm?.cancel()
+        guard let wait = queue.pausedUntil?.timeIntervalSince(now), wait > 0 else { return }
+        alarm = Task {
+            try? await Task.sleep(for: .seconds(wait))
+            if !Task.isCancelled { run() }
+        }
+    }
+
+    /// Tries again now what failed for want of a network.
+    private func goOn() {
+        changeQueue { $0.goOn() }
+        run()
+    }
+
+    private func networkChanged(isOnline: Bool) {
+        let isBack = isOnline && !self.isOnline
+        self.isOnline = isOnline
+        if isBack { goOn() }
     }
 
     /// Waits for `run` to finish, for background tasks. Stops it when the task that waits is cancelled.
@@ -307,8 +374,6 @@ final class AppModel {
                 await step(next)
             } else if !queue.inHand.isEmpty {
                 try? await Task.sleep(for: .seconds(4))
-            } else if let until = queue.pausedUntil, until > now, until.timeIntervalSince(now) < 120, !queue.isAtLimit {
-                try? await Task.sleep(for: .seconds(until.timeIntervalSince(now)))
             } else {
                 return
             }
@@ -316,24 +381,24 @@ final class AppModel {
     }
 
     private func step(_ meal: QueuedMeal) async {
-        guard let counter else {
-            changeQueue { $0.fail(meal.id, with: ModelError.missingKey, at: now) }
-            return
-        }
+        var meal = meal
+        // The user may have changed the meal since they asked for the correction.
+        if let logged = diary.meal(meal.id) { meal.modifies?.meal = logged.meal }
         do {
+            guard let counter else { throw ModelError.missingKey }
             let outcome = try await counter.work(on: meal, now: now)
-            // Deleted while we waited.
-            guard queue.meals.contains(where: { $0.id == meal.id }) else { return }
+            // It may have been deleted, or corrected in other words, while we waited.
+            let isWanted = queue.meals.contains { $0.id == meal.id && $0.modifies?.words == meal.modifies?.words }
             switch outcome {
-            case .working(let id): changeQueue { $0.start(meal.id, relayId: id, at: now) }
-            case .counted(let analysis): finish(meal, analysis)
+            case .counted(let analysis): if isWanted { finish(meal, analysis) }
+            case .working(let id):
+                if isWanted, settings.provider == .routine { changeQueue { $0.start(meal.id, relayId: id, at: now) } } else { discard(id) }
             }
-        } catch is CancellationError {
-            // The app went to the background. The meal keeps its place.
         } catch TransbayAccounts.Failure.signedOut {
             username = nil
             changeQueue { $0.fail(meal.id, with: ModelError.server(status: 401, message: "Sign in to Transbay again, in AI Provider."), at: now) }
         } catch {
+            // Stopped, not failed: the meal keeps its place.
             guard !Task.isCancelled else { return }
             changeQueue { $0.fail(meal.id, with: error, at: now, waitsForReset: settings.waitsForReset) }
         }
@@ -341,12 +406,18 @@ final class AppModel {
 
     private func finish(_ meal: QueuedMeal, _ analysis: MealAnalysis) {
         var logged = diary.meal(meal.id) ?? LoggedMeal(
-            id: meal.id, date: meal.loggedAt, calendar: calendar, origin: meal.request.photos.isEmpty ? .describe : .photo, meal: analysis,
-            photo: meal.request.photos.isEmpty ? nil : Self.photoName(meal.id), request: meal.request)
+            id: meal.id, date: meal.loggedAt, day: meal.day, calendar: calendar, origin: meal.request.photos.isEmpty ? .describe : .photo,
+            meal: analysis, photo: meal.request.photos.isEmpty ? nil : Self.photoName(meal.id), request: meal.request)
+        var analysis = analysis
+        // The user may have changed these while the AI worked.
+        if meal.modifies != nil { (analysis.servings, analysis.shareEaten) = (logged.meal.servings, logged.meal.shareEaten) }
         logged.meal = analysis
-        log(logged)
+        guard log(logged) else {
+            let problem = String(localized: "This meal could not be saved. Your phone may be out of space.")
+            return changeQueue { $0.fail(meal.id, with: ModelError.server(status: 0, message: problem), at: now) }
+        }
         changeQueue { $0.remove(meal.id, wasCounted: true) }
-        if let id = meal.relayId, let client = routineClient { Task { await client.discard(id) } }
+        discard(meal.relayId)
         if UIApplication.shared.applicationState != .active { Notices.counted(logged) }
     }
 
@@ -359,14 +430,20 @@ final class AppModel {
     }
 
     func signOut() async {
-        await signIn.signOut()
         username = nil
+        await signIn.signOut()
     }
 
     /// Call after a key, a routine or a provider changed, so that views look again and waiting meals go on.
     func providerChanged(to provider: Settings.Provider) {
         keyChanges += 1
         changeSettings { $0.provider = provider }
+        if settings.provider != .routine {
+            for meal in queue.meals { discard(meal.relayId) }
+            changeQueue { $0.takeBack() }
+        }
+        // It may be busy with the old key. It starts again by itself.
+        runner?.cancel()
         retry()
     }
 
@@ -374,15 +451,16 @@ final class AppModel {
 
     /// Call when the app comes to the front, and when the day turns.
     func wake() {
+        if loadProblem != nil { load() }
         let turned = Day(now, calendar: calendar)
-        if turned != today {
-            if shownDay == today { shownDay = turned }
-            today = turned
-        }
+        // A new day opens on itself, so that no meal lands on a day the user looked at yesterday.
+        if turned != today { (today, shownDay) = (turned, turned) }
+        guard loadProblem == nil else { return }
         publish()
-        run()
+        goOn()
         Task { await readHealth() }
-        if loadProblem == nil { store.removeUnusedPhotos(diary, waiting: queue.meals.map { Self.photoName($0.id) }) }
+        let waiting = queue.meals.map { Self.photoName($0.id) }
+        Task.detached(priority: .background) { [store, diary] in store.removeUnusedPhotos(diary, waiting: waiting) }
     }
 
     func open(_ link: DeepLink) {
@@ -390,42 +468,61 @@ final class AppModel {
         path[.today] = []
         tab = .today
         shownDay = today
+        showsMenu = false
         switch link {
         case .today: break
-        case .camera: cover = .camera(.photo)
-        case .barcode: cover = .camera(.barcode)
-        case .search: cover = .search(.recent)
-        case .water: panel = .water
+        case .camera: (panel, cover) = (nil, .camera(.photo))
+        case .barcode: (panel, cover) = (nil, .camera(.barcode))
+        case .search: (panel, cover) = (nil, .search(.recent))
+        case .water: (cover, panel) = (nil, .water)
         }
     }
 
     private func readHealth() async {
         guard settings.usesHealth else { return }
-        let day = today
-        let steps = await health.steps(on: day, calendar: calendar)
-        let workouts = await health.workouts(on: day, calendar: calendar)
+        // Yesterday went on after the app was last open.
+        for day in [today.adding(-1), today] {
+            let steps = await health.steps(on: day, calendar: calendar)
+            let workouts = await health.workouts(on: day, calendar: calendar)
+            // Turned off, or everything deleted, while we waited.
+            guard settings.usesHealth else { return }
+            change { diary in
+                if let steps { diary.setSteps(steps, on: day) }
+                for workout in workouts where !diary.about.deletedIds.contains(workout.id) {
+                    // It stays on the day it was first logged on, also after a change of time zone.
+                    let home = diary.days.first { $0.value.exercises.contains { $0.id == workout.id } }?.key ?? day
+                    if !diary[home].exercises.contains(workout) { diary.log(workout, on: home) }
+                }
+            }
+        }
         let weight = await health.latestWeight(calendar: calendar)
+        guard settings.usesHealth, let weight else { return }
         change { diary in
-            if let steps { diary.setSteps(steps, on: day) }
-            for workout in workouts where !diary[day].exercises.contains(workout) && !diary.about.deletedIds.contains(workout.id) { diary.log(workout, on: day) }
-            if let weight, !diary.about.weights.contains(where: { $0.day >= weight.day }), !diary.about.deletedIds.contains(weight.id) { diary.log(weight) }
+            if !diary.about.weights.contains(where: { $0.day >= weight.day || $0.id == weight.id }), !diary.about.deletedIds.contains(weight.id) { diary.log(weight) }
         }
     }
 
-    var snapshot: DaySnapshot {
-        guard let budget = diary.budget(on: today, calendar: calendar) else { return DaySnapshot(day: today) }
+    /// Today's numbers, and those of the days ahead for when the app does not run. A streak can outlive its last day by three at most.
+    private var snapshot: DaySnapshot {
+        let (logged, onGoal) = (diary.loggedDays, diary.daysOnGoal(calendar: calendar))
         func part(_ progress: DayBudget.Progress) -> DaySnapshot.Part { .init(eaten: progress.eaten, goal: progress.goal) }
-        return DaySnapshot(
-            day: today, calories: part(budget.calories), protein: part(budget.protein), carbs: part(budget.carbs), fat: part(budget.fat),
-            loggingStreak: diary.loggingStreak(now: now, calendar: calendar).current,
-            goalStreak: diary.goalStreak(now: now, calendar: calendar).current)
+        func numbers(on day: Day) -> DaySnapshot {
+            guard let budget = diary.budget(on: day, calendar: calendar) else { return DaySnapshot(day: day) }
+            func streak(_ days: Set<Day>) -> Int { StreakTracker(loggedDays: days, now: day.noon(in: calendar), calendar: calendar).current }
+            return DaySnapshot(
+                day: day, calories: part(budget.calories), protein: part(budget.protein), carbs: part(budget.carbs), fat: part(budget.fat),
+                loggingStreak: streak(logged), goalStreak: streak(onGoal))
+        }
+        var snapshot = numbers(on: today)
+        snapshot.ahead = (1...4).map { numbers(on: today.adding($0)) }
+        return snapshot
     }
 
     private func publish() {
         let snapshot = snapshot
         SharedFolder.write(snapshot)
         DayActivity.update(snapshot, isOn: settings.showsLiveActivity)
-        Notices.setReminders(settings, hasLoggedToday: diary[today].hasFood)
+        Notices.setReminders(settings)
     }
 
     #if DEBUG
@@ -437,19 +534,25 @@ final class AppModel {
     }
     #endif
 
-    /// Deletes everything on this phone, keys too.
+    /// Deletes everything the app keeps: on this phone, its keys, what it saved to Apple Health, and meals on the relay.
     func deleteEverything() async {
+        let (client, onRelay) = (routineClient, queue.meals.compactMap(\.relayId))
+        do { try store.deleteAll() } catch {
+            notice = String(localized: "Not everything could be deleted. Try again.")
+            return
+        }
         runner?.cancel()
-        await signOut()
         secrets.deleteAll()
-        try? store.deleteAll()
         thumbnails.removeAllObjects()
-        diary = Diary()
-        queue = MealQueue()
-        path = [:]
-        tab = .today
-        loadProblem = nil
+        (diary, queue, freshMilestones) = (Diary(), MealQueue(), [])
+        (tab, path, shownDay) = (.today, [:], today)
+        username = nil
         publish()
         planAhead()
+        Notices.clear()
+        await health.removeAll()
+        // Last, because these may wait for the network. The relay asks for the sign-in, so it goes first.
+        for id in onRelay { await client?.discard(id) }
+        await signIn.signOut()
     }
 }

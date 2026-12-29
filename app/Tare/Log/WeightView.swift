@@ -19,6 +19,8 @@ struct WeightView: View {
                 }
                 StartWeightWheels(kg: Binding { kg } set: { picked = $0 }, units: model.settings.units)
                 WideButton("Save") {
+                    // A second tap on the way out does nothing.
+                    guard model.panel != nil else { return }
                     model.log(weightKg: kg)
                     isSaved = true
                     model.panel = nil

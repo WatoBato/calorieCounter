@@ -8,23 +8,26 @@ struct Shot {
     let photos: [MealPhoto]
     let image: UIImage
 
-    /// Nil when none of them can be opened.
-    init?(_ pictures: [Data]) async {
-        var small: [Data] = []
-        for picture in pictures {
-            if let jpeg = await smallJpeg(picture) { small.append(jpeg) }
-        }
-        guard let first = small.first, let image = UIImage(data: first) else { return nil }
-        self.image = image
-        photos = small.map { MealPhoto(data: $0, mediaType: .jpeg) }
+    init?(_ picture: Data) async {
+        guard let jpeg = await smallJpeg(picture) else { return nil }
+        self.init(jpegs: [jpeg])
     }
 
+    /// Nil when one of them can't be opened, so that no part of a meal goes missing unseen.
     init?(_ items: [PhotosPickerItem]) async {
-        var pictures: [Data] = []
+        var jpegs: [Data] = []
+        // One at a time: a raw picture can take 100 MB.
         for item in items {
-            if let picture = try? await item.loadTransferable(type: Data.self) { pictures.append(picture) }
+            guard let picture = try? await item.loadTransferable(type: Data.self), let jpeg = await smallJpeg(picture) else { return nil }
+            jpegs.append(jpeg)
         }
-        await self.init(pictures)
+        self.init(jpegs: jpegs)
+    }
+
+    private init?(jpegs: [Data]) {
+        guard let first = jpegs.first, let image = UIImage(data: first) else { return nil }
+        self.image = image
+        photos = jpegs.map { MealPhoto(data: $0, mediaType: .jpeg) }
     }
 }
 

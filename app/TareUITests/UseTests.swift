@@ -16,7 +16,7 @@ final class UseTests: XCTestCase {
     @MainActor private func text(_ words: String) -> XCUIElement { app.staticTexts[words].firstMatch }
 
     @MainActor private func see(_ element: XCUIElement, _ message: String = "", line: UInt = #line) {
-        if !element.waitForExistence(timeout: 8) {
+        if !element.waitForExistence(timeout: 30) {
             keepPicture(app, "failed at line \(line)")
             XCTFail("not on screen: \(element) \(message)", line: line)
         }

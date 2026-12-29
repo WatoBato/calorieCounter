@@ -24,6 +24,7 @@ func readsPlainWorkouts(text: String, activity: Exercise.Activity, effort: Exerc
 @Test(arguments: [
     ("ran 5 km in 28 minutes", 5000, 28), ("28 min run, 5k", 5000, 28), ("a 3.1 mile run in half an hour", 4988.966, 30),
     ("ran 1 h 10 km", 10_000, 60), ("30 min run at 10 km/h", 5000, 30), ("running at 6 mph for 30 minutes", 4828.032, 30),
+    ("ran 10 km at 15 km/h", 10_000, 40),
 ])
 func readsTheDistanceOfARun(text: String, meters: Double, minutes: Double) throws {
     let found = ExerciseText(text)
@@ -42,7 +43,8 @@ func readsTheDistanceOfARun(text: String, meters: Double, minutes: Double) throw
 // The AI looks at these when there is one. Without it, the parts that were found still help.
 @Test(arguments: [
     ("30 min of table tennis", .tennis, 30), ("20 min run and 20 min yoga", .run, 20), ("tennis", .tennis, nil),
-    ("45 minutes of climbing", nil, 45), ("cycled 20 km in an hour", .cycling, 60), ("not a hard run, 30 min", .run, 30),
+    ("45 minutes of climbing", nil, 45), ("cycled 20 km in an hour", .cycling, 60), ("cycled 30 km at 20 km/h", .cycling, 90),
+    ("not a hard run, 30 min", .run, 30),
     ("10 min run then 20 min run", .run, 10), ("run for 3000 minutes", .run, nil), ("", nil, nil), ("chicken soup", nil, nil),
 ] as [(String, Exercise.Activity?, Double?)])
 func isUnsureOfTheRest(text: String, activity: Exercise.Activity?, minutes: Double?) {

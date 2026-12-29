@@ -82,7 +82,7 @@ struct BarcodeView: View {
 
     /// The photo of the product, when it comes fast enough.
     private func picture(_ product: Product) async -> Data? {
-        guard let url = product.imageUrl, let (data, _) = try? await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 4)),
+        guard let url = product.imageUrl, let (data, _) = try? await URLSessionTransport().send(URLRequest(url: url, timeoutInterval: 4)),
               UIImage(data: data) != nil
         else { return nil }
         return data

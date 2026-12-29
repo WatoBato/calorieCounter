@@ -87,6 +87,7 @@ struct CameraView: View {
                 Group { if mode == .barcode { typing } else { shutterRow } }.padding(.horizontal, 32).frame(height: 76)
                 modeSwitch
             }
+            .allowsHitTesting(work == nil)
             .environment(\.colorScheme, .dark)
         }
     }
@@ -136,7 +137,6 @@ struct CameraView: View {
         .glassEffect(.regular.interactive(), in: .capsule)
         .padding(.horizontal, 60)
         .opacity(shot == nil ? 1 : 0)
-        .allowsHitTesting(work == nil)
     }
 
     private func modeButton(_ title: LocalizedStringKey, _ choice: CameraMode) -> some View {
@@ -156,7 +156,7 @@ struct CameraView: View {
 
     private func press() {
         if let shot { return model.count(shot, with: request) }
-        guard camera.isReady, work == nil else { return }
+        guard work == nil else { return }
         work = .taking
         Task { show(await camera.takePhoto(), or: "That photo could not be taken. Try again.") }
     }
@@ -166,7 +166,7 @@ struct CameraView: View {
         let items = picked
         picked = []
         work = .loading
-        Task { show(await Shot(items), or: "That picture could not be opened. Try another one.") }
+        Task { show(await Shot(items), or: "A picture could not be opened. Check your connection, or pick another one.") }
     }
 
     private func show(_ new: Shot?, or message: LocalizedStringKey) {

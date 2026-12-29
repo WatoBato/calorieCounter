@@ -5,7 +5,6 @@ import SwiftUI
 /// The back camera: what it sees, the photos it takes and the barcodes in front of it.
 @Observable
 final class Camera: NSObject {
-    private(set) var isReady = false
     private(set) var isRefused = false
     /// The barcode in view, while `scansBarcodes` is on.
     private(set) var barcode: Barcode?
@@ -17,8 +16,8 @@ final class Camera: NSObject {
     let session = AVCaptureSession()
     private let output = AVCapturePhotoOutput()
     private let codes = AVCaptureMetadataOutput()
-    /// Everything slow happens here, one after the other.
-    private let queue = DispatchQueue(label: "camera")
+    /// Everything slow happens here, one after the other. Shared, so that a camera has stopped before the next one starts.
+    private static let queue = DispatchQueue(label: "camera")
     @ObservationIgnored private var device: AVCaptureDevice?
     @ObservationIgnored private var level: AVCaptureDevice.RotationCoordinator?
     @ObservationIgnored private var seesBarcode = false
@@ -28,19 +27,25 @@ final class Camera: NSObject {
     func start() async {
         if device == nil { await setUp() }
         guard device != nil, !Task.isCancelled else { return }
-        queue.async { [session] in
-            session.startRunning()
-            Task { @MainActor in self.isReady = session.isRunning }
-        }
         // A barcode still in view from before stays known, or it would open again by itself. One that is gone can be scanned again.
         seesBarcode = false
+        await run()
         try? await Task.sleep(for: .seconds(2))
         if !seesBarcode { barcode = nil }
     }
 
     func stop() {
-        isReady = sample != nil
-        queue.async { [session] in session.stopRunning() }
+        Self.queue.async { [session] in session.stopRunning() }
+    }
+
+    /// Comes back when the camera runs, or can't, as during a video call.
+    private func run() async {
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            Self.queue.async { [session] in
+                session.startRunning()
+                done.resume()
+            }
+        }
     }
 
     private func setUp() async {
@@ -49,7 +54,6 @@ final class Camera: NSObject {
         guard let found = AVCaptureDevice.DiscoverySession(deviceTypes: kinds, mediaType: .video, position: .back).devices.first else {
             #if DEBUG
             sample = Self.sampleTable()
-            isReady = sample != nil
             #endif
             return
         }
@@ -57,8 +61,8 @@ final class Camera: NSObject {
         guard !isRefused, device == nil else { return }
         device = found
         level = AVCaptureDevice.RotationCoordinator(device: found, previewLayer: nil)
-        codes.setMetadataObjectsDelegate(self, queue: queue)
-        queue.async { [session, output, codes] in
+        codes.setMetadataObjectsDelegate(self, queue: Self.queue)
+        Self.queue.async { [session, output, codes] in
             session.beginConfiguration()
             session.sessionPreset = .photo
             if let input = try? AVCaptureDeviceInput(device: found), session.canAddInput(input) { session.addInput(input) }
@@ -66,6 +70,8 @@ final class Camera: NSObject {
             if session.canAddOutput(codes) { session.addOutput(codes) }
             let wanted: [AVMetadataObject.ObjectType] = [.ean13, .ean8, .upce, .itf14]
             codes.metadataObjectTypes = wanted.filter { codes.availableMetadataObjectTypes.contains($0) }
+            // The picture is wider than the screen, and a barcode past its sides must not open. The sensor's y runs across the phone.
+            codes.rectOfInterest = CGRect(x: 0, y: 0.2, width: 1, height: 0.6)
             session.commitConfiguration()
             found.adjust { $0.videoZoomFactor = $0.plainZoom }
         }
@@ -73,8 +79,10 @@ final class Camera: NSObject {
 
     /// Nil when the camera could not take it.
     func takePhoto() async -> Shot? {
-        if let sample { return await Shot([sample.jpegData(compressionQuality: 0.9) ?? Data()]) }
-        guard taking == nil, let connection = output.connection(with: .video), connection.isActive else { return nil }
+        if let sample { return await Shot(sample.jpegData(compressionQuality: 0.9) ?? Data()) }
+        // An early tap waits for the camera to start. One that broke down starts again.
+        await run()
+        guard taking == nil, session.isRunning, let connection = output.connection(with: .video), connection.isActive else { return nil }
         if let angle = level?.videoRotationAngleForHorizonLevelCapture, connection.isVideoRotationAngleSupported(angle) {
             connection.videoRotationAngle = angle
         }
@@ -85,7 +93,7 @@ final class Camera: NSObject {
             output.capturePhoto(with: settings, delegate: self)
         }
         guard let picture else { return nil }
-        return await Shot([picture])
+        return await Shot(picture)
     }
 
     /// `point` runs from 0, 0 to 1, 1 on the camera's own sensor.

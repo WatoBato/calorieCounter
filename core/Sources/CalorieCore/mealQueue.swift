@@ -4,14 +4,15 @@ import Foundation
 public struct QueuedMeal: Codable, Equatable, Sendable, Identifiable {
     public let id: UUID
     public let request: MealRequest
-    /// When the user logged it. The meal belongs to this day, however late it is counted.
     public let loggedAt: Date
+    /// The day where the user was. The meal belongs to it, however late it is counted and wherever the user is then.
+    public let day: Day
     /// Set when the user corrects a meal that was already counted. It keeps its id.
     public var modifies: Modification?
     /// The meal's id on the relay, once a routine is working on it.
     public internal(set) var relayId: String?
     public internal(set) var startedAt: Date?
-    /// Tries that failed for a reason that may pass, such as no network.
+    /// Tries that failed for a reason that may pass, such as a busy server.
     public internal(set) var failedTries = 0
     /// Set when waiting won't help and the user has to act. Text for the user.
     public internal(set) var problem: String?
@@ -36,20 +37,25 @@ public struct MealQueue: Codable, Equatable, Sendable {
     public private(set) var pausedUntil: Date?
     /// True when a usage limit caused the pause, so the app can say so.
     public private(set) var isAtLimit = false
-    /// When the limit ends, if the provider said so.
-    public var limitResets: Date? { isAtLimit && blindWaits == 0 ? pausedUntil : nil }
-    /// How many limits in a row came without a reset time.
+    /// When the limit ends, if the provider said so and a meal waits for it.
+    public var limitResets: Date? {
+        isAtLimit && blindWaits == 0 && meals.contains { $0.problem == nil && $0.relayId == nil } ? pausedUntil : nil
+    }
+    /// How many pauses in a row came without an end: a limit that gave no reset time, or no network.
     private var blindWaits = 0
 
-    static let blindWaitMinutes = [5.0, 15, 30, 60]
+    static let limitWaitMinutes = [5.0, 15, 30, 60]
+    static let offlineWaitMinutes = [0.5, 1, 2, 5, 15, 30, 60]
     static let mostTries = 5
 
     public init() {}
 
     @discardableResult
-    public mutating func add(_ request: MealRequest, at date: Date, id: UUID = UUID(), modifies: Modification? = nil) -> QueuedMeal {
+    public mutating func add(
+        _ request: MealRequest, at date: Date, calendar: Calendar = .autoupdatingCurrent, id: UUID = UUID(), modifies: Modification? = nil
+    ) -> QueuedMeal {
         meals.removeAll { $0.id == id }
-        let meal = QueuedMeal(id: id, request: request, loggedAt: date, modifies: modifies)
+        let meal = QueuedMeal(id: id, request: request, loggedAt: date, day: Day(date, calendar: calendar), modifies: modifies)
         meals.append(meal)
         return meal
     }
@@ -80,30 +86,35 @@ public struct MealQueue: Codable, Equatable, Sendable {
     /// Call when counting a meal failed. With `waitsForReset` off, a limit is a problem for the user to solve.
     public mutating func fail(_ id: UUID, with error: any Error, at now: Date, waitsForReset: Bool = true) {
         guard let index = meals.firstIndex(where: { $0.id == id }) else { return }
-        // A lost connection while a routine works is no failure of the meal: its answer waits on the relay.
+        let error = error as? ModelError
         if meals[index].relayId != nil {
-            switch error as? ModelError {
-            case .network, .overloaded, .rateLimited: return
-            default: (meals[index].relayId, meals[index].startedAt) = (nil, nil)
+            switch error {
+            // No failure of the meal: its answer waits on the relay.
+            case .network, .overloaded, .rateLimited, .server(status: 500..., message: _): return
+            // The answer is gone or no use, so the routine has to start again.
+            case .badAnswer: (meals[index].relayId, meals[index].startedAt) = (nil, nil)
+            default: break
             }
         }
-        switch error as? ModelError {
+        switch error {
         case .rateLimited(let retryAfter):
             guard waitsForReset else {
                 meals[index].problem = "You have reached your AI limit."
                 return
             }
             if let retryAfter, retryAfter.isFinite, retryAfter > 0 {
-                pausedUntil = now.addingTimeInterval(retryAfter)
+                // No provider asks for more than a month.
+                pausedUntil = now.addingTimeInterval(min(retryAfter, 31 * 86_400))
                 blindWaits = 0
+                isAtLimit = true
             } else {
-                pausedUntil = now.addingTimeInterval(60 * Self.blindWaitMinutes[min(blindWaits, Self.blindWaitMinutes.count - 1)])
-                blindWaits += 1
+                waitBlindly(Self.limitWaitMinutes, atLimit: true, from: now)
             }
-            isAtLimit = true
-        case .overloaded, .network, .badAnswer:
+        // Never gives up: the meal is fine, and the network comes back.
+        case .network: waitBlindly(Self.offlineWaitMinutes, atLimit: false, from: now)
+        case .overloaded, .badAnswer, .server(status: 500..., message: _):
             meals[index].failedTries += 1
-            isAtLimit = false
+            (isAtLimit, blindWaits) = (false, 0)
             if meals[index].failedTries >= Self.mostTries {
                 meals[index].problem = "This meal could not be counted. Try again, or type it in."
             } else {
@@ -117,6 +128,12 @@ public struct MealQueue: Codable, Equatable, Sendable {
         }
     }
 
+    private mutating func waitBlindly(_ minutes: [Double], atLimit: Bool, from now: Date) {
+        if isAtLimit != atLimit { (isAtLimit, blindWaits) = (atLimit, 0) }
+        pausedUntil = now.addingTimeInterval(60 * minutes[min(blindWaits, minutes.count - 1)])
+        blindWaits += 1
+    }
+
     /// Tries everything again: the user tapped "Try now", raised a limit or changed the provider.
     public mutating func retryAll() {
         endPause()
@@ -125,6 +142,14 @@ public struct MealQueue: Codable, Equatable, Sendable {
             meals[index].problem = nil
             meals[index].failedTries = 0
         }
+    }
+
+    /// Ends a pause for want of a network: the app opened, or the network is back.
+    public mutating func goOn() { if !isAtLimit, blindWaits > 0 { endPause() } }
+
+    /// Takes the meals back from a routine: the user picked another AI.
+    public mutating func takeBack() {
+        for index in meals.indices { (meals[index].relayId, meals[index].startedAt) = (nil, nil) }
     }
 
     private mutating func endPause() {

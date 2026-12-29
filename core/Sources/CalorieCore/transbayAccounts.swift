@@ -86,7 +86,7 @@ public struct TransbayAccounts: Sendable {
         switch response.statusCode {
         case 200...299: return data
         case 401: throw Failure.signedOut
-        case 500...: throw ModelError.overloaded
+        case 429, 500...: throw ModelError.overloaded
         default:
             struct Reply: Decodable { var error: String }
             throw Failure.refused((try? JSONDecoder().decode(Reply.self, from: data))?.error ?? "That did not work. Try again.")
@@ -134,18 +134,17 @@ public actor SignIn {
         if let refreshing { return try await refreshing.value.accessToken }
         let task = Task { try await accounts.refresh(session) }
         refreshing = task
-        defer { refreshing = nil }
+        let answer = await task.result
+        refreshing = nil
+        // Signed out, or in again, while we waited.
+        guard self.session == session else { return try await accessToken() }
         do {
-            let fresh = try await task.value
-            // Signed out while we waited: don't sign back in.
-            guard self.session != nil else { throw TransbayAccounts.Failure.signedOut }
+            let fresh = try answer.get()
             set(fresh)
             return fresh.accessToken
         } catch TransbayAccounts.Failure.signedOut {
-            if self.session == session {
-                self.session = nil
-                save(nil)
-            }
+            self.session = nil
+            save(nil)
             throw TransbayAccounts.Failure.signedOut
         }
     }

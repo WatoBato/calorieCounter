@@ -20,6 +20,7 @@ struct DescribeView: View {
         }
         .presentationBackground(.group)
         .presentationDetents([.height(370)])
+        .interactiveDismissDisabled(!isEmpty)
         .sheet(isPresented: $showsDetails) { DetailsView(request: $request, focus: .place) }
         .sensoryFeedback(.success, trigger: isSent)
     }

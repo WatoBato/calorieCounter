@@ -28,8 +28,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The first boot of a simulator takes minutes, so it starts while the app builds.
-      - run: xcrun simctl boot 'iPhone 17'
       - name: Build
         timeout-minutes: 8
         run: |
@@ -43,7 +41,7 @@ jobs:
           SKIP: ${{ !contains(github.event.head_commit.message, '[pictures]') && '-skip-testing:TareUITests/ScreenTests' || '' }}
         timeout-minutes: 12
         run: |
-          time xcrun simctl bootstatus 'iPhone 17' > /dev/null
+          time xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
           (sleep 540; echo 'stopped after 9 minutes' >> test.log; pkill -INT xcodebuild) &
           xcodebuild test-without-building -project Tare.xcodeproj -scheme Tare -destination 'platform=iOS Simulator,name=iPhone 17' \
             -derivedDataPath build -resultBundlePath tests.xcresult -parallel-testing-enabled NO \

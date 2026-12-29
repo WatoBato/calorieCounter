@@ -20,7 +20,7 @@ struct MilestoneToast: View {
                 .glassEffect(.regular, in: .capsule)
                 .id(milestone.id)
                 .transition(.move(edge: .top).combined(with: .opacity))
-                .task {
+                .task(id: milestone.id) {
                     try? await Task.sleep(for: .seconds(3))
                     if !Task.isCancelled { model.freshMilestones.removeAll { $0.id == milestone.id } }
                 }

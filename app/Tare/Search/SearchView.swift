@@ -33,7 +33,8 @@ struct FoodFinder: View {
     @State private var text = ""
     /// Recent meals, or the user's foods that match. Not read from the diary at each change, so that rows stay put while foods are added.
     @State private var known: [FoodChoice] = []
-    @State private var table: [FoodChoice] = []
+    /// Nil until something is typed and looked up.
+    @State private var table: [FoodChoice]?
     @State private var form: OwnFoodForm?
 
     private var query: String { text.trimmingCharacters(in: .whitespaces) }
@@ -41,8 +42,14 @@ struct FoodFinder: View {
     private var saved: [SavedFood] { model.diary.about.saved }
 
     private var foods: [FoodChoice] {
-        if isSearching { return (known + table).eachTitleOnce }
+        if isSearching { return (known + (table ?? [])).eachTitleOnce }
         return tab == .recent ? known : saved.filter { $0.isOwn == (tab == .mine) }.map { FoodChoice($0) }
+    }
+
+    /// What to say when there is no row at all.
+    private var emptyLine: LocalizedStringKey? {
+        if isSearching { return isPicker && table != nil ? "Nothing found" : nil }
+        return tab == .mine ? nil : "Nothing here yet"
     }
 
     var body: some View {
@@ -50,7 +57,7 @@ struct FoodFinder: View {
             Group {
                 if tab == .mine, !isSearching { newRows }
                 if !foods.isEmpty { Section { ForEach(foods) { row($0) } } }
-                if isSearching, !isPicker { askRow }
+                if isSearching, !isPicker, table != nil { askRow }
             }
             .listSectionMargins(.horizontal, 12)
         }
@@ -60,11 +67,13 @@ struct FoodFinder: View {
         .scrollContentBackground(.hidden)
         .scrollDismissesKeyboard(.immediately)
         .background(.base)
-        .overlay { if foods.isEmpty, !isSearching, tab != .mine { Text("Nothing here yet").foregroundStyle(.muted) } }
+        .overlay { if foods.isEmpty, let emptyLine { Text(emptyLine).foregroundStyle(.muted) } }
         .safeAreaBar(edge: .top, spacing: 0) { head }
         .toolbarVisibility(.hidden, for: .navigationBar)
         .sheet(item: $form) { form in
-            if form.isMeal { OwnMealView(entry: form.entry) } else { OwnFoodView(entry: form.entry) }
+            Group { if form.isMeal { OwnMealView(form: form) } else { OwnFoodView(form: form) } }
+                // A swipe that hides the keyboard would throw away what was typed.
+                .interactiveDismissDisabled()
         }
         .onAppear(perform: refresh)
         .onChange(of: text) { refresh() }
@@ -101,7 +110,7 @@ struct FoodFinder: View {
         let amount = [food.portion, food.meal.totalGrams.whole + " g"].compactMap { $0 }.joined(separator: ", ")
         return FoodRow(food.meal.title, detail: amount, photo: food.photo, origin: food.origin) {
             HStack(spacing: 13) {
-                Text(food.meal.total.kcal.whole).font(.system(size: 17, weight: .semibold)).monospacedDigit()
+                Text(food.meal.total.kcal.whole).font(.system(size: 17, weight: .semibold)).monospacedDigit().fixedSize()
                 AddFoodButton { add(food) }
             }
         }
@@ -148,11 +157,11 @@ struct FoodFinder: View {
         if isSearching { try? await Task.sleep(for: .milliseconds(200)) }
         guard !Task.isCancelled else { return }
         let found = await Self.search(query)
-        if !Task.isCancelled { table = found }
+        if !Task.isCancelled { table = isSearching ? found : nil }
     }
 
     @concurrent private static func search(_ query: String) async -> [FoodChoice] {
-        FoodDatabase.bundled.search(query, limit: 25).map { FoodChoice($0) }
+        FoodDatabase.bundled.search(typed: query, limit: 25).map { FoodChoice($0) }
     }
 }
 

@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -17,6 +18,7 @@ const (
 	maxUploadBytes = 6 << 20 // photos as base64 plus the task
 	maxTaskBytes   = 64 << 10
 	maxAnswerBytes = 128 << 10
+	maxSentPerDay  = 60 << 20 // per account
 )
 
 type server struct {
@@ -24,6 +26,25 @@ type server struct {
 	store    *store
 	budget   *budget
 	uploads  chan struct{} // one slot per upload held in memory
+	sending  sync.Map      // accounts with an upload on its way
+	traffic  traffic
+}
+
+// traffic adds up what each account was sent today.
+type traffic struct {
+	mu   sync.Mutex
+	day  string
+	sent map[string]int64
+}
+
+func (t *traffic) add(account, day string, bytes int64) int64 {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if day != t.day {
+		t.day, t.sent = day, map[string]int64{}
+	}
+	t.sent[account] += bytes
+	return t.sent[account]
 }
 
 func (s *server) routes() http.Handler {
@@ -78,6 +99,19 @@ func (s *server) counted(next http.Handler) http.Handler {
 	})
 }
 
+// metered holds one account to its share of the traffic, so that it can't spend everyone's month.
+func (s *server) metered(w http.ResponseWriter, account string, next func(http.ResponseWriter)) {
+	day := s.store.now().UTC().Format(time.DateOnly)
+	if s.traffic.add(account, day, 0) > maxSentPerDay {
+		w.Header().Set("Retry-After", "3600")
+		fail(w, http.StatusTooManyRequests, "Too much traffic for one day.")
+		return
+	}
+	counter := &countingWriter{ResponseWriter: w}
+	next(counter)
+	s.traffic.add(account, day, counter.bytes)
+}
+
 func credential(r *http.Request, scheme string) string {
 	kind, value, _ := strings.Cut(r.Header.Get("Authorization"), " ")
 	if !strings.EqualFold(kind, scheme) {
@@ -98,7 +132,7 @@ func (s *server) signedIn(next func(http.ResponseWriter, *http.Request, string))
 			fail(w, http.StatusBadGateway, "The accounts service did not answer.")
 			return
 		}
-		next(w, r, account)
+		s.metered(w, account, func(w http.ResponseWriter) { next(w, r, account) })
 	}
 }
 
@@ -109,11 +143,17 @@ func (s *server) withTicket(next func(http.ResponseWriter, *http.Request, meal))
 			fail(w, http.StatusNotFound, "No such meal, or the ticket is wrong.")
 			return
 		}
-		next(w, r, found)
+		s.metered(w, found.Account, func(w http.ResponseWriter) { next(w, r, found) })
 	}
 }
 
 func (s *server) addMeal(w http.ResponseWriter, r *http.Request, account string) {
+	if _, isBusy := s.sending.LoadOrStore(account, true); isBusy {
+		w.Header().Set("Retry-After", "5")
+		fail(w, http.StatusServiceUnavailable, "One meal at a time.")
+		return
+	}
+	defer s.sending.Delete(account)
 	select {
 	case s.uploads <- struct{}{}:
 		defer func() { <-s.uploads }()

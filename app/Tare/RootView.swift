@@ -3,6 +3,8 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    /// Keeps the bar off the edge of a phone with a home button, where there is no safe area below it.
+    @State private var foot: CGFloat = 0
 
     var body: some View {
         Group {
@@ -25,11 +27,13 @@ struct RootView: View {
             Tab(value: AppTab.you) { stack(.you) { YouView() } }
         }
         .overlay(alignment: .bottom) {
-            if isAtRoot { TabStrip().transition(.move(edge: .bottom).combined(with: .opacity)) }
+            if isAtRoot { TabStrip().padding(.bottom, foot).transition(.move(edge: .bottom).combined(with: .opacity)) }
         }
-        .overlay { LogMenu() }
+        .overlay { LogMenu().safeAreaPadding(.bottom, foot) }
+        .onGeometryChange(for: CGFloat.self) { max(0, 16 - $0.safeAreaInsets.bottom) } action: { foot = $0 }
         .animation(.snappy(duration: 0.25), value: isAtRoot)
-        .ignoresSafeArea(.keyboard)
+        // The bar stays under the keyboard. Pushed screens have fields, which must move up.
+        .ignoresSafeArea(isAtRoot ? .keyboard : [])
         .fullScreenCover(item: $model.cover) { cover in
             Group {
                 switch cover {

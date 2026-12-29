@@ -14,7 +14,7 @@ struct ExportView: View {
         SettingsPage("Export and privacy") {
             PillPicker([(7, "7 days"), (30, "30 days"), (90, "90 days")], selection: $days)
             if report == .empty {
-                Text("Nothing was logged in these days.").font(.system(size: 15)).foregroundStyle(.muted).frame(height: 56)
+                Text("Nothing was logged in the \(days) days before today.").font(.system(size: 15)).foregroundStyle(.muted).frame(height: 56)
             } else {
                 ShareLink(item: ExportFile.report) {
                     Text("Share report").font(.system(size: 17, weight: .semibold)).foregroundStyle(.onInk)
@@ -31,6 +31,8 @@ struct ExportView: View {
                 line("Photos and notes go to the AI you picked. For a routine they pass through a relay, which deletes them within a day.")
                 line("A barcode goes to Open Food Facts.")
                 line("Sign-in goes to Transbay Accounts, only if you use a routine.")
+                line("With Apple Health on, food, water and weight go there.")
+                line("Your phone's backup holds the diary and photos, not the keys.")
             }
             Text("Nothing else leaves it. No tracking.").smallStyle().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 18)
             RowGroup {
@@ -71,6 +73,7 @@ struct ExportView: View {
     }
 
     private func makeReport() {
+        report = .making
         let numbers = DiaryReport(model.diary, days: days, today: model.today, calendar: model.calendar)
         guard !numbers.rows.isEmpty else {
             report = .empty
@@ -91,7 +94,10 @@ struct ExportView: View {
         do {
             try await ExportFile.write(model.diary, calendar: model.calendar)
             hasFiles = true
-        } catch { model.notice = ExportFile.problem }
+        } catch {
+            // Leaving the screen deletes the folder, also while a file is on its way in.
+            if !Task.isCancelled { model.notice = ExportFile.problem }
+        }
     }
 }
 

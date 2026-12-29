@@ -51,14 +51,53 @@ private func after(_ minutes: Double) -> Date { noon.addingTimeInterval(60 * min
     #expect(queue.meals[1].problem == "Spend limit reached. Access resumes 1 June.")
 }
 
-@Test func lostConnectionsAreRetriedThenHandedOver() {
+@Test func aLostNetworkNeverGivesUpAndGoesOnOnceItIsBack() {
     var queue = MealQueue()
     let meal = queue.add(MealRequest(note: "ramen"), at: noon)
-    queue.fail(meal.id, with: ModelError.network("lost"), at: noon)
-    #expect(queue.pausedUntil == noon.addingTimeInterval(30))  // 15 x 2
-    #expect(!queue.isAtLimit)
-    for _ in 0..<4 { queue.fail(meal.id, with: ModelError.network("lost"), at: noon) }
+    for minutes in [0.5, 1, 2, 5, 15, 30, 60, 60] {
+        queue.fail(meal.id, with: ModelError.network("lost"), at: noon)
+        #expect(queue.pausedUntil == after(minutes) && !queue.isAtLimit)
+    }
+    #expect(queue.meals[0].problem == nil)
+    queue.goOn()
+    #expect(queue.next(at: noon)?.id == meal.id)
+    queue.fail(meal.id, with: ModelError.rateLimited(retryAfter: nil), at: noon)
+    queue.goOn()
+    #expect(queue.pausedUntil == after(5))  // a limit holds
+}
+
+@Test func aBusyServerIsTriedAgainThenHandedOver() {
+    var queue = MealQueue()
+    let meal = queue.add(MealRequest(note: "ramen"), at: noon)
+    queue.fail(meal.id, with: ModelError.server(status: 502, message: "HTTP 502"), at: noon)
+    #expect(queue.pausedUntil == after(0.5) && queue.meals[0].problem == nil)
+    for _ in 0..<4 { queue.fail(meal.id, with: ModelError.overloaded, at: noon) }
     #expect(queue.meals[0].problem != nil)
+}
+
+@Test func theResetTimeIsToldOnlyWhileAMealWaitsForIt() {
+    var queue = MealQueue()
+    let meal = queue.add(MealRequest(note: "ramen"), at: noon)
+    queue.fail(meal.id, with: ModelError.rateLimited(retryAfter: 600), at: noon)
+    #expect(queue.limitResets == after(10))
+    queue.remove(meal.id, wasCounted: false)
+    #expect(queue.limitResets == nil)
+}
+
+@Test func aMealKeepsItsDayWhenTheUserTravels() {
+    func calendar(_ zone: String) -> Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: zone)!
+        return calendar
+    }
+    var queue = MealQueue()
+    let home = calendar("America/Los_Angeles")
+    let dinner = home.date(from: DateComponents(year: 2027, month: 1, day: 13, hour: 20))!
+    let meal = queue.add(MealRequest(note: "ramen"), at: dinner, calendar: home)
+    let logged = LoggedMeal(
+        id: meal.id, date: meal.loggedAt, day: meal.day, calendar: calendar("Asia/Tokyo"), origin: .describe,
+        meal: MealAnalysis(name: "Ramen", grams: 100, per100: .zero, source: .user))
+    #expect(logged.day == Day(dinner, calendar: home))
 }
 
 @Test func theQueueSurvivesARestart() throws {

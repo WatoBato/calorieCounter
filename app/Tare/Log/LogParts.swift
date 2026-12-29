@@ -49,7 +49,7 @@ struct WordsField: View {
             Group {
                 switch dictation.phase {
                 case .off: Icon(.mic, size: 25)
-                case .starting: ProgressView().tint(.onInk)
+                case .starting, .ending: ProgressView().tint(.onInk)
                 case .listening: RoundedRectangle(cornerRadius: 5).frame(width: 18, height: 18)
                 }
             }

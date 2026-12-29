@@ -165,8 +165,6 @@ struct RoutineView: View {
             message = String(localized: "Claude refused the address or the token. Replace them.")
         } catch ModelError.badAnswer {
             message = String(localized: "The answer was not a meal. Copy the prompt into the routine again.")
-        } catch ModelError.server(status: 400, message: _) {
-            message = String(localized: "The routine is paused. Turn it on at claude.ai.")
         } catch {
             message = plainText(error)
         }

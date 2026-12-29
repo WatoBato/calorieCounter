@@ -28,7 +28,8 @@ struct WeekStrip: View {
         .defaultScrollAnchor(.trailing)
         .scrollIndicators(.hidden)
         .frame(height: 62)
-        .onChange(of: model.shownDay) { _, day in withAnimation(.snappy) { week = weekStart(day) } }
+        // At midnight every page starts a day later, also when an older day is shown.
+        .onChange(of: [model.shownDay, model.today]) { withAnimation(.snappy) { week = weekStart(model.shownDay) } }
         .sensoryFeedback(.selection, trigger: model.shownDay)
     }
 

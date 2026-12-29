@@ -228,3 +228,85 @@ func TestSleepIsNotBilled(t *testing.T) {
 		t.Fatal(f.server.budget.Dollars - before)
 	}
 }
+
+func photoOf(bytes int) []byte { return append(append([]byte{}, jpeg...), make([]byte, bytes)...) }
+
+func TestOneAccountCannotTakeTheSpaceOrTheTrafficOfOthers(t *testing.T) {
+	f := newFixture(t)
+	ann, bob := "Bearer "+f.token("ann", nil), "Bearer "+f.token("bob", nil)
+	refused := 0
+	for range 24 {
+		if f.call("POST", "/meals", ann, upload(photoOf(4<<20))).Code == 429 {
+			refused++
+		}
+	}
+	if refused < 14 {
+		t.Fatalf("only %d of 24 refused", refused)
+	}
+	response := f.call("POST", "/meals", bob, upload(photoOf(4<<20)))
+	f.expect(201, response)
+	var made struct{ ID, Ticket string }
+	json.Unmarshal(response.Body.Bytes(), &made)
+	seen := 0
+	for f.call("GET", "/work/"+made.ID+"/photos/0", "Ticket "+made.Ticket, "").Code == 200 {
+		if seen++; seen > 40 {
+			t.Fatal("no end to the downloads")
+		}
+	}
+	f.expect(429, f.call("GET", "/meals/"+made.ID, bob, ""))
+	f.addMeal("cat")
+	f.now = f.now.Add(24 * time.Hour)
+	f.addMeal("bob") // the next day it is fine again
+}
+
+func TestDeletedMealsCountTowardsTheDay(t *testing.T) {
+	f := newFixture(t)
+	f.now = time.Date(2027, 1, 5, 9, 0, 0, 0, time.UTC)
+	f.server.budget.tick()
+	for range maxMealsPerDay {
+		id, _ := f.addMeal("ann")
+		f.expect(204, f.call("DELETE", "/meals/"+id, "Bearer "+f.token("ann", nil), ""))
+	}
+	f.expect(429, f.call("POST", "/meals", "Bearer "+f.token("ann", nil), upload(jpeg)))
+}
+
+func TestOldMealsGoWithoutANewUpload(t *testing.T) {
+	f := newFixture(t)
+	f.addMeal("ann")
+	if !f.server.store.clean() {
+		t.Fatal("a fresh meal went")
+	}
+	f.now = f.now.Add(keepFor + time.Minute)
+	if f.server.store.clean() {
+		t.Fatal("an old meal stayed")
+	}
+}
+
+func TestAFailedKeyFetchIsNotABadSignIn(t *testing.T) {
+	f := newFixture(t)
+	good := f.server.accounts.keysURL
+	f.server.accounts.keysURL = "http://127.0.0.1:1"
+	for range 2 {
+		f.expect(502, f.call("GET", "/meals/x", "Bearer "+f.token("ann", nil), ""))
+	}
+	f.server.accounts.keysURL = good
+	f.now = f.now.Add(31 * time.Second)
+	f.expect(404, f.call("GET", "/meals/x", "Bearer "+f.token("ann", nil), ""))
+}
+
+func TestItShutsWhenRefusalsHaveUsedTheirShareToo(t *testing.T) {
+	f := newFixture(t)
+	f.now = time.Date(2027, 1, 30, 12, 0, 0, 0, time.UTC)
+	f.server.budget.tick()
+	step := func(cpu time.Duration) time.Duration {
+		f.spent, f.now = cpu, f.now.Add(time.Minute)
+		f.server.budget.tick()
+		return f.server.budget.shutFor()
+	}
+	if step(52_000*time.Second) != 0 { // 40 cents: it still says no politely
+		t.Fatal("shut too early")
+	}
+	if wait := step(59_000 * time.Second); wait < 35*time.Hour || wait > 36*time.Hour {
+		t.Fatal(wait)
+	}
+}
