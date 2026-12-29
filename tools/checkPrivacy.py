@@ -1,6 +1,6 @@
-"""Fails when a tracked file holds something private: an email, a key, a home path or a session link.
+"""Fails when a tracked file or a commit holds something private: an email, a key, a home path or a session link.
 
-Prints file:line and the kind of find, never the text itself.
+Prints file:line, or the commit, and the kind of find, never the text itself.
 
 Usage: python3 tools/checkPrivacy.py
 """
@@ -54,11 +54,21 @@ def checkFiles(root, names):
     return found
 
 
+def checkCommits(root):
+    """Returns one "commit: kind" text for each find in the authors and messages of all commits."""
+    log = subprocess.run(["git", "-C", root, "log", "--all", "-z", "--format=%h%n%ae%n%ce%n%B"], check=True, capture_output=True).stdout
+    found = []
+    for commit in filter(None, log.split(b"\0")):
+        name, _, text = commit.partition(b"\n")
+        found += [f"commit {name.decode()}: {kind}" for _, kind in findIssues(text)]
+    return found
+
+
 def main():
     root = Path(__file__).resolve().parent.parent
     listing = subprocess.run(["git", "-C", root, "ls-files", "-z"], check=True, capture_output=True).stdout
     names = [os.fsdecode(name) for name in listing.split(b"\0") if name]
-    found = checkFiles(root, names)
+    found = checkFiles(root, names) + checkCommits(root)
     print("\n".join(found + [f"{len(names)} files checked, {len(found)} private items found"]))
     return 1 if found else 0
 

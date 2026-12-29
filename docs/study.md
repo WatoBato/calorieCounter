@@ -137,7 +137,7 @@ People find this hard too. In the Nutrition5k paper, four nutritionists missed t
 - An AI chose the chain items, and not blind. Most of the fries, drinks and custom bowls dropped out for want of a clear size or an official figure, so that set is likely easier than real life. 19 of the photos are older than the figures.
 - One AI agent read the 20 labels that serve as truth, twice.
 - Provider limits cut the main run in two. We finished it with the same build and kept every earlier answer.
-- We ran each dish once. The main, chain and shop tests used the commit `78cd29a`. The label reader and barcode look-up came later. So did fixes to the food table, to food search, and to which published figures the engine accepts. These figures do not cover those changes.
+- We ran each dish once. The main, chain and shop tests used the commit `2e5de0a`. The label reader and barcode look-up came later. So did fixes to the food table, to food search, and to which published figures the engine accepts. These figures do not cover those changes.
 
 ## What we would do next
 

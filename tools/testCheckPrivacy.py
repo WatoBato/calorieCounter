@@ -1,10 +1,11 @@
 """Samples are made up, and joined from parts so that this file passes the check."""
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from checkPrivacy import checkFiles, findIssues
+from checkPrivacy import checkCommits, checkFiles, findIssues
 
 at = "@"
 fill = "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8"
@@ -43,6 +44,19 @@ class CheckPrivacyTests(unittest.TestCase):
         path = privateSamples["machine path"][0]
         self.assertEqual(findIssues(b"\0 a" + at.encode() + b"b.cd"), [])
         self.assertEqual(findIssues(b"\0 " + path.encode()), [(1, "machine path")])
+
+    def testReadsAuthorsAndMessagesOfCommits(self):
+        with tempfile.TemporaryDirectory() as root:
+            def git(*arguments, email):
+                person = {f"GIT_{role}_{part}": value for role in ("AUTHOR", "COMMITTER") for part, value in (("NAME", "Jo"), ("EMAIL", email))}
+                subprocess.run(["git", "-C", root, *arguments], check=True, capture_output=True, env={**os.environ, **person})
+            public = "1+jo" + at + "users.noreply.github.com"
+            git("init", email=public)
+            git("commit", "--allow-empty", "--no-gpg-sign", "-m", "fine", email=public)
+            self.assertEqual(checkCommits(root), [])
+            git("commit", "--allow-empty", "--no-gpg-sign", "-m", "fine", email="jo.doe" + at + "mail.test")
+            git("commit", "--allow-empty", "--no-gpg-sign", "-m", "see /ho" + "me/jo", email=public)
+            self.assertEqual([find.split(": ")[1] for find in checkCommits(root)], ["machine path", "email address", "email address"])
 
     def testReportsFileAndLineOnly(self):
         secret = privateSamples["API key"][0]
