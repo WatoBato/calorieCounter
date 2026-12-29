@@ -26,7 +26,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/checkPrivacy.py
-      - run: python3 -m unittest discover -s tools -p 'test*.py'
+      - run: python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q numpy==2.3.5
+      - run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tools -p "test*.py"'
 
   linux:
     needs: tools
