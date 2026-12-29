@@ -36,6 +36,8 @@ public struct MealQueue: Codable, Equatable, Sendable {
     public private(set) var pausedUntil: Date?
     /// True when a usage limit caused the pause, so the app can say so.
     public private(set) var isAtLimit = false
+    /// When the limit ends, if the provider said so.
+    public var limitResets: Date? { isAtLimit && blindWaits == 0 ? pausedUntil : nil }
     /// How many limits in a row came without a reset time.
     private var blindWaits = 0
 

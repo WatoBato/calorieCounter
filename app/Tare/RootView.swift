@@ -5,7 +5,16 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if model.settings.hasStarted { tabs } else { StartView() }
+        Group {
+            if let problem = model.loadProblem {
+                Text(problem).font(.system(size: 17)).foregroundStyle(.ink).multilineTextAlignment(.center).padding(40)
+            } else if model.settings.hasStarted {
+                tabs
+            } else {
+                StartView()
+            }
+        }
+        .notice(isOn: model.cover == nil && model.panel == nil)
     }
 
     private var tabs: some View {
@@ -22,21 +31,26 @@ struct RootView: View {
         .animation(.snappy(duration: 0.25), value: isAtRoot)
         .ignoresSafeArea(.keyboard)
         .fullScreenCover(item: $model.cover) { cover in
-            switch cover {
-            case .camera(let mode): CameraView(mode: mode)
-            case .photos: PhotosView()
-            case .search(let tab): SearchView(tab: tab)
+            Group {
+                switch cover {
+                case .camera(let mode): CameraView(mode: mode)
+                case .photos: PhotosView()
+                case .search(let tab): SearchView(tab: tab)
+                }
             }
+            .notice(isOn: true)
         }
         .sheet(item: $model.panel) { panel in
-            switch panel {
-            case .describe: DescribeView()
-            case .exercise: ExerciseView()
-            case .water: WaterView()
-            case .weight: WeightView()
+            Group {
+                switch panel {
+                case .describe: DescribeView()
+                case .exercise: ExerciseView()
+                case .water: WaterView()
+                case .weight: WeightView()
+                }
             }
+            .notice(isOn: true)
         }
-        .alert(model.notice ?? "", isPresented: Binding { model.notice != nil } set: { if !$0 { model.notice = nil } }) { Button("OK") {} }
     }
 
     private var isAtRoot: Bool { model.path[model.tab, default: []].isEmpty }
@@ -63,5 +77,19 @@ struct RootView: View {
         case .exportAndPrivacy: ExportView()
         case .provider: ProviderView()
         }
+    }
+}
+
+extension View {
+    /// Shows `model.notice` as an alert. A cover needs its own, since the root can't show one over it.
+    fileprivate func notice(isOn: Bool) -> some View { modifier(NoticeAlert(isOn: isOn)) }
+}
+
+private struct NoticeAlert: ViewModifier {
+    let isOn: Bool
+    @Environment(AppModel.self) private var model
+
+    func body(content: Content) -> some View {
+        content.alert(model.notice ?? "", isPresented: Binding { isOn && model.notice != nil } set: { if !$0 { model.notice = nil } }) { Button("OK") {} }
     }
 }

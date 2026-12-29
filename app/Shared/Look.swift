@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 // Colours come from Assets.xcassets/Colors: .base, .group, .card, .tile, .ink, .muted, .line, .track, .onInk, .mid, .segment.
 
@@ -28,6 +29,7 @@ struct Ring<Inside: View>: View {
     let width: CGFloat
     let color: Color
     let inside: Inside
+    @Environment(\.widgetRenderingMode) private var mode
 
     init(_ share: Double, width: CGFloat, color: Color = .ink, @ViewBuilder inside: () -> Inside = { EmptyView() }) {
         self.share = share.isFinite ? min(1, max(0, share)) : 0
@@ -38,7 +40,8 @@ struct Ring<Inside: View>: View {
 
     var body: some View {
         ZStack {
-            Circle().inset(by: width / 2).stroke(.track, lineWidth: width)
+            // Tinted and clear widgets draw every solid colour white, so there the track is see-through.
+            Circle().inset(by: width / 2).stroke(mode == .fullColor ? Color.track : .ink.opacity(0.25), lineWidth: width)
             if share > 0 {
                 Circle().inset(by: width / 2).trim(from: 0, to: share)
                     .stroke(color, style: StrokeStyle(lineWidth: width, lineCap: .round))

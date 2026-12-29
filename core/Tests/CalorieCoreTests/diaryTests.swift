@@ -114,6 +114,8 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     diary.log(meal)
     store.removeUnusedPhotos(diary)
     #expect(FileManager.default.fileExists(atPath: store.photoFile(dropped).path))
+    store.removeUnusedPhotos(diary, waiting: [dropped], now: Date().addingTimeInterval(90_000))
+    #expect(FileManager.default.fileExists(atPath: store.photoFile(dropped).path))
     store.removeUnusedPhotos(diary, now: Date().addingTimeInterval(90_000))
     #expect(!FileManager.default.fileExists(atPath: store.photoFile(dropped).path))
     #expect(FileManager.default.fileExists(atPath: store.photoFile(kept).path))

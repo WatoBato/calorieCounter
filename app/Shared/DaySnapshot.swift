@@ -2,8 +2,8 @@ import CalorieCore
 import Foundation
 
 /// The few numbers that the widgets and the Live Activity show. The app writes it after each change.
-struct DaySnapshot: Codable, Hashable {
-    struct Part: Codable, Hashable {
+nonisolated struct DaySnapshot: Codable, Hashable {
+    nonisolated struct Part: Codable, Hashable {
         var eaten = 0.0
         var goal = 0.0
         var share: Double { goal > 0 ? eaten / goal : 0 }

@@ -136,6 +136,8 @@ public struct Diary: Equatable, Sendable {
         public var saved: [SavedFood] = []
         /// Oldest first.
         public var bodyPhotos: [BodyPhoto] = []
+        /// Workouts and weights the user deleted, so that Apple Health does not bring them back.
+        public var deletedIds: Set<UUID> = []
         /// Ids of milestones reached. They stay, whatever happens to the log later.
         public var milestones: Set<String> = []
 

@@ -1,5 +1,54 @@
 import CalorieCore
+import PhotosUI
 import SwiftUI
 
-/// Picks a picture from the library, then asks for details.
-struct PhotosView: View { var body: some View { Text("Photos") } }
+/// Picks pictures from the library, then waits for the check mark like the camera does.
+struct PhotosView: View {
+    @Environment(AppModel.self) private var model
+    @State private var request = MealRequest()
+    @State private var shot: Shot?
+    @State private var showsLibrary = false
+    @State private var picked: [PhotosPickerItem] = []
+    @State private var hasFailed = false
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            if let shot { StillPicture(image: shot.image) } else if !picked.isEmpty { ProgressView().controlSize(.large).tint(.white) }
+            VStack(spacing: 32) {
+                RoundButton(.close) { model.cover = nil }
+                    .foregroundStyle(.ink).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20)
+                    .environment(\.colorScheme, .dark)
+                Spacer(minLength: 0)
+                if let shot {
+                    MealFields(request: $request, showsNote: true)
+                    // The same place as in the camera, above its switch.
+                    Shutter(isCheck: true) { model.count(shot, with: request) }.padding(.bottom, 56)
+                }
+            }
+        }
+        .statusBarHidden()
+        .photosPicker(isPresented: $showsLibrary, selection: $picked, maxSelectionCount: 4, matching: .images, preferredItemEncoding: .current)
+        .onAppear { showsLibrary = true }
+        .onChange(of: showsLibrary) { if !showsLibrary { closeWhenEmpty() } }
+        .task(id: picked) {
+            guard !picked.isEmpty else { return }
+            shot = await Shot(picked)
+            hasFailed = shot == nil
+        }
+        .alert("That picture could not be opened. Try another one.", isPresented: $hasFailed) {
+            Button("OK") {
+                picked = []
+                showsLibrary = true
+            }
+        }
+    }
+
+    /// The picker does not say that it was cancelled, and what was picked may come a moment after it closes.
+    private func closeWhenEmpty() {
+        Task {
+            try? await Task.sleep(for: .seconds(0.4))
+            if picked.isEmpty, !showsLibrary { model.cover = nil }
+        }
+    }
+}

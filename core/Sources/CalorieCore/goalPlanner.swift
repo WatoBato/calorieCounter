@@ -55,7 +55,7 @@ public struct GoalPlan: Codable, Equatable, Sendable {
     public var sodiumLimit: Int
     /// Water from drinks. Food brings about a fifth more.
     public var waterMl: Int
-    /// The least we suggest for this person, usual workouts included. Hold hand edits to this too.
+    /// The least we suggest for this person, usual workouts included. Hand edits stop at `leastKcal`.
     public var minimumKcal: Int
     /// What the body burns at rest.
     public var restingKcal: Int

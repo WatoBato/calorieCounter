@@ -97,7 +97,7 @@ final class AppModel {
         if let photo { meal.photo = (try? store.savePhoto(photo)) ?? meal.photo }
         change { $0.log(meal) }
         celebrate()
-        Task { await health.save(meal) }
+        if settings.usesHealth { Task { await health.save(meal) } }
     }
 
     func log(_ draft: Draft) { log(draft.meal, photo: draft.photo) }
@@ -112,8 +112,31 @@ final class AppModel {
     }
 
     func delete(_ meal: LoggedMeal) {
+        if let waiting = queue.meals.first(where: { $0.id == meal.id }) { drop(waiting) }
         change { $0.remove(mealId: meal.id) }
         Task { await health.remove(mealId: meal.id) }
+    }
+
+    func delete(_ exercise: Exercise) {
+        change {
+            $0.remove(exerciseId: exercise.id)
+            $0.about.deletedIds.insert(exercise.id)
+        }
+    }
+
+    func delete(_ weight: WeightEntry) {
+        change { diary in
+            diary.about.weights.removeAll { $0.id == weight.id }
+            diary.about.deletedIds.insert(weight.id)
+        }
+        Task { await health.remove(weightId: weight.id) }
+    }
+
+    /// Takes back the last drink of a day.
+    func removeLastWater(on day: Day) {
+        guard let drink = diary[day].water.last else { return }
+        change { $0.removeLastWater(on: day) }
+        Task { await health.remove(waterId: drink.id) }
     }
 
     func log(_ exercise: Exercise) {
@@ -125,14 +148,14 @@ final class AppModel {
         let drink = Water(date: logDate, ml: ml, calendar: calendar)
         change { $0.log(drink) }
         celebrate()
-        Task { await health.save(drink) }
+        if settings.usesHealth { Task { await health.save(drink) } }
     }
 
     func log(weightKg kg: Double) {
         let entry = WeightEntry(date: logDate, kg: kg, calendar: calendar)
         change { $0.log(entry) }
         celebrate()
-        Task { await health.save(entry) }
+        if settings.usesHealth { Task { await health.save(entry) } }
     }
 
     func addBodyPhoto(_ picture: Data) {
@@ -178,6 +201,8 @@ final class AppModel {
         if let picture = photo ?? request.photos.first?.data { _ = try? store.savePhoto(picture, name: Self.photoName(id)) }
         changeQueue { $0.add(request, at: logDate, id: id) }
         run()
+        // Asks once, now that there is something to tell the user about.
+        Task { _ = await Notices.ask() }
     }
 
     /// Counts a meal again with the user's correction.
@@ -193,6 +218,7 @@ final class AppModel {
     func drop(_ meal: QueuedMeal) {
         changeQueue { $0.remove(meal.id, wasCounted: false) }
         if let id = meal.relayId, let client = routineClient { Task { await client.discard(id) } }
+        planAhead()
     }
 
     /// Tries everything in the queue again now.
@@ -235,8 +261,14 @@ final class AppModel {
         return quickClient.map { MealCounter(.direct(MealAnalyzer(client: $0))) }
     }
 
+    /// Goes up when a key changes: the Keychain does not tell views about it.
+    private var keyChanges = 0
+
     /// True once meals can be counted.
-    var hasProvider: Bool { counter != nil && (settings.provider != .routine || username != nil) }
+    var hasProvider: Bool {
+        _ = keyChanges
+        return counter != nil && (settings.provider != .routine || username != nil)
+    }
 
     private func changeQueue(_ edit: (inout MealQueue) -> Void) {
         edit(&queue)
@@ -250,16 +282,22 @@ final class AppModel {
         runner = Task {
             await work()
             runner = nil
-            Background.scheduleNext(queue)
-            Notices.limitResets(at: queue.isAtLimit ? queue.pausedUntil : nil)
+            planAhead()
+            if !Task.isCancelled, queue.next(at: now) != nil { run() }
             UIApplication.shared.endBackgroundTask(background)
         }
     }
 
-    /// Waits for `run` to finish, for background tasks.
+    /// Wakes the app, and tells the user, when the queue can go on.
+    private func planAhead() {
+        Background.scheduleNext(queue)
+        Notices.limitResets(at: queue.limitResets)
+    }
+
+    /// Waits for `run` to finish, for background tasks. Stops it when the task that waits is cancelled.
     func finishRun() async {
         run()
-        await runner?.value
+        await withTaskCancellationHandler { await runner?.value } onCancel: { Task { @MainActor in runner?.cancel() } }
     }
 
     private func work() async {
@@ -327,6 +365,7 @@ final class AppModel {
 
     /// Call after a key, a routine or a provider changed, so that views look again and waiting meals go on.
     func providerChanged(to provider: Settings.Provider) {
+        keyChanges += 1
         changeSettings { $0.provider = provider }
         retry()
     }
@@ -343,10 +382,11 @@ final class AppModel {
         publish()
         run()
         Task { await readHealth() }
-        store.removeUnusedPhotos(diary)
+        if loadProblem == nil { store.removeUnusedPhotos(diary, waiting: queue.meals.map { Self.photoName($0.id) }) }
     }
 
     func open(_ link: DeepLink) {
+        guard settings.hasStarted else { return }
         path[.today] = []
         tab = .today
         shownDay = today
@@ -367,8 +407,8 @@ final class AppModel {
         let weight = await health.latestWeight(calendar: calendar)
         change { diary in
             if let steps { diary.setSteps(steps, on: day) }
-            for workout in workouts where !diary[day].exercises.contains(workout) { diary.log(workout, on: day) }
-            if let weight, !diary.about.weights.contains(where: { $0.day >= weight.day }) { diary.log(weight) }
+            for workout in workouts where !diary[day].exercises.contains(workout) && !diary.about.deletedIds.contains(workout.id) { diary.log(workout, on: day) }
+            if let weight, !diary.about.weights.contains(where: { $0.day >= weight.day }), !diary.about.deletedIds.contains(weight.id) { diary.log(weight) }
         }
     }
 
@@ -410,5 +450,6 @@ final class AppModel {
         tab = .today
         loadProblem = nil
         publish()
+        planAhead()
     }
 }

@@ -4,7 +4,7 @@ An open-source iOS calorie tracker that shows its working. Take a photo, add wha
 
 "Tare" is a working name, after the zero button on a kitchen scale.
 
-**State:** the engine in `core/` works and has tests. The app's screens are designed and wait for approval. There is no app to install yet.
+**State:** the engine in `core/` and the relay work and have tests. The app is being built.
 
 ## What it does differently
 

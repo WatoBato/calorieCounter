@@ -56,7 +56,7 @@ extension AppModel {
             targetWeightKg: 71, paceKgPerWeek: 0.35)
         change { diary in
             if var plan = try? GoalPlanner.plan(for: profile, on: now, calendar: calendar) {
-                (plan.kcal, plan.protein, plan.carbs, plan.fat, plan.waterMl) = (2050, 128, 205, 80, 2500)
+                (plan.kcal, plan.protein, plan.carbs, plan.fat, plan.waterMl, plan.minimumKcal) = (2050, 128, 205, 80, 2500, 1700)
                 diary.setPlan(plan, profile: profile, today: Day(date(90), calendar: calendar))
             }
             diary.about.settings.hasStarted = true
@@ -94,6 +94,7 @@ extension AppModel {
         case "you": tab = .you
         case "menu": showsMenu = true
         case "camera": cover = .camera(.photo)
+        case "photos": cover = .photos
         case "barcode": cover = .camera(.barcode)
         case "label": cover = .camera(.label)
         case "search": cover = .search(.recent)

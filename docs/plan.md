@@ -18,9 +18,9 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 | 1. Research features and published accuracy | Done |
 | 2. Engine in `core/`, with tests | Done |
 | 3. Accuracy study, rules fixed in advance | Done, see [study.md](study.md) |
-| 4. Screen designs | Waiting for approval |
-| 5. SwiftUI app | Starts after approval |
-| 6. Simulator tests on GitHub Actions, within 190 minutes | With step 5 |
+| 4. Screen designs | Approved |
+| 5. SwiftUI app | In progress |
+| 6. Simulator tests on GitHub Actions, within 190 minutes | In progress |
 
 ## Features
 
@@ -55,9 +55,9 @@ The user picks one in You, under AI Provider.
 | Paid by | The user's Claude plan | Per use, at API prices |
 | Photo | Full size, through a small relay server | Full size, straight to Claude |
 | Answer | The routine posts it to the relay; the app picks it up there | Comes straight back |
-| Speed | Slower. Not measured yet | About 25 seconds a meal in our tests |
+| Speed | 21 to 44 seconds in four test meals, plus the time a routine takes to start, which we have not measured | About 25 seconds a meal in our tests |
 | Limits | 30 runs an hour for each routine, and the plan's own limits | The API account's limits |
-| Set-up | Start the relay, create a routine, make a token | Paste a key |
+| Set-up | Sign in, create a routine, make a token | Paste a key |
 
 The routine needs the relay because its [trigger](https://platform.claude.com/docs/en/api/claude-code/routines-fire) takes text only and returns a link to a session, not the answer. The app uploads the photo and starts the routine with a one-time ticket. The routine fetches the photo with the ticket and posts the answer back. The relay deletes the photo once there is an answer, and the rest after a day.
 
@@ -65,7 +65,9 @@ The relay ([`relay/`](../relay)) is one small Go program:
 
 - People sign in with Transbay Accounts. The relay checks the sign-in itself, against the published keys.
 - The app starts the routine, so the relay never holds a Claude token.
-- It uses about 9 MB of memory and sleeps when idle. At five meals a day that costs about 3 cents a month on Railway. It meters itself and stops taking work at 40 cents, until the next month. Anthropic marks it experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. Nothing here has run on a real routine yet.
+- It uses 5 to 10 MB of memory and sleeps when idle. On Railway that is about 2 cents a month at five meals a day, and about 10 cents if it never slept. It meters itself and stops taking work at 40 cents, until the next month.
+
+Anthropic marks the trigger experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. The prompt, the relay and the reply have run together on one machine. A real routine has not been tried yet.
 
 Tokens and keys stay in the phone's Keychain. `ModelClient` is a small protocol, so another AI or your own server can take its place.
 

@@ -40,6 +40,5 @@ struct Draft: Identifiable, Hashable {
     var photo: Data?
 
     var id: UUID { meal.id }
-    static func == (left: Draft, right: Draft) -> Bool { left.id == right.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
