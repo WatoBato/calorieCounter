@@ -1,0 +1,864 @@
+{
+  "name": "restaurantSet",
+  "about": "Photos of chain menu items with the nutrition the chain publishes. Images are not in the repo; fetch them from imageUrl.",
+  "rules": {
+    "writtenBefore": "These rules were written before the first image search.",
+    "include": [
+      "The item is a standard menu item of a chain that publishes nutrition for it.",
+      "The photo has a free licence: CC0, public domain, CC BY or CC BY-SA. Author, licence and page are recorded.",
+      "The title, caption or packaging names both the chain and the item. We do not guess an item from its look.",
+      "The photo shows one whole item, the same portion the published figure covers. A bite taken, or a cut item with all parts in view, does not count as whole.",
+      "Other food in the frame is allowed only if the note can name the target item plainly.",
+      "No recognisable person is in the photo.",
+      "Truth has kcal, protein, carbs and fat. The chain's own page or PDF comes first; a third-party copy is marked thirdParty."
+    ],
+    "order": [
+      "For each chain and item we search Openverse and Wikimedia Commons, and take the first result that meets the rules.",
+      "At most 3 items per chain."
+    ],
+    "neverExcludeFor": "An item is never left out because it looks hard to judge: hidden fillings, wrappers, odd angles and poor light all stay in.",
+    "country": "Truth comes from the country where the photo was taken when known; if not, remarks say so.",
+    "amendments": [
+      "Before any image was chosen: the Openverse and Commons search APIs refused our requests (HTTP 429), so we read Commons category pages in page order instead of search results.",
+      "We chose the items for a mix of foods, then took the first photo in page order that met the rules for that item.",
+      "Where a chain sells sizes, the caption must give the size or the photo must settle it. We added this after seeing the first photos, because the truth depends on it.",
+      "Rule 4 as first written bars cut items. We relaxed it for food the chain itself serves cut, with every part in view: subwayHam and dominosSmallPizza. Drop those two for a strict reading.",
+      "We picked candidates by file name in page order. A photo whose file name did not name the item was not opened, so an earlier match may have been missed.",
+      "If no figure from the chain could be opened and third-party copies disagreed, we dropped the item."
+    ]
+  },
+  "items": [
+    {
+      "id": "bigMac",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Big_Mac_hamburger.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Big_Mac_hamburger.jpg",
+      "author": "Evan-Amos",
+      "licence": "CC0",
+      "localImage": "bigMac.jpg",
+      "item": "Big Mac",
+      "chain": "McDonald's",
+      "country": "US",
+      "note": "Big Mac from McDonald's, US",
+      "truth": {
+        "kcal": 563,
+        "grams": 219,
+        "protein": 25.8,
+        "carbs": 44.0,
+        "fat": 32.9
+      },
+      "truthUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "thirdParty",
+      "remarks": "USDA lab analysis (SR Legacy, FDC id 170720), not the chain's figure. The chain's US site refused our requests; a search result quotes it at 580 kcal. The photo is from 2011 and the USDA data from its 2018 release."
+    },
+    {
+      "id": "filetOFish",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89_%E3%83%95%E3%82%A3%E3%83%AC%E3%82%AA%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5_%288366611829%29.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89_%E3%83%95%E3%82%A3%E3%83%AC%E3%82%AA%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5_%288366611829%29.jpg",
+      "author": "Toshihiro Gamo from Yokohama, Kanagawa, Japan",
+      "licence": "CC BY 2.0",
+      "localImage": "filetOFish.jpg",
+      "item": "Filet-O-Fish",
+      "chain": "McDonald's",
+      "country": "JP",
+      "note": "Filet-O-Fish from McDonald's in Japan. Just the burger, not the drink",
+      "truth": {
+        "kcal": 338,
+        "grams": null,
+        "protein": 15.1,
+        "carbs": 37.4,
+        "fat": 14.2
+      },
+      "truthUrl": "https://www.mcdonalds.co.jp/products/1110/",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2012; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; Japan is assumed."
+    },
+    {
+      "id": "subwayTurkey",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/6_inch_Subway_turkey_sandwich_-_September_2022_-_Sarah_Stierch.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:6_inch_Subway_turkey_sandwich_-_September_2022_-_Sarah_Stierch.jpg",
+      "author": "Missvain",
+      "licence": "CC BY 4.0",
+      "localImage": "subwayTurkey.jpg",
+      "item": "6-inch Oven-Roasted Turkey sandwich",
+      "chain": "Subway",
+      "country": "US",
+      "note": "6-inch turkey sandwich from Subway, US",
+      "truth": {
+        "kcal": 470,
+        "grams": 229,
+        "protein": 25,
+        "carbs": 42,
+        "fat": 22
+      },
+      "truthUrl": "https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The standard 6-inch build. The caption does not list cheese or sauce; the same sandwich in the lighter Fresh Fit build is 270 kcal."
+    },
+    {
+      "id": "subwayHam",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/2019-10-19_19_31_38_A_black_forest_ham_foot-long_sandwich_from_Subway_with_American_cheese%2C_black_olives%2C_cucumbers%2C_lettuce%2C_pickles%2C_tomatoes%2C_red_onions%2C_regular_mayonnaise%2C_oil%2C_red_wine_vinegar.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2019-10-19_19_31_38_A_black_forest_ham_foot-long_sandwich_from_Subway_with_American_cheese%2C_black_olives%2C_cucumbers%2C_lettuce%2C_pickles%2C_tomatoes%2C_red_onions%2C_regular_mayonnaise%2C_oil%2C_red_wine_vinegar.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "subwayHam.jpg",
+      "item": "Footlong Black Forest Ham sandwich",
+      "chain": "Subway",
+      "country": "US",
+      "note": "Footlong Black Forest ham sandwich from Subway, US, with American cheese, regular mayo, oil and vinegar, and salad",
+      "truth": {
+        "kcal": 960,
+        "grams": 458,
+        "protein": 40,
+        "carbs": 88,
+        "fat": 44
+      },
+      "truthUrl": "https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Twice the 6-inch figure, as the chain's guide says to do. The buyer chose the fillings, so the real build may differ. The photo is from 2019; the figure is today's, so the recipe may have changed."
+    },
+    {
+      "id": "dunkinGlazed",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/2021-10-05_11_31_49_Glazed_doughnut_from_Dunkin%27_Donuts_at_Councourse_D_of_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2021-10-05_11_31_49_Glazed_doughnut_from_Dunkin%27_Donuts_at_Councourse_D_of_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "dunkinGlazed.jpg",
+      "item": "Glazed Donut",
+      "chain": "Dunkin'",
+      "country": "US",
+      "note": "Glazed donut from Dunkin', US",
+      "truth": {
+        "kcal": 240,
+        "grams": null,
+        "protein": 4,
+        "carbs": 33,
+        "fat": 11
+      },
+      "truthUrl": "https://assets.ctfassets.net/ubkcphxhphh0/6eWteuQMjRtyQjxnYls5a1/978d4208c77de257455362434eb59b90/DD_W9_nutrition_guide.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": ""
+    },
+    {
+      "id": "dunkinBostonKreme",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/2021-10-05_11_34_41_Boston_cream_doughnut_from_Dunkin%27_Donuts_at_Councourse_D_of_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2021-10-05_11_34_41_Boston_cream_doughnut_from_Dunkin%27_Donuts_at_Councourse_D_of_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "dunkinBostonKreme.jpg",
+      "item": "Boston Kreme Donut",
+      "chain": "Dunkin'",
+      "country": "US",
+      "note": "Boston Kreme donut from Dunkin', US",
+      "truth": {
+        "kcal": 270,
+        "grams": null,
+        "protein": 5,
+        "carbs": 39,
+        "fat": 11
+      },
+      "truthUrl": "https://assets.ctfassets.net/ubkcphxhphh0/6eWteuQMjRtyQjxnYls5a1/978d4208c77de257455362434eb59b90/DD_W9_nutrition_guide.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The cream filling is hidden."
+    },
+    {
+      "id": "dunkinCornMuffin",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Dunkin-Donuts-Corn-Muffin.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Dunkin-Donuts-Corn-Muffin.jpg",
+      "author": "Evan-Amos",
+      "licence": "Public domain",
+      "localImage": "dunkinCornMuffin.jpg",
+      "item": "Corn Muffin",
+      "chain": "Dunkin'",
+      "country": "US",
+      "note": "Corn muffin from Dunkin', US",
+      "truth": {
+        "kcal": 460,
+        "grams": null,
+        "protein": 7,
+        "carbs": 73,
+        "fat": 16
+      },
+      "truthUrl": "https://assets.ctfassets.net/ubkcphxhphh0/6eWteuQMjRtyQjxnYls5a1/978d4208c77de257455362434eb59b90/DD_W9_nutrition_guide.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2014; the figure is today's, so the recipe may have changed."
+    },
+    {
+      "id": "arbysMozzarella",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/2022-01-15_11_31_16_Mozzarella_sticks_from_Arby%E2%80%99s_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2022-01-15_11_31_16_Mozzarella_sticks_from_Arby%E2%80%99s_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "arbysMozzarella.jpg",
+      "item": "Mozzarella Sticks (4)",
+      "chain": "Arby's",
+      "country": "US",
+      "note": "Four mozzarella sticks from Arby's, US, no sauce",
+      "truth": {
+        "kcal": 440,
+        "grams": 137,
+        "protein": 19,
+        "carbs": 37,
+        "fat": 23
+      },
+      "truthUrl": "https://assets.ctfassets.net/30q5w5l98nbx/6ubqYmmYZSZbgX6Lpbn1CR/eae74fe083923a510caacae2f8033125/Arbys_Nutritional_and_Allergen_JAN_2027.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Four sticks counted in the photo."
+    },
+    {
+      "id": "arbysRoastBeef",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Classic_roast_beef_at_Arbys%2C_Emerson_GA.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Classic_roast_beef_at_Arbys%2C_Emerson_GA.jpg",
+      "author": "John Phelan",
+      "licence": "CC BY 4.0",
+      "localImage": "arbysRoastBeef.jpg",
+      "item": "Classic Roast Beef sandwich",
+      "chain": "Arby's",
+      "country": "US",
+      "note": "Classic roast beef sandwich from Arby's, US. Just the sandwich, not the drink",
+      "truth": {
+        "kcal": 360,
+        "grams": 154,
+        "protein": 23,
+        "carbs": 37,
+        "fat": 14
+      },
+      "truthUrl": "https://assets.ctfassets.net/30q5w5l98nbx/6ubqYmmYZSZbgX6Lpbn1CR/eae74fe083923a510caacae2f8033125/Arbys_Nutritional_and_Allergen_JAN_2027.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": ""
+    },
+    {
+      "id": "arbysCherryTurnover",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Arby%27s_Cherry_Turnover_%2820951440012%29.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Arby%27s_Cherry_Turnover_%2820951440012%29.jpg",
+      "author": "Willis Lam",
+      "licence": "CC BY-SA 2.0",
+      "localImage": "arbysCherryTurnover.jpg",
+      "item": "Cherry Turnover",
+      "chain": "Arby's",
+      "country": "US",
+      "note": "Cherry turnover from Arby's, US",
+      "truth": {
+        "kcal": 390,
+        "grams": 128,
+        "protein": 4,
+        "carbs": 65,
+        "fat": 13
+      },
+      "truthUrl": "https://assets.ctfassets.net/30q5w5l98nbx/6ubqYmmYZSZbgX6Lpbn1CR/eae74fe083923a510caacae2f8033125/Arbys_Nutritional_and_Allergen_JAN_2027.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2015; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; US is assumed."
+    },
+    {
+      "id": "greggsPepperoniPizza",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Pepperoni_Pizza_-_Greggs_2024-03-16.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Pepperoni_Pizza_-_Greggs_2024-03-16.jpg",
+      "author": "Andy Li",
+      "licence": "CC0",
+      "localImage": "greggsPepperoniPizza.jpg",
+      "item": "Pepperoni Pizza slice",
+      "chain": "Greggs",
+      "country": "GB",
+      "note": "Pepperoni pizza slice from Greggs, UK",
+      "truth": {
+        "kcal": 640,
+        "grams": 172,
+        "protein": 21,
+        "carbs": 64,
+        "fat": 33
+      },
+      "truthUrl": "https://a.storyblok.com/f/94904/x/7dd8489dab/nutritional-information.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Part of the slice is inside the paper bag."
+    },
+    {
+      "id": "cinnabonClassic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Cinnabon_cinnamon_roll_at_King_of_Prussia_Mall.jpeg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Cinnabon_cinnamon_roll_at_King_of_Prussia_Mall.jpeg",
+      "author": "Dough4872",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "cinnabonClassic.jpg",
+      "item": "Classic Roll",
+      "chain": "Cinnabon",
+      "country": "US",
+      "note": "Classic cinnamon roll from Cinnabon, US",
+      "truth": {
+        "kcal": 880,
+        "grams": null,
+        "protein": 12,
+        "carbs": 129,
+        "fat": 37
+      },
+      "truthUrl": "https://assets.ctfassets.net/zqt8tllj2cy0/3HxHxw2WutdoYyzmfl7Xfe/a610cd26ba1f31721f764fbdba705b1d/Nutritional_Guide_DOMESTIC_W3_2026.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The caption says \"cinnamon roll\", not the size. It is one large roll filling its own box, so we read it as the Classic, not the 350 kcal MiniBon."
+    },
+    {
+      "id": "auntieAnnesPretzel",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/2019-02-25_20_41_36_An_Auntie_Anne%27s_pretzel_in_the_Fair_Oaks_Mall_in_Fair_Oaks%2C_Fairfax_County%2C_Virginia.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2019-02-25_20_41_36_An_Auntie_Anne%27s_pretzel_in_the_Fair_Oaks_Mall_in_Fair_Oaks%2C_Fairfax_County%2C_Virginia.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "auntieAnnesPretzel.jpg",
+      "item": "Original Pretzel",
+      "chain": "Auntie Anne's",
+      "country": "US",
+      "note": "Original salted pretzel from Auntie Anne's, US",
+      "truth": {
+        "kcal": 350,
+        "grams": null,
+        "protein": 8,
+        "carbs": 68,
+        "fat": 5
+      },
+      "truthUrl": "https://assets.ctfassets.net/zqt8tllj2cy0/10Ezjc1ozMDByK7cBBikSn/4ca91079eaac12bb63fcec420cd0ca46/AA_2103518_NutritionAllergenGuide_W2andW3_2026_HIGHRES-1.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The guide does not say if the figure includes the butter some shops brush on. The photo is from 2019; the figure is today's, so the recipe may have changed."
+    },
+    {
+      "id": "cocoBeefTendonCurry",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Coco_Ichibanya_Stewed_Beef_Curry.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Coco_Ichibanya_Stewed_Beef_Curry.jpg",
+      "author": "Tokumeigakarinoaoshima",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "cocoBeefTendonCurry.jpg",
+      "item": "Beef tendon curry (gyusuji nikomi)",
+      "chain": "CoCo Ichibanya",
+      "country": "JP",
+      "note": "Stewed beef tendon curry with rice from CoCo Ichibanya, Japan, regular rice",
+      "truth": {
+        "kcal": 846,
+        "grams": null,
+        "protein": 25.0,
+        "carbs": 137.1,
+        "fat": 25.3
+      },
+      "truthUrl": "https://www.ichibanya.co.jp/menu/pdf/nutrition.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Figure is for 300 g rice, the default. The caption does not give the rice size. The photo is from 2019; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; Japan is assumed."
+    },
+    {
+      "id": "cocoCrispyChickenCurry",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Crispy_Chicken_Curry_Mar_2026.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Crispy_Chicken_Curry_Mar_2026.jpg",
+      "author": "Chacmool",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "cocoCrispyChickenCurry.jpg",
+      "item": "Crispy chicken curry with two sausages",
+      "chain": "CoCo Ichibanya",
+      "country": "JP",
+      "note": "Crispy chicken curry with two sausages added, from CoCo Ichibanya, Japan, regular rice",
+      "truth": {
+        "kcal": 1136,
+        "grams": null,
+        "protein": 34.3,
+        "carbs": 141.8,
+        "fat": 48.0
+      },
+      "truthUrl": "https://www.ichibanya.co.jp/menu/pdf/nutrition.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Curry (996 kcal) plus the two-sausage topping (140 kcal). Figure is for 300 g rice, the default."
+    },
+    {
+      "id": "yoshinoyaSmall",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Yoshinoya_beef_bowl_%28mini%29.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Yoshinoya_beef_bowl_%28mini%29.jpg",
+      "author": "Tokumeigakarinoaoshima",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "yoshinoyaSmall.jpg",
+      "item": "Gyudon beef bowl, small (komori)",
+      "chain": "Yoshinoya",
+      "country": "JP",
+      "note": "Small (komori) beef bowl from Yoshinoya, Japan. Just the bowl, not the tea",
+      "truth": {
+        "kcal": 474,
+        "grams": null,
+        "protein": 15.4,
+        "carbs": 60.9,
+        "fat": 19.6
+      },
+      "truthUrl": "https://www.yoshinoya.com/pdf/allergy/",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2019; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; Japan is assumed."
+    },
+    {
+      "id": "mosBurger",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/MOS_Burger_2007-01.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:MOS_Burger_2007-01.jpg",
+      "author": "Kici",
+      "licence": "CC BY-SA 2.1 JP",
+      "localImage": "mosBurger.jpg",
+      "item": "MOS Burger",
+      "chain": "MOS Burger",
+      "country": "JP",
+      "note": "MOS Burger from MOS Burger, Japan",
+      "truth": {
+        "kcal": 372,
+        "grams": 211.2,
+        "protein": 15.2,
+        "carbs": 40.0,
+        "fat": 17.0
+      },
+      "truthUrl": "https://www.mos.jp/menu/pdf/nutrition.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2007; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; Japan is assumed."
+    },
+    {
+      "id": "mosRiceBurger",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/MOS_rice_burger_%28cropped%29.JPG",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:MOS_rice_burger_%28cropped%29.JPG",
+      "author": "221.20",
+      "licence": "Public domain",
+      "localImage": "mosRiceBurger.jpg",
+      "item": "Seafood kakiage rice burger, salt sauce",
+      "chain": "MOS Burger",
+      "country": "JP",
+      "note": "Rice burger with seafood kakiage (vegetable and seafood fritter) and salt sauce from MOS Burger, Japan",
+      "truth": {
+        "kcal": 372,
+        "grams": 183.0,
+        "protein": 8.5,
+        "carbs": 61.3,
+        "fat": 10.5
+      },
+      "truthUrl": "https://www.mos.jp/menu/pdf/nutrition.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2011; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; Japan is assumed."
+    },
+    {
+      "id": "lotteriaEbi",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/%E6%96%B0%E3%82%A8%E3%83%93%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E3%82%A8%E3%83%93%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC.jpg",
+      "author": "KKPCW",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "lotteriaEbi.jpg",
+      "item": "Ebi (shrimp) Burger",
+      "chain": "Lotteria",
+      "country": "JP",
+      "note": "Shrimp burger (ebi burger) from Lotteria, Japan",
+      "truth": {
+        "kcal": 418,
+        "grams": null,
+        "protein": 10.9,
+        "carbs": 41.5,
+        "fat": 23.2
+      },
+      "truthUrl": "https://www.lotteria.jp/quality/eiyou/",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The chain's table is dated 28 February 2025. The photo is from 2014; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; Japan is assumed."
+    },
+    {
+      "id": "inNOutHamburger",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/In-N-Out_Hamburger_%2814628668703%29.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:In-N-Out_Hamburger_%2814628668703%29.jpg",
+      "author": "Willis Lam",
+      "licence": "CC BY-SA 2.0",
+      "localImage": "inNOutHamburger.jpg",
+      "item": "Hamburger with onion",
+      "chain": "In-N-Out Burger",
+      "country": "US",
+      "note": "Hamburger with onion from In-N-Out, US",
+      "truth": {
+        "kcal": 360,
+        "grams": 209,
+        "protein": 16,
+        "carbs": 38,
+        "fat": 16
+      },
+      "truthUrl": "https://www.in-n-out.com/docs/default-source/downloads/nutrition_info.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2014; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; US is assumed."
+    },
+    {
+      "id": "fiveGuysBaconCheeseDog",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Hot_dog_with_bacon_and_cheese_and_dressed_with_ketchup_and_mustard_from_Five_Guys_1.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Hot_dog_with_bacon_and_cheese_and_dressed_with_ketchup_and_mustard_from_Five_Guys_1.jpg",
+      "author": "Ser Amantio di Nicolao",
+      "licence": "CC0",
+      "localImage": "fiveGuysBaconCheeseDog.jpg",
+      "item": "Bacon Cheese Dog with ketchup and mustard",
+      "chain": "Five Guys",
+      "country": "US",
+      "note": "Bacon cheese hot dog with ketchup and mustard from Five Guys, US",
+      "truth": {
+        "kcal": 660,
+        "grams": 216,
+        "protein": 26,
+        "carbs": 40,
+        "fat": 44
+      },
+      "truthUrl": "https://fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/five-guys-us-nutrition--allergen-guide-english.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Our sum of the chain's parts: hot dog 270 (mean of two suppliers, 260 and 280), bun 220, one cheese slice 70, two bacon pieces 70, ketchup 30, mustard 0. The number of slices is our reading of the build."
+    },
+    {
+      "id": "fiveGuysChocolateShake",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/2020-10-17_18_14_02_A_chocolate_milkshake_from_Five_Guys_in_North_Greenbush%2C_Rensselaer_County%2C_New_York.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2020-10-17_18_14_02_A_chocolate_milkshake_from_Five_Guys_in_North_Greenbush%2C_Rensselaer_County%2C_New_York.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "fiveGuysChocolateShake.jpg",
+      "item": "Chocolate milkshake",
+      "chain": "Five Guys",
+      "country": "US",
+      "note": "Chocolate milkshake from Five Guys, US, no whipped cream",
+      "truth": {
+        "kcal": 657,
+        "grams": 365,
+        "protein": 12,
+        "carbs": 95,
+        "fat": 27
+      },
+      "truthUrl": "https://fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/five-guys-us-nutrition--allergen-guide-english.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Our sum of the chain's parts: vanilla shake base 524, chocolate 133. The cup hides the drink. The photo is from 2020; the figure is today's, so the recipe may have changed."
+    },
+    {
+      "id": "dominosSmallPizza",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/2019-02-07_19_47_48_A_small_Domino%27s_pizza_with_mushrooms_and_pineapple_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2019-02-07_19_47_48_A_small_Domino%27s_pizza_with_mushrooms_and_pineapple_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "dominosSmallPizza.jpg",
+      "item": "Small hand tossed pizza with mushrooms and pineapple",
+      "chain": "Domino's",
+      "country": "US",
+      "note": "Whole small (10 inch) hand tossed pizza with mushrooms and pineapple from Domino's, US",
+      "truth": {
+        "kcal": 1110,
+        "grams": 584,
+        "protein": 42,
+        "carbs": 150,
+        "fat": 37.5
+      },
+      "truthUrl": "https://cache.dominos.com/olo/6_168_0/assets/build/market/US/_en/pdf/DominosNutritionGuide.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Our sum of the chain's parts for one third (crust 220, garlic oil 25, sauce 15, cheese 90, mushrooms 5, pineapple 15), times three. The caption does not name the crust; hand tossed is assumed. The guide warns that a second topping changes its values. The photo is from 2019; the figure is today's, so the recipe may have changed."
+    },
+    {
+      "id": "chickFilASandwich",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/ChickFilA-ChickenSandwich.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:ChickFilA-ChickenSandwich.jpg",
+      "author": "J. Reed",
+      "licence": "CC BY-SA 2.0",
+      "localImage": "chickFilASandwich.jpg",
+      "item": "Chick-fil-A Chicken Sandwich",
+      "chain": "Chick-fil-A",
+      "country": "US",
+      "note": "Original chicken sandwich from Chick-fil-A, US",
+      "truth": {
+        "kcal": 420,
+        "grams": 183,
+        "protein": 29,
+        "carbs": 41,
+        "fat": 16
+      },
+      "truthUrl": "https://www.chick-fil-a.com/nutrition-allergens",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2007; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; US is assumed."
+    },
+    {
+      "id": "chickFilAParfait",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Berry_Parfait%2C_Chick-fil%E2%80%90A%2C_Northern_Blvd.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Berry_Parfait%2C_Chick-fil%E2%80%90A%2C_Northern_Blvd.jpg",
+      "author": "Elyaqim Mosheh Adam אליקים משה אדם",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "chickFilAParfait.jpg",
+      "item": "Berry Parfait",
+      "chain": "Chick-fil-A",
+      "country": "US",
+      "note": "Berry parfait from Chick-fil-A, US",
+      "truth": {
+        "kcal": 270,
+        "grams": 206,
+        "protein": 13,
+        "carbs": 35,
+        "fat": 9
+      },
+      "truthUrl": "https://www.chick-fil-a.com/nutrition-allergens",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The figure is the default, with granola. No topping is visible; with cookie crumbs it is 240 kcal."
+    },
+    {
+      "id": "chickFilANuggets",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/2020-06-13_19_53_02_Chick-fil-A_Nuggets_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2020-06-13_19_53_02_Chick-fil-A_Nuggets_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "chickFilANuggets.jpg",
+      "item": "Nuggets, 12 count",
+      "chain": "Chick-fil-A",
+      "country": "US",
+      "note": "12 chicken nuggets from Chick-fil-A, US, no sauce",
+      "truth": {
+        "kcal": 380,
+        "grams": 170,
+        "protein": 40,
+        "carbs": 16,
+        "fat": 17
+      },
+      "truthUrl": "https://www.chick-fil-a.com/nutrition-allergens",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Caption gives no count; we counted 12 in the photo, and 12 is a menu size. The photo is from 2020; the figure is today's, so the recipe may have changed."
+    },
+    {
+      "id": "tacoBellCrunchyTaco",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Taco_Bell_Crunchy_Taco_%2836790432774%29.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Taco_Bell_Crunchy_Taco_%2836790432774%29.jpg",
+      "author": "Willis Lam",
+      "licence": "CC BY-SA 2.0",
+      "localImage": "tacoBellCrunchyTaco.jpg",
+      "item": "Crunchy Taco",
+      "chain": "Taco Bell",
+      "country": "US",
+      "note": "Crunchy taco from Taco Bell, US",
+      "truth": {
+        "kcal": 170,
+        "grams": null,
+        "protein": 7,
+        "carbs": 13,
+        "fat": 9
+      },
+      "truthUrl": "https://www.nutritionix.com/taco-bell/menu/premium",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Table run by Nutritionix for Taco Bell and linked from tacobell.com. The photo is from 2017; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; US is assumed."
+    },
+    {
+      "id": "tacoBellMexicanPizza",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/2019-01-22_21_07_29_A_Mexican_pizza_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:2019-01-22_21_07_29_A_Mexican_pizza_from_Taco_Bell_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+      "author": "Famartin",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "tacoBellMexicanPizza.jpg",
+      "item": "Mexican Pizza",
+      "chain": "Taco Bell",
+      "country": "US",
+      "note": "Mexican Pizza from Taco Bell, US",
+      "truth": {
+        "kcal": 530,
+        "grams": null,
+        "protein": 19,
+        "carbs": 51,
+        "fat": 27
+      },
+      "truthUrl": "https://www.nutritionix.com/taco-bell/menu/premium",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Table run by Nutritionix for Taco Bell and linked from tacobell.com. The item left the menu in 2020 and came back in 2022. The photo is from 2019; the figure is today's, so the recipe may have changed."
+    },
+    {
+      "id": "tacoBellMiniTacoSalad",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/New_Mini_Taco_Salad_Taco_Bell_%2855046327785%29.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:New_Mini_Taco_Salad_Taco_Bell_%2855046327785%29.jpg",
+      "author": "Phillip Pessar",
+      "licence": "CC BY 4.0",
+      "localImage": "tacoBellMiniTacoSalad.jpg",
+      "item": "Mini Taco Salad",
+      "chain": "Taco Bell",
+      "country": "US",
+      "note": "Mini Taco Salad from Taco Bell, US",
+      "truth": {
+        "kcal": 280,
+        "grams": null,
+        "protein": 9,
+        "carbs": 27,
+        "fat": 15
+      },
+      "truthUrl": "https://www.nutritionix.com/taco-bell/menu/premium",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "Table run by Nutritionix for Taco Bell and linked from tacobell.com. The caption does not say where the photo was taken; US is assumed."
+    },
+    {
+      "id": "misterDonutPonDeKokuto",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Brown_sugar_Pon_de_Ring.jpg",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Brown_sugar_Pon_de_Ring.jpg",
+      "author": "さえぼー",
+      "licence": "CC BY-SA 4.0",
+      "localImage": "misterDonutPonDeKokuto.jpg",
+      "item": "Pon de Kokuto (brown sugar Pon de Ring)",
+      "chain": "Mister Donut",
+      "country": "JP",
+      "note": "Brown sugar Pon de Ring from Mister Donut, Japan",
+      "truth": {
+        "kcal": 202,
+        "grams": null,
+        "protein": 1.2,
+        "carbs": 22.0,
+        "fat": 12.1
+      },
+      "truthUrl": "https://www.misterdonut.jp/m_menu/eiyou/eiyou.pdf",
+      "truthReadOn": "2026-12-29",
+      "truthSource": "official",
+      "remarks": "The photo is from 2021; the figure is today's, so the recipe may have changed. The caption does not say where the photo was taken; Japan is assumed."
+    }
+  ],
+  "skipped": [
+    {
+      "file": "Meatball_Sub.jpg",
+      "why": "no chain named in caption"
+    },
+    {
+      "file": "Subway_6-inch_Ham_Submarine_Sandwich.jpg",
+      "why": "caption gives two sizes and double meat; portion unclear"
+    },
+    {
+      "file": "Curly_Fries_Arby's_(15088187957).jpg",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "Sausage,_Bean_&_Cheese_Melt_-_Greggs_2023-11-17.jpg",
+      "why": "part eaten"
+    },
+    {
+      "file": "Cinnabon_(2911840038).jpg",
+      "why": "caption names neither item nor size"
+    },
+    {
+      "file": "Cinnabon_(6051156594).jpg",
+      "why": "several rolls"
+    },
+    {
+      "file": "Cinnabon_1_2019-10-13.jpg",
+      "why": "several rolls"
+    },
+    {
+      "file": "ChickFilA-Fries.jpg",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "Yoshinoya_-_simple_beef_bowl_-_October_2016.jpg",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "024_Gyudon_beef_bowl (Osaka)",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "Aichi_Inazawa_c20260320_1958.jpg",
+      "why": "caption does not name the dish"
+    },
+    {
+      "file": "Double-Double_cheeseburger.jpg",
+      "why": "custom order (no lettuce or tomato, grilled onion)"
+    },
+    {
+      "file": "Pon_de_ring_with_brown_sugar_by_Kanko.jpg",
+      "why": "item cut off by the frame"
+    },
+    {
+      "file": "Lotteria_Ebi_Burger_5.jpg",
+      "why": "five-patty special"
+    },
+    {
+      "file": "Taco_Bell_Crunchwrap_Supreme.jpg",
+      "why": "Finland; meal, no official Finnish figure read"
+    },
+    {
+      "file": "Krispy_Kreme_01.jpg",
+      "why": "shop sign, no food"
+    },
+    {
+      "file": "Krispy_Kreme_donuts.jpg",
+      "why": "a mixed dozen"
+    },
+    {
+      "file": "2020-06-13_19_51_44_Chick-fil-A_Waffle_Potato_Fries",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "Subway_Salad_with_extra_cheese.jpg",
+      "why": "custom salad; fillings not stated; part eaten"
+    },
+    {
+      "file": "Subway_salad.jpg",
+      "why": "custom salad; fillings not stated"
+    },
+    {
+      "file": "2019-01-26_21_35_15_A_burrito_bowl_from_Chipotle",
+      "why": "custom bowl; fillings not stated"
+    },
+    {
+      "file": "2023-04-23_17_30_54_French_fries_from_Five_Guys",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "Gyudon_at_Yoshinoya_in_Hanshin_Racecourse_by_OpenCage.jpg",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "Tim_Hortons_Medium_Iced_Capp_Canada_(54688753150).jpg",
+      "why": "no official figure readable; third-party figures range from 296 to 360 kcal"
+    },
+    {
+      "file": "2019-02-28_21_42_22_A_small_serving_of_Burger_King_onion_rings",
+      "why": "no official figure readable; third-party figures range from 280 to 440 kcal"
+    },
+    {
+      "file": "Burger_King_Whopper.jpg (Japan)",
+      "why": "no official figure readable"
+    },
+    {
+      "file": "2026-02-17_18_11_16_A_strawberry_lemonade_from_Auntie_Anne's",
+      "why": "size not stated; portion unclear"
+    },
+    {
+      "file": "Gregg's_Hot_Yum_Yums_2024-12-20.jpg",
+      "why": "piece count unclear; one looks broken"
+    },
+    {
+      "file": "McDonald's_Wood_Fork_and_Salad_in_Japan.jpg",
+      "why": "dressing is on, the published figure excludes it, and the caption does not name it"
+    },
+    {
+      "file": "Mc_ice_caffe_latte_jp.jpg",
+      "why": "sold in two sizes; size not stated"
+    },
+    {
+      "file": "Arbys_Roast_Beef_Sandwich.jpg",
+      "why": "\"medium\" size is no longer listed by the chain"
+    },
+    {
+      "file": "2021-07-22_18_53_56_McDonald's_Big_Mac (New Jersey)",
+      "why": "bite taken"
+    },
+    {
+      "file": "In-N-Out_Burger_(28399111002).jpg",
+      "why": "several items; caption does not name them"
+    },
+    {
+      "file": "201910301534_DSCN8788.jpg",
+      "why": "Taiwan; the item sought is the US Big Mac"
+    },
+    {
+      "file": "2020-03-30_08_03_28_A_small_serving_of_orange_juice_from_McDonald's",
+      "why": "no page with the small size could be opened and re-checked"
+    }
+  ]
+}
