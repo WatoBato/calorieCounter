@@ -52,13 +52,13 @@ The user picks one in You, under AI Provider.
 | | Claude routine | Claude API key |
 | --- | --- | --- |
 | Paid by | The user's Claude plan | Per use, at API prices |
-| Photo | Small, sent as text (65,536 characters at most) | Full size |
-| Answer | The routine writes it to the user's private GitHub repo; the app reads it there | Comes straight back |
+| Photo | Full size, through a small relay server | Full size, straight to Claude |
+| Answer | The routine posts it to the relay; the app picks it up there | Comes straight back |
 | Speed | Slower. Not measured yet | About 25 seconds a meal in our tests |
 | Limits | 30 runs an hour for each routine, and the plan's own limits | The API account's limits |
-| Set-up | Create a routine, make a token, link a private repo | Paste a key |
+| Set-up | Start the relay, create a routine, make a token | Paste a key |
 
-The routine needs that detour because its [trigger](https://platform.claude.com/docs/en/api/claude-code/routines-fire) returns a link to a session, not the answer. Anthropic marks it experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. Nothing here has run on a real routine yet.
+The routine needs the relay because its [trigger](https://platform.claude.com/docs/en/api/claude-code/routines-fire) takes text only and returns a link to a session, not the answer. The app uploads the photo and starts the routine with a one-time ticket. The routine fetches the photo with the ticket and posts the answer back. The relay deletes both once the app has the answer, or after a day. Each user runs their own relay; we run none. Anthropic marks it experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. Nothing here has run on a real routine yet.
 
 Tokens and keys stay in the phone's Keychain. We run no server. `ModelClient` is a small protocol, so another AI or your own server can take its place.
 
