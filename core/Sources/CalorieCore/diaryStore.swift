@@ -13,6 +13,7 @@ public struct DiaryStore: Sendable {
     }
 
     private var aboutFile: URL { folder.appendingPathComponent("about.json") }
+    private var syncFile: URL { folder.appendingPathComponent("sync.json") }
     private var queueFile: URL { folder.appendingPathComponent("queue.json") }
     private func monthFile(_ month: String) -> URL { folder.appendingPathComponent("days/\(month).json") }
 
@@ -59,6 +60,22 @@ public struct DiaryStore: Sendable {
     }
 
     public func save(_ queue: MealQueue) throws { try write(queue, to: queueFile) }
+
+    /// Nil when there is none, or it can't be read.
+    public func loadSync(for diary: Diary) -> DiarySync? {
+        guard var sync = (try? Data(contentsOf: syncFile)).flatMap({ try? JSONDecoder().decode(DiarySync.self, from: $0) }) else { return nil }
+        if !sync.hasJoined { sync.rejoin(diary) }
+        return sync
+    }
+
+    public func save(_ sync: DiarySync?) throws {
+        guard let sync else { return try FileManager.default.removeItem(at: syncFile) }
+        do { try write(sync, to: syncFile) } catch {
+            // On a full phone the old file would forget this change. A small one in its place lets the phone and the account join afresh.
+            try? FileManager.default.removeItem(at: syncFile)
+            try write(DiarySync(joining: Diary(), accountId: sync.accountId), to: syncFile)
+        }
+    }
 
     /// Returns the photo's file name.
     public func savePhoto(_ data: Data, name: String = UUID().uuidString + ".jpg") throws -> String {

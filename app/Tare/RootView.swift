@@ -79,6 +79,7 @@ struct RootView: View {
         case .personalDetails: PersonalDetailsView()
         case .reminders: RemindersView()
         case .exportAndPrivacy: ExportView()
+        case .account: AccountView()
         case .provider: ProviderView()
         }
     }

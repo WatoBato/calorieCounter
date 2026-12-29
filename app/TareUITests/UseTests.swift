@@ -105,6 +105,13 @@ final class UseTests: XCTestCase {
         XCTAssertLessThan(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
     }
 
+    @MainActor func testTheAccountScreenOffersASignIn() {
+        launch("-sample", "-open", "account")
+        see(text("Transbay account"))
+        see(app.buttons["Sign in"])
+        keepPicture("account")
+    }
+
     @MainActor func testWaterAndWeight() {
         launch("-sample", "-open", "water")
         see(text("Water"))

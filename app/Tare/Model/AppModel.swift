@@ -40,6 +40,15 @@ final class AppModel {
     @ObservationIgnored private var alarm: Task<Void, Never>?
     @ObservationIgnored private let network = NWPathMonitor()
     @ObservationIgnored private var isOnline = true
+    /// What the user's account still has to hear, also while signed out. Nil without an account, and when the user turned saving off.
+    @ObservationIgnored private var sync: DiarySync?
+    @ObservationIgnored private var syncer: Task<Void, Never>?
+    @ObservationIgnored private var needsSync = false
+    private(set) var isDeletingCopy = false
+    /// When the account last had everything.
+    private(set) var savedAt: Date?
+    /// Why the diary could not be saved in the account, for the user.
+    private(set) var accountProblem: String?
     @ObservationIgnored private let thumbnails = NSCache<NSString, UIImage>()
     /// Set when the diary on disk could not be read. Nothing is saved then, so nothing is lost.
     private(set) var loadProblem: String?
@@ -77,6 +86,8 @@ final class AppModel {
         do { (diary, queue, loadProblem) = (try store.load(), try store.loadQueue(), nil) } catch {
             loadProblem = String(localized: "Your diary could not be opened. Nothing was changed. Close the app and try again.")
         }
+        guard loadProblem == nil, settings.savesToAccount else { return }
+        sync = store.loadSync(for: diary) ?? secrets.session.map { DiarySync(joining: diary, accountId: $0.accountId) }
     }
 
     // MARK: Changing the diary
@@ -91,16 +102,20 @@ final class AppModel {
         let old = diary
         edit(&diary)
         guard diary != old else { return true }
+        // Before the diary: a change noted twice does no harm, and one not noted would never reach the account.
+        keepSync { $0.note(old, diary, at: now) }
         do { try store.save(diary, replacing: old) } catch {
             diary = old
             notice = String(localized: "That could not be saved. Your phone may be out of space.")
             return false
         }
         publish()
+        syncSoon()
         return true
     }
 
-    func changeSettings(_ edit: (inout Settings) -> Void) { change { edit(&$0.about.settings) } }
+    @discardableResult
+    func changeSettings(_ edit: (inout Settings) -> Void) -> Bool { change { edit(&$0.about.settings) } }
 
     /// A setting as a binding, for toggles and pickers: `model.setting(\.rollsOver)`.
     func setting<Value>(_ path: WritableKeyPath<Settings, Value>) -> Binding<Value> {
@@ -358,7 +373,10 @@ final class AppModel {
     private func networkChanged(isOnline: Bool) {
         let isBack = isOnline && !self.isOnline
         self.isOnline = isOnline
-        if isBack { goOn() }
+        if isBack {
+            goOn()
+            syncSoon()
+        }
     }
 
     /// Waits for `run` to finish, for background tasks. Stops it when the task that waits is cancelled.
@@ -424,13 +442,19 @@ final class AppModel {
     // MARK: The account
 
     func signedIn(_ session: AccountSession) async {
+        // One account's diary must not end up in another, unless the user turns that on by hand.
+        if let sync, sync.accountId != session.accountId { stopSaving() }
         await signIn.set(session)
         username = session.username
+        if settings.savesToAccount { startSaving() }
         retry()
+        syncSoon()
     }
 
+    /// Changes go on being noted, for the next sign-in to the same account.
     func signOut() async {
-        username = nil
+        syncer?.cancel()
+        (username, savedAt, accountProblem) = (nil, nil, nil)
         await signIn.signOut()
     }
 
@@ -447,6 +471,126 @@ final class AppModel {
         retry()
     }
 
+    // MARK: The copy in the account
+
+    /// The user's account has a copy of the diary, as far as this phone knows.
+    var hasCopy: Bool { sync != nil }
+
+    /// Joins the diary on this phone with the one in the account, and keeps both the same from now on.
+    func startSaving() {
+        guard sync == nil, changeSettings({ $0.savesToAccount = true }) else { return }
+        sync = DiarySync(joining: diary, accountId: secrets.session?.accountId)
+        keepSync { _ in }
+        syncSoon()
+    }
+
+    /// The copy stays in the account.
+    func stopSaving() {
+        // On a full phone it goes on as it was, because the setting would come back after a restart.
+        guard sync != nil, changeSettings({ $0.savesToAccount = false }) else { return }
+        syncer?.cancel()
+        (sync, savedAt, accountProblem) = (nil, nil, nil)
+        try? store.save(nil as DiarySync?)
+    }
+
+    /// False when the copy could not be deleted. The user then hears why, and saving goes on.
+    func deleteCopy() async -> Bool {
+        guard !isDeletingCopy else { return false }
+        isDeletingCopy = true
+        // An upload on its way must not land after the delete.
+        syncer?.cancel()
+        await syncer?.value
+        var isDeleted = true
+        do {
+            let (changes, cursor) = try await cloud.pull(since: sync?.cursor ?? 0)
+            // Unless another phone deleted it already.
+            if takeOver(changes, cursor: cursor) || sync != nil {
+                // Should the delete stop half way, the phone and the account join afresh.
+                keepSync { $0.rejoin(diary) }
+                try await cloud.deleteAll(now: now)
+            }
+        } catch {
+            isDeleted = false
+            if case TransbayAccounts.Failure.signedOut = error { username = nil }
+            notice = username == nil
+                ? String(localized: "Sign in to your Transbay account again to delete the copy in it.")
+                : String(localized: "The copy in your account could not be deleted. Check your connection and try again.")
+        }
+        isDeletingCopy = false
+        if isDeleted { stopSaving() } else { syncSoon() }
+        return isDeleted
+    }
+
+    private var cloud: DiaryCloud { DiaryCloud(accounts: accounts, accountId: sync?.accountId) { [signIn] in try await signIn.accessToken() } }
+
+    private func keepSync(_ edit: (inout DiarySync) -> Void) {
+        guard var next = sync else { return }
+        edit(&next)
+        sync = next
+        try? store.save(next)
+    }
+
+    private func syncSoon() {
+        needsSync = true
+        guard syncer == nil, sync != nil, username != nil, !isDeletingCopy else { return }
+        // Goes on for a moment when the user leaves the app right after logging.
+        let background = UIApplication.shared.beginBackgroundTask { [weak self] in self?.syncer?.cancel() }
+        syncer = Task {
+            while needsSync, !Task.isCancelled {
+                // Gathers quick changes into one.
+                try? await Task.sleep(for: .seconds(2))
+                if Task.isCancelled { break }
+                needsSync = false
+                await syncNow()
+            }
+            syncer = nil
+            // Stopped, and wanted again since. In the background it waits for the app to open.
+            if needsSync, !Task.isCancelled || UIApplication.shared.applicationState == .active { syncSoon() }
+            UIApplication.shared.endBackgroundTask(background)
+        }
+    }
+
+    private func syncNow() async {
+        guard let cursor = sync?.cursor else { return }
+        do {
+            let (changes, next) = try await cloud.pull(since: cursor)
+            guard !Task.isCancelled, takeOver(changes, cursor: next) else { return }
+            while let outgoing = sync?.outgoing(diary), !outgoing.isEmpty {
+                try await cloud.push(outgoing)
+                guard !Task.isCancelled else { return }
+                keepSync { $0.sent(outgoing) }
+            }
+            (savedAt, accountProblem) = (now, nil)
+        } catch TransbayAccounts.Failure.signedOut where !Task.isCancelled {
+            (username, accountProblem) = (nil, nil)
+        } catch TransbayAccounts.Failure.refused("invalid updatedAt") {
+            accountProblem = String(localized: "Your phone's clock is more than a day ahead. Set it right in the Settings app.")
+        } catch {
+            if !Task.isCancelled { accountProblem = plainText(error) }
+        }
+    }
+
+    /// Puts what came from the account into the diary.
+    private func takeOver(_ changes: [DiarySync.Change], cursor: Int) -> Bool {
+        guard loadProblem == nil, var next = sync else { return false }
+        let old = diary
+        guard next.apply(changes, cursor: cursor, to: &diary, now: now, today: today) else {
+            stopSaving()
+            notice = String(localized: "The copy in your account was deleted on another phone. This phone keeps its diary, and no longer saves there.")
+            return false
+        }
+        do { try store.save(diary, replacing: old) } catch {
+            diary = old
+            accountProblem = String(localized: "Your phone may be out of space.")
+            return false
+        }
+        keepSync { $0 = next }
+        if diary != old { publish() }
+        // Deleted on another phone while the AI still had a correction to make here.
+        for meal in queue.meals where old.meal(meal.id) != nil && diary.meal(meal.id) == nil { drop(meal) }
+        return true
+    }
+
     // MARK: Around the app
 
     /// Call when the app comes to the front, and when the day turns.
@@ -458,6 +602,7 @@ final class AppModel {
         guard loadProblem == nil else { return }
         publish()
         goOn()
+        syncSoon()
         Task { await readHealth() }
         let waiting = queue.meals.map { Self.photoName($0.id) }
         Task.detached(priority: .background) { [store, diary] in store.removeUnusedPhotos(diary, waiting: waiting) }
@@ -534,8 +679,12 @@ final class AppModel {
     }
     #endif
 
-    /// Deletes everything the app keeps: on this phone, its keys, what it saved to Apple Health, and meals on the relay.
+    /// Deletes everything the app keeps: on this phone, its keys, the copy in the account, what it saved to Apple Health, and meals on the relay.
     func deleteEverything() async {
+        // First, because it needs the network and the sign-in. While signed out the copy stays, as the question says.
+        if hasCopy, username != nil, await !deleteCopy() { return }
+        // Still there while signed out, and when the phone is too full to save a setting.
+        (sync, savedAt, accountProblem) = (nil, nil, nil)
         let (client, onRelay) = (routineClient, queue.meals.compactMap(\.relayId))
         do { try store.deleteAll() } catch {
             notice = String(localized: "Not everything could be deleted. Try again.")
@@ -551,8 +700,8 @@ final class AppModel {
         planAhead()
         Notices.clear()
         await health.removeAll()
-        // Last, because these may wait for the network. The relay asks for the sign-in, so it goes first.
+        // Last, because these may wait for the network. The relay asks for the sign-in, so it goes first. The user may be signed in again by then.
         for id in onRelay { await client?.discard(id) }
-        await signIn.signOut()
+        if username == nil { await signIn.signOut() }
     }
 }

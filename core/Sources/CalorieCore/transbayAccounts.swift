@@ -8,6 +8,9 @@ public struct AccountSession: Codable, Equatable, Sendable {
     public var username: String
     public var accessToken: String
     public var refreshToken: String
+
+    /// Stays the same when the user changes their name.
+    public var accountId: String? { SignIn.claims(of: accessToken)?.sub }
 }
 
 /// Signs people in through the system browser. The answer comes back to `dev.transbay.tare://auth`.
@@ -81,6 +84,10 @@ public struct TransbayAccounts: Sendable {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(body)
+        return try await send(request)
+    }
+
+    func send(_ request: URLRequest) async throws -> Data {
         let (data, response): (Data, HTTPURLResponse)
         do { (data, response) = try await transport.send(request) } catch let error as URLError { throw ModelError.network(error.localizedDescription) }
         switch response.statusCode {
@@ -149,13 +156,19 @@ public actor SignIn {
         }
     }
 
-    /// Reads `exp` from the token. The relay checks the signature; the phone only needs the time.
-    static func expiry(of token: String) -> Date? {
+    struct Claims: Decodable {
+        var exp: Double
+        var sub: String?
+    }
+
+    static func expiry(of token: String) -> Date? { claims(of: token).map { Date(timeIntervalSince1970: $0.exp) } }
+
+    /// Reads the token without checking its signature. The servers do that; the phone only wants to know what it holds.
+    static func claims(of token: String) -> Claims? {
         let parts = token.split(separator: ".")
         guard parts.count == 3 else { return nil }
         var text = parts[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
         text += String(repeating: "=", count: (4 - text.count % 4) % 4)
-        struct Claims: Decodable { var exp: Double }
-        return Data(base64Encoded: text).flatMap { try? JSONDecoder().decode(Claims.self, from: $0) }.map { Date(timeIntervalSince1970: $0.exp) }
+        return Data(base64Encoded: text).flatMap { try? JSONDecoder().decode(Claims.self, from: $0) }
     }
 }

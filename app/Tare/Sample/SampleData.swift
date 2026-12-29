@@ -127,6 +127,7 @@ extension AppModel {
         case "weightGoal": (tab, path[.you]) = (.you, [.weightGoal])
         case "personalDetails": (tab, path[.you]) = (.you, [.personalDetails])
         case "reminders": (tab, path[.you]) = (.you, [.reminders])
+        case "account": (tab, path[.you]) = (.you, [.account])
         case "export": (tab, path[.you]) = (.you, [.exportAndPrivacy])
         default: break
         }

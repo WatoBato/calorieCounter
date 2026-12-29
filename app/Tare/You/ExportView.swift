@@ -30,14 +30,15 @@ struct ExportView: View {
             RowGroup("What leaves this phone") {
                 line("Photos and notes go to the AI you picked. For a routine they pass through a relay, which deletes them within a day.")
                 line("A barcode goes to Open Food Facts.")
-                line("Sign-in goes to Transbay Accounts, only if you use a routine.")
+                line("Transbay Accounts gets your sign-in and your diary, unless you turn that off in Account. Photos stay here.")
                 line("With Apple Health on, food, water and weight go there.")
                 line("Your phone's backup holds the diary and photos, not the keys.")
             }
             Text("Nothing else leaves it. No tracking.").smallStyle().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 18)
             RowGroup {
-                Button { asksToDelete = true } label: { ValueRow("Delete everything") { EmptyView() } }.buttonStyle(.plain)
+                Button { asksToDelete = true } label: { ValueRow("Delete everything") { if model.isDeletingCopy { TurningRing() } } }.buttonStyle(.plain)
             }
+            .disabled(model.isDeletingCopy)
             sources
         }
         .task(id: days) { makeReport() }
@@ -47,7 +48,13 @@ struct ExportView: View {
             Button("Delete", role: .destructive) { Task { await model.deleteEverything() } }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Your diary, photos and keys will be gone from this phone. This can't be undone.")
+            if model.hasCopy, model.username != nil {
+                Text("Your diary, photos and keys will be gone from this phone, and the copy from your account. This can't be undone.")
+            } else if model.hasCopy {
+                Text("Your diary, photos and keys will be gone from this phone. This can't be undone. To delete the copy in your account too, sign in first.")
+            } else {
+                Text("Your diary, photos and keys will be gone from this phone. This can't be undone.")
+            }
         }
     }
 

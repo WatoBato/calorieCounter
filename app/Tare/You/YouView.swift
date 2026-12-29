@@ -16,6 +16,7 @@ struct YouView: View {
                 settings.padding(.top, 4)
                 RowGroup {
                     LinkRow("Personal details", to: .personalDetails)
+                    LinkRow("Account", value: model.username ?? "", to: .account)
                     LinkRow("Export and privacy", to: .exportAndPrivacy)
                 }
             }

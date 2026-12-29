@@ -93,6 +93,8 @@ public struct Settings: Codable, Equatable, Sendable {
     public var rollsOver = false
     public var waitsForReset = true
     public var usesHealth = false
+    /// Keeps a copy of the diary in the user's Transbay account, once signed in.
+    public var savesToAccount = true
     public var units = Units.metric
     public var look = Look.automatic
     public var showsLiveActivity = false
@@ -115,6 +117,7 @@ public struct Settings: Codable, Equatable, Sendable {
         read(.rollsOver, &rollsOver)
         read(.waitsForReset, &waitsForReset)
         read(.usesHealth, &usesHealth)
+        read(.savesToAccount, &savesToAccount)
         read(.units, &units)
         read(.look, &look)
         read(.showsLiveActivity, &showsLiveActivity)
@@ -123,6 +126,15 @@ public struct Settings: Codable, Equatable, Sendable {
         read(.hasStarted, &hasStarted)
     }
 }
+
+private protocol Dated {
+    var id: UUID { get }
+    var date: Date { get }
+}
+
+extension LoggedMeal: Dated {}
+extension Exercise: Dated {}
+extension Water: Dated {}
 
 /// Everything the user has logged and set. The app holds one and saves it with `DiaryStore`.
 public struct Diary: Equatable, Sendable {
@@ -168,7 +180,7 @@ public struct Diary: Equatable, Sendable {
         change(meal.day) { record in
             record.plan = plan
             record.meals.append(meal)
-            record.meals.sort { $0.date < $1.date }
+            record.meals.sort(by: Self.isEarlier)
         }
     }
 
@@ -176,10 +188,16 @@ public struct Diary: Equatable, Sendable {
         change(day) { record in
             record.exercises.removeAll { $0.id == exercise.id }
             record.exercises.append(exercise)
+            record.exercises.sort(by: Self.isEarlier)
         }
     }
 
-    public mutating func log(_ water: Water) { change(water.day) { $0.water.append(water) } }
+    public mutating func log(_ water: Water) {
+        change(water.day) { record in
+            record.water.append(water)
+            record.water.sort(by: Self.isEarlier)
+        }
+    }
 
     /// The last weigh-in of a day stands for that day.
     public mutating func log(_ weight: WeightEntry) {
@@ -198,6 +216,14 @@ public struct Diary: Equatable, Sendable {
         for (day, record) in days where record.exercises.contains(where: { $0.id == id }) { self[day].exercises.removeAll { $0.id == id } }
     }
 
+    mutating func remove(waterId id: UUID) {
+        for (day, record) in days where record.water.contains(where: { $0.id == id }) { self[day].water.removeAll { $0.id == id } }
+    }
+
+    mutating func setFacts(steps: Int?, plan: GoalPlan?, on day: Day) {
+        change(day) { ($0.steps, $0.plan) = (steps, plan) }
+    }
+
     /// Takes back the last drink of a day.
     public mutating func removeLastWater(on day: Day) { _ = self[day].water.popLast() }
 
@@ -210,6 +236,9 @@ public struct Diary: Equatable, Sendable {
         about.plan = plan
         if let profile { about.profile = profile }
     }
+
+    /// The same order on every phone, also for two entries of the same moment.
+    private static func isEarlier(_ left: some Dated, _ right: some Dated) -> Bool { (left.date, left.id.uuidString) < (right.date, right.id.uuidString) }
 
     private mutating func change(_ day: Day, _ edit: (inout DayRecord) -> Void) {
         var record = self[day]

@@ -28,7 +28,7 @@ struct RoutineView: View {
     var body: some View {
         SettingsPage("Claude routine", save: isFilled && !isSaved && !isTesting ? { saveAndClose() } : nil) {
             RowGroup {
-                SetupRow("Transbay account", step: 1, isDone: model.username != nil) { SignInMenu(problem: $message) }
+                SetupRow("Transbay account", step: 1, isDone: model.username != nil, note: savesDiary) { SignInMenu(problem: $message) }
                 if isSaved {
                     SetupRow("Routine", step: 2, isDone: true) { SavedMenu(replace: { isSaved = false }, remove: remove) }
                 } else {
@@ -44,7 +44,7 @@ struct RoutineView: View {
                 quietRow("Use another relay") { asksForRelay = true }
             }
             if let username = model.username {
-                quietRow("Sign out", value: username) { Task { await model.signOut() } }.disabled(isTesting)
+                quietRow("Sign out", value: username) { Task { await model.signOut() } }.disabled(isTesting || model.isDeletingCopy)
             }
         }
         .onAppear(perform: read)
@@ -70,6 +70,9 @@ struct RoutineView: View {
             ProviderField(prompt: Text("Paste"), text: $token, isSecret: true)
         }
     }
+
+    /// Said before the sign-in, because saving starts with it.
+    private var savesDiary: LocalizedStringKey? { model.username == nil && model.settings.savesToAccount ? "Your diary is saved there too." : nil }
 
     /// What the routine may reach.
     private var access: LocalizedStringKey? {

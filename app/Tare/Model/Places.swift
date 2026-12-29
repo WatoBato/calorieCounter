@@ -11,7 +11,7 @@ enum Route: Hashable {
     /// The day's other nutrients, water, steps and exercise.
     case day(Day)
     case streaks, milestones
-    case dailyGoal, weightGoal, personalDetails, reminders, exportAndPrivacy, provider
+    case dailyGoal, weightGoal, personalDetails, reminders, account, exportAndPrivacy, provider
 }
 
 enum CameraMode: String, Hashable, CaseIterable { case photo, barcode, label }

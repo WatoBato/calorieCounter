@@ -104,6 +104,9 @@ struct StartQuestion: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) { ProgressView(value: Double(place), total: Double(steps.count)).frame(width: 160) }
+            if step == .goal {
+                ToolbarItem(placement: .topBarTrailing) { StartSignIn() }.sharedBackgroundVisibility(.hidden)
+            }
         }
     }
 

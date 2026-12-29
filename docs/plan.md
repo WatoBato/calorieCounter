@@ -34,6 +34,7 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 | Exercise | Run, weights, common activities, describe, type calories |
 | Progress | Weight trend, goal percent, BMI, photos, average calories, eaten against burned |
 | Habit | Two streaks, for logging and for meeting the goal, with one free rest day a month, milestones, reminders |
+| Account | Copy of the diary in the user's Transbay account, on once signed in, kept the same on every phone |
 | Limits | Meals wait for a usage limit to reset |
 | System | Widgets, Live Activity, Control Center button, Apple Health, dark mode, units, PDF report |
 | Not yet | Languages other than English |
