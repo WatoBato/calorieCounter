@@ -33,6 +33,7 @@ struct RoundButton: View {
         Button(action: action) { Icon(icon, size: 21).frame(width: size, height: size).contentShape(.circle) }
             .buttonStyle(.plain)
             .glassEffect(.regular.interactive(), in: .circle)
+            .accessibilityIdentifier(icon.rawValue)
     }
 }
 

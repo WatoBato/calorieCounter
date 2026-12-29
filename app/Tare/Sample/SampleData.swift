@@ -6,7 +6,7 @@ import SwiftUI
 
 extension AppModel {
     /// `-sample` starts with a full diary and `-empty` with none. `-open <name>` goes straight to a screen,
-    /// and `-waiting` adds a meal that waits for a usage limit.
+    /// `-waiting` adds a meal that waits for a usage limit, and `-dark` turns the lights off.
     static func sample(arguments: [String] = ["-sample"]) -> AppModel {
         let calendar = Calendar.autoupdatingCurrent
         let now = calendar.date(from: DateComponents(year: 2024, month: 5, day: 14, hour: 19, minute: 5))!
@@ -17,6 +17,7 @@ extension AppModel {
         let model = AppModel(folder: folder, secrets: secrets, clock: { now })
         guard arguments.contains("-sample") else { return model }
         model.fill(now: now)
+        if arguments.contains("-dark") { model.changeSettings { $0.look = .dark } }
         if arguments.contains("-waiting") { model.addWaitingMeal(now: now) }
         if let index = arguments.firstIndex(of: "-open"), index + 1 < arguments.count { model.go(to: arguments[index + 1]) }
         return model
