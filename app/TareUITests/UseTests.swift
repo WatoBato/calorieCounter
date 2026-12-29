@@ -94,6 +94,17 @@ final class UseTests: XCTestCase {
         keepPicture("meal Label")
     }
 
+    @MainActor func testTheKeyboardLeavesTheLastFieldInView() {
+        launch("-sample", "-open", "dailyGoal")
+        see(text("Water"))
+        let field = app.textFields.element(boundBy: app.textFields.count - 1)
+        field.tap()
+        see(app.keyboards.firstMatch)
+        Thread.sleep(forTimeInterval: 1)
+        keepPicture("daily goal with keyboard")
+        XCTAssertLessThan(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
+    }
+
     @MainActor func testWaterAndWeight() {
         launch("-sample", "-open", "water")
         see(text("Water"))

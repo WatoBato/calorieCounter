@@ -41,6 +41,11 @@ jobs:
         run: |
           xcrun simctl list devices available | grep -q 'iPhone 17 (' || xcrun simctl create 'iPhone 17' 'iPhone 17'
           xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
+          # The first start on a fresh simulator can fail, so it happens here and not in a test.
+          xcrun simctl install 'iPhone 17' build/Build/Products/Debug-iphonesimulator/Tare.app
+          for _ in 1 2 3; do xcrun simctl launch 'iPhone 17' dev.transbay.tare -sample && break; sleep 10; done
+          sleep 20
+          xcrun simctl terminate 'iPhone 17' dev.transbay.tare || true
       - name: Take pictures
         if: ${{ contains(github.event.head_commit.message, '[pictures]') }}
         timeout-minutes: 6
