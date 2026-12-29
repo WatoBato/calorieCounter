@@ -41,13 +41,14 @@ print(meal.total.kcal, meal.kcalRange)
 | Path | What |
 | --- | --- |
 | `core/` | Swift package: analyzer, food data, barcodes, label, goals, streaks, exercise, progress |
+| `relay/` | Go server that passes a photo to a Claude routine and the answer back |
 | `docs/` | Plan, study rules, study |
 | `evaluation/` | Test cases and results |
 | `tools/` | Scripts that build the food table, fetch test photos and score results |
 
 ## Privacy
 
-Photos go from the phone to the AI provider you choose, under your own key or plan. Keys stay in the Keychain. If you choose a Claude routine, photos and answers pass through a small relay server that you run, which deletes them once the app has the answer. There is no account, no tracking and no server of ours. Claude Opus 5.6 needs 30-day data retention at Anthropic.
+Photos go from the phone to the AI provider you choose, under your own key or plan. Keys stay in the Keychain. If you choose a Claude routine, photos and answers pass through a small relay server ([`relay/`](relay)), which deletes the photo once there is an answer and the rest after a day. The routine needs a sign-in; the API key does not. There is no tracking. Claude Opus 5.6 needs 30-day data retention at Anthropic.
 
 ## Not medical advice
 

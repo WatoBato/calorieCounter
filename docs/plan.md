@@ -26,7 +26,7 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 
 | Area | Included |
 | --- | --- |
-| Plus button | Tap for the camera, hold for a menu of nine. A first-launch screen shows both. VoiceOver gets the menu as an action, since a hold is hard to find |
+| Plus button | Tap for the camera, hold for a menu of nine. A first-launch screen shows both. |
 | Add food | Photo, gallery, barcode, label scan, search, describe by text or voice, saved foods, own foods and meals, copy to another day |
 | Help the AI | Note, place, container dropdown, sizes, scale weight, share eaten |
 | Result | Items with grams, servings, edit, fix in plain words, range, sources, nutrition label, health score |
@@ -59,9 +59,15 @@ The user picks one in You, under AI Provider.
 | Limits | 30 runs an hour for each routine, and the plan's own limits | The API account's limits |
 | Set-up | Start the relay, create a routine, make a token | Paste a key |
 
-The routine needs the relay because its [trigger](https://platform.claude.com/docs/en/api/claude-code/routines-fire) takes text only and returns a link to a session, not the answer. The app uploads the photo and starts the routine with a one-time ticket. The routine fetches the photo with the ticket and posts the answer back. The relay deletes both once the app has the answer, or after a day. Each user runs their own relay; we run none. Anthropic marks it experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. Nothing here has run on a real routine yet.
+The routine needs the relay because its [trigger](https://platform.claude.com/docs/en/api/claude-code/routines-fire) takes text only and returns a link to a session, not the answer. The app uploads the photo and starts the routine with a one-time ticket. The routine fetches the photo with the ticket and posts the answer back. The relay deletes the photo once there is an answer, and the rest after a day.
 
-Tokens and keys stay in the phone's Keychain. We run no server. `ModelClient` is a small protocol, so another AI or your own server can take its place.
+The relay ([`relay/`](../relay)) is one small Go program:
+
+- People sign in with Transbay Accounts. The relay checks the sign-in itself, against the published keys.
+- The app starts the routine, so the relay never holds a Claude token.
+- It uses about 9 MB of memory and sleeps when idle. At five meals a day that costs about 3 cents a month on Railway. It meters itself and stops taking work at 40 cents, until the next month. Anthropic marks it experimental. It suits your own phone and your own plan: Anthropic's [terms](https://code.claude.com/docs/en/legal-and-compliance) do not let an app send other people's requests through your subscription. Nothing here has run on a real routine yet.
+
+Tokens and keys stay in the phone's Keychain. `ModelClient` is a small protocol, so another AI or your own server can take its place.
 
 ### When a limit is reached
 

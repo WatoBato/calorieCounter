@@ -6,3 +6,4 @@ xcuserdata/
 *.xcuserstate
 .env
 __pycache__/
+relay/data/

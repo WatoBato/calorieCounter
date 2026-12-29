@@ -3,7 +3,7 @@ name: core
 on:
   push:
     branches: ["**"]
-    paths: &paths ["core/**", "tools/**", ".github/**"]
+    paths: &paths ["core/**", "tools/**", "relay/**", ".github/**"]
   pull_request:
     paths: *paths
 
@@ -28,6 +28,20 @@ jobs:
       - run: python3 tools/checkPrivacy.py
       - run: python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q numpy==2.3.5
       - run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tools -p "test*.py"'
+
+  relay:
+    needs: tools
+    runs-on: ubuntu-24.04
+    container: golang:1.25
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: relay
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: test -z "$(gofmt -l .)" && go vet ./... && go test -race ./...
 
   linux:
     needs: tools
