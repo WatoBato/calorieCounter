@@ -89,7 +89,9 @@ extension AppModel {
 
     static let sampleLunchId = UUID(uuidString: "0DE11CA0-0000-4000-8000-000000000001")!
 
-    private func go(to name: String) {
+    /// Closes what is open and goes to a screen. Tests reach it with the address `<bundle id>://<name>`.
+    func go(to name: String) {
+        (cover, panel, showsMenu, path, tab) = (nil, nil, false, [:], .today)
         switch name {
         case "progress": tab = .progress
         case "you": tab = .you

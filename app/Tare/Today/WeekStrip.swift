@@ -1,10 +1,10 @@
 import CalorieCore
 import SwiftUI
 
-/// One week of days, each with a ring for its share of the calorie goal. Swipe for older weeks.
+/// Seven days up to today, each with a ring for its share of the calorie goal. Swipe for older ones.
 struct WeekStrip: View {
     @Environment(AppModel.self) private var model
-    /// First day of the week on screen.
+    /// First of the seven days on screen.
     @State private var week: Day?
 
     var body: some View {
@@ -38,29 +38,22 @@ struct WeekStrip: View {
         return stride(from: weekStart(first).number, through: weekStart(model.today).number, by: 7).map { Day(number: $0) }
     }
 
-    private func weekStart(_ day: Day) -> Day {
-        let weekday = model.calendar.component(.weekday, from: day.noon(in: model.calendar))
-        return day.adding(-((weekday - model.calendar.firstWeekday + 7) % 7))
-    }
+    private func weekStart(_ day: Day) -> Day { day.adding(-6 + (model.today.number - day.number) % 7) }
 
-    @ViewBuilder private func dayButton(_ day: Day) -> some View {
-        if day > model.today {
-            Color.clear.frame(width: 40)
-        } else {
-            let date = day.noon(in: model.calendar)
-            let isShown = day == model.shownDay
-            Button { model.shownDay = day } label: {
-                VStack(spacing: 6) {
-                    Text(date, format: .dateTime.weekday(.narrow))
-                        .font(.system(size: 13, weight: isShown ? .bold : .medium)).foregroundStyle(isShown ? Color.ink : .muted).frame(height: 16)
-                    Ring(model.diary.budget(on: day, calendar: model.calendar)?.calories.fraction ?? 0, width: 3) {
-                        Text(model.calendar.component(.day, from: date), format: .number).font(.system(size: 15, weight: isShown ? .bold : .medium))
-                    }
-                    .frame(width: 40, height: 40)
+    private func dayButton(_ day: Day) -> some View {
+        let date = day.noon(in: model.calendar)
+        let isShown = day == model.shownDay
+        return Button { model.shownDay = day } label: {
+            VStack(spacing: 6) {
+                Text(date, format: .dateTime.weekday(.narrow))
+                    .font(.system(size: 13, weight: isShown ? .bold : .medium)).foregroundStyle(isShown ? Color.ink : .muted).frame(height: 16)
+                Ring(model.diary.budget(on: day, calendar: model.calendar)?.calories.fraction ?? 0, width: 3) {
+                    Text(model.calendar.component(.day, from: date), format: .number).font(.system(size: 15, weight: isShown ? .bold : .medium))
                 }
-                .contentShape(.rect)
+                .frame(width: 40, height: 40)
             }
-            .buttonStyle(.plain)
+            .contentShape(.rect)
         }
+        .buttonStyle(.plain)
     }
 }

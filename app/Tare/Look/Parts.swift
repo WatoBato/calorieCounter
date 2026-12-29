@@ -112,7 +112,7 @@ struct MacroLine: View {
             part(.carbs, nutrients.carbs)
             part(.fat, nutrients.fat)
         }
-        .font(.system(size: 13)).monospacedDigit().foregroundStyle(.muted)
+        .font(.system(size: 13)).monospacedDigit().foregroundStyle(.muted).fixedSize()
     }
 
     private func part(_ icon: IconName, _ grams: Double) -> some View {

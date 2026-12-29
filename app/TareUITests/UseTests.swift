@@ -72,7 +72,8 @@ final class UseTests: XCTestCase {
     @MainActor func testWaterAndWeight() {
         launch("-sample", "-open", "water")
         see(text("Water"))
-        app.buttons.containing(NSPredicate(format: "label CONTAINS 'Glass'")).firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label CONTAINS '350' OR label CONTAINS '12'")).firstMatch.tap()
+        see(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1,600'")).firstMatch)
         keepPicture(app, "water after a glass")
         launch("-sample", "-open", "weight")
         see(app.buttons["Save"])

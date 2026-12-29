@@ -38,7 +38,7 @@ struct TabStrip: View {
 /// Tap for the camera, hold for the menu.
 struct PlusButton: View {
     @Environment(AppModel.self) private var model
-    @State private var isPressed = false
+    @GestureState private var isPressed = false
 
     var body: some View {
         Icon(.plus, size: 28)
@@ -48,10 +48,13 @@ struct PlusButton: View {
             .shadow(color: .black.opacity(0.14), radius: 12, y: 8)
             .scaleEffect(isPressed ? 0.92 : 1)
             .contentShape(.circle)
-            .onTapGesture { model.cover = .camera(.photo) }
-            .onLongPressGesture(minimumDuration: 0.35, maximumDistance: 30) { model.showsMenu = true } onPressingChanged: { pressing in
-                withAnimation(.snappy(duration: 0.2)) { isPressed = pressing }
-            }
+            .animation(.snappy(duration: 0.2), value: isPressed)
+            .gesture(
+                LongPressGesture(minimumDuration: 0.35, maximumDistance: 30)
+                    .updating($isPressed) { pressing, isPressed, _ in isPressed = pressing }
+                    .onEnded { _ in model.showsMenu = true }
+                    // Without this, letting go after a hold would count as a tap too.
+                    .exclusively(before: TapGesture().onEnded { model.cover = .camera(.photo) }))
             .sensoryFeedback(.impact, trigger: model.showsMenu) { _, isOpen in isOpen }
             .accessibilityIdentifier("plus")
     }
@@ -105,7 +108,7 @@ struct LogMenu: View {
             }
             .foregroundStyle(.ink)
             .frame(maxWidth: .infinity).frame(height: 96)
-            .background(Color.base.opacity(0.55), in: .rect(cornerRadius: 24))
+            .background(Color.segment.opacity(0.55), in: .rect(cornerRadius: 24))
             .contentShape(.rect(cornerRadius: 24))
         }
         .buttonStyle(.plain)
