@@ -26,6 +26,7 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 
 | Area | Included |
 | --- | --- |
+| Plus button | Tap for the camera, hold for a menu of nine. A first-launch screen shows both. VoiceOver gets the menu as an action, since a hold is hard to find |
 | Add food | Photo, gallery, barcode, label scan, search, describe by text or voice, saved foods, own foods and meals, copy to another day |
 | Help the AI | Note, place, container dropdown, sizes, scale weight, share eaten |
 | Result | Items with grams, servings, edit, fix in plain words, range, sources, nutrition label, health score |
