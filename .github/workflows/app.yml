@@ -10,6 +10,8 @@ on:
 permissions:
   contents: read
 
+# A push only builds, in two minutes. With [test] in the commit message it also tests, in about fifteen,
+# and with [pictures] it takes pictures of every screen too.
 concurrency:
   group: app-${{ github.ref }}
   cancel-in-progress: true
@@ -37,7 +39,7 @@ jobs:
           grep -E 'warning:' build.log | grep -v 'appintents' | sort -u | head -60 || true
       # This takes five minutes on GitHub's machines. Doing it during the build slows the build by as much.
       - name: Boot the simulator
-        if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
+        if: ${{ contains(github.event.head_commit.message, '[test]') || contains(github.event.head_commit.message, '[pictures]') }}
         run: |
           xcrun simctl list devices available | grep -q 'iPhone 17 (' || xcrun simctl create 'iPhone 17' 'iPhone 17'
           xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
@@ -51,7 +53,7 @@ jobs:
         timeout-minutes: 6
         run: ./takePictures.sh
       - name: Test
-        if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
+        if: ${{ contains(github.event.head_commit.message, '[test]') || contains(github.event.head_commit.message, '[pictures]') }}
         run: |
           mkdir -p screens /tmp/tarePictures
           (sleep 540; echo 'error: stopped after 9 minutes' >> screens/test.log; pkill -INT xcodebuild; sleep 40; pkill -KILL xcodebuild) &
