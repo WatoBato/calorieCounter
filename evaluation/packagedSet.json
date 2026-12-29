@@ -1,0 +1,2371 @@
+{
+ "rules": "Barcodes: categories were fixed first (20 US, 12 EU, 8 Asia). In each, the flagship product of the brand widely held to lead, in its usual pack, with one backup named in advance. The leaders were picked from general knowledge, not a sales list. The backup is used only if no barcode can be had outside Open Food Facts, or no maker page or readable pack photo gives the values. Two moved: Coca-Cola US to Pepsi, Ben & Jerry's to Haagen-Dazs. Open Food Facts scan rank was not used, since that would make the found rate 100% by design. Barcodes come from makers, shops or product databases. Truth comes from the maker's page, or from a pack photo read by eye before the record's own numbers were seen, except Nutella, where the numbers were seen first in an access test, and Jif and Dave's, whose full records were already saved. Pack photos used as truth are the ones on the Open Food Facts record, so those rows test the typing, not whether the label is current. Pocari Sweat's barcode was corrected after a first look returned not found: the first code was the 24 bottle case. Match: compare on the truth panel's basis. Use the record's per serving value if its serving is within 2% of that basis, else scale the per 100 value. A value matches within 5% or half a label rounding step (US: kcal 5, or 2.5 up to 50; fat 0.5 g, or 0.25 under 5 g; protein and carbs 0.5 g; sodium 5 mg, or 2.5 up to 140; elsewhere half the last printed digit). Salt is sodium times 2.5. A missing value is not a match. Labels: from the official Open Food Facts export, rank products by unique scans within a barcode country prefix and take in order those with a nutrition photo, one per brand: US 8, France 3, Germany 2, Italy 2, Spain 2, Japan 2 (Japanese photo needed), Netherlands 1. The prefix rule replaced country tags before any photo was opened. Skip only photos with no nutrition panel, or none that can be read with confidence. Two skipped: Cristaline 3274080005003 (a mineral table) and Nature Valley 0016000264694 (too blurred). Each panel was read twice by the same reader, an AI model, the second time on enlarged crops; the reads agreed.",
+ "summary": {
+  "readOn": "2026-12-29",
+  "all": {
+   "products": 40,
+   "found": 39,
+   "compared": 39,
+   "allMatch": 25,
+   "kcalMatch": 37
+  },
+  "byRegion": {
+   "US": {
+    "products": 20,
+    "found": 19,
+    "compared": 19,
+    "allMatch": 10,
+    "kcalMatch": 17
+   },
+   "EU": {
+    "products": 12,
+    "found": 12,
+    "compared": 12,
+    "allMatch": 11,
+    "kcalMatch": 12
+   },
+   "Asia": {
+    "products": 8,
+    "found": 8,
+    "compared": 8,
+    "allMatch": 4,
+    "kcalMatch": 8
+   }
+  },
+  "byTruthKind": {
+   "makerPage": {
+    "products": 26,
+    "found": 26,
+    "compared": 26,
+    "allMatch": 16,
+    "kcalMatch": 25
+   },
+   "packPhoto": {
+    "products": 13,
+    "found": 13,
+    "compared": 13,
+    "allMatch": 9,
+    "kcalMatch": 12
+   }
+  },
+  "byNutrient": {
+   "kcal": {
+    "match": 37,
+    "wrong": 1,
+    "missing": 1,
+    "compared": 39
+   },
+   "proteinG": {
+    "match": 35,
+    "wrong": 3,
+    "missing": 1,
+    "compared": 39
+   },
+   "carbsG": {
+    "match": 32,
+    "wrong": 6,
+    "missing": 1,
+    "compared": 39
+   },
+   "fatG": {
+    "match": 35,
+    "wrong": 3,
+    "missing": 1,
+    "compared": 39
+   },
+   "sodiumMg": {
+    "match": 12,
+    "wrong": 8,
+    "missing": 1,
+    "compared": 21
+   },
+   "saltG": {
+    "match": 16,
+    "wrong": 2,
+    "missing": 0,
+    "compared": 18
+   }
+  }
+ },
+ "barcodes": [
+  {
+   "barcode": "0012000000133",
+   "product": "Pepsi Cola 12 fl oz can",
+   "brand": "Pepsi",
+   "region": "US",
+   "category": "cola",
+   "packSize": "355 ml",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://smartlabel.pepsico.info/012000000133-0004-en-US/index.html",
+   "truth": {
+    "basisQuantity": 355,
+    "basisUnit": "ml",
+    "kcal": 150,
+    "proteinG": 0,
+    "carbsG": 41,
+    "fatG": 0,
+    "sodiumMg": 30
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-03-25",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 149.1,
+     "proteinG": 0.0,
+     "carbsG": 39.05,
+     "fatG": 0.0,
+     "sodiumMg": 6.4255
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "otherMarket",
+    "reason": "The photo on the record is an export can: 1.81 mg sodium per 100 ml. The US label works out to 8.5."
+   },
+   "note": "Backup for Coca-Cola 12 fl oz (0049000006346): the maker pages reachable here give only calories and sugar, and there is no panel photo."
+  },
+  {
+   "barcode": "0028400199148",
+   "product": "Lay's Classic 8 oz",
+   "brand": "Lay's",
+   "region": "US",
+   "category": "potato chips",
+   "packSize": "226.8 g",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://smartlabel.pepsico.info/028400199148-0047-en-US/index.html",
+   "truth": {
+    "basisQuantity": 28,
+    "basisUnit": "g",
+    "kcal": 160,
+    "proteinG": 2,
+    "carbsG": 15,
+    "fatG": 10,
+    "sodiumMg": 140
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-05-25",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 160.0,
+     "proteinG": 2.0,
+     "carbsG": 15.0,
+     "fatG": 10.0,
+     "sodiumMg": 140.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "0028400147040",
+   "product": "Doritos Nacho Cheese 8 oz",
+   "brand": "Doritos",
+   "region": "US",
+   "category": "tortilla chips",
+   "packSize": "226.8 g",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://smartlabel.pepsico.info/028400147040-0013-en-US/index.html",
+   "truth": {
+    "basisQuantity": 28,
+    "basisUnit": "g",
+    "kcal": 150,
+    "proteinG": 2,
+    "carbsG": 18,
+    "fatG": 8,
+    "sodiumMg": 210
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2025-05-03",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 150.0,
+     "proteinG": 2.0,
+     "carbsG": 18.0,
+     "fatG": 8.01,
+     "sodiumMg": 210.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "0016000275263",
+   "product": "Cheerios 8.9 oz",
+   "brand": "General Mills",
+   "region": "US",
+   "category": "cereal",
+   "packSize": "252 g",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.cheerios.com/products/original-cheerios",
+   "truth": {
+    "basisQuantity": 39,
+    "basisUnit": "g",
+    "kcal": 140,
+    "proteinG": 5,
+    "carbsG": 29,
+    "fatG": 2.5,
+    "sodiumMg": 190
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-23",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 140.0,
+     "proteinG": 5.0,
+     "carbsG": 29.0,
+     "fatG": 2.5,
+     "sodiumMg": 190.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Serving is 1 1/2 cup; 39 g is from retailer listings."
+  },
+  {
+   "barcode": "0044000060237",
+   "product": "Oreo Original Family Size",
+   "brand": "Oreo",
+   "region": "US",
+   "category": "cookies",
+   "packSize": "18.12 oz",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.oreo.com/products/oreo-cookie",
+   "truth": {
+    "basisQuantity": 34,
+    "basisUnit": "g",
+    "kcal": 160,
+    "proteinG": 1,
+    "carbsG": 25,
+    "fatG": 7,
+    "sodiumMg": 130
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-01",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 160.0,
+     "proteinG": 1.0,
+     "carbsG": 25.0,
+     "fatG": 7.0,
+     "sodiumMg": 130.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Carbohydrate is from the maker page as quoted by web search; the other values were read from the page."
+  },
+  {
+   "barcode": "0024100106851",
+   "product": "Cheez-It Original 12.4 oz",
+   "brand": "Cheez-It",
+   "region": "US",
+   "category": "crackers",
+   "packSize": "351 g",
+   "barcodeSource": "retailer listing (shoprite.com)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0024100106851",
+   "truth": {
+    "basisQuantity": 30,
+    "basisUnit": "g",
+    "kcal": 150,
+    "proteinG": 3,
+    "carbsG": 18,
+    "fatG": 8,
+    "sodiumMg": 200
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-10-24",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 150.0,
+     "proteinG": 3.0,
+     "carbsG": 17.0,
+     "fatG": 8.01,
+     "sodiumMg": 230.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "wrong",
+     "fatG": "match",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "outdatedLabel",
+    "reason": "Record says 17 g carbs and 230 mg sodium. Its own photo says 18 g and 200 mg."
+   },
+   "note": "Maker page refused the request."
+  },
+  {
+   "barcode": "0051500255162",
+   "product": "Jif Creamy 16 oz",
+   "brand": "Jif",
+   "region": "US",
+   "category": "peanut butter",
+   "packSize": "454 g",
+   "barcodeSource": "maker page (jif.com)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0051500255162",
+   "truth": {
+    "basisQuantity": 33,
+    "basisUnit": "g",
+    "kcal": 190,
+    "proteinG": 7,
+    "carbsG": 8,
+    "fatG": 16,
+    "sodiumMg": 140
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-06",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 190.0,
+     "proteinG": 7.0,
+     "carbsG": 8.0,
+     "fatG": 16.0,
+     "sodiumMg": 140.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Photo also in the label set. The serving size is part hidden; 33 g is what shows."
+  },
+  {
+   "barcode": "0013000006408",
+   "product": "Heinz Tomato Ketchup",
+   "brand": "Heinz",
+   "region": "US",
+   "category": "ketchup",
+   "packSize": null,
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.heinz.com/products/00013000006408-tomato-ketchup",
+   "truth": {
+    "basisQuantity": 17,
+    "basisUnit": "g",
+    "kcal": 20,
+    "proteinG": 0,
+    "carbsG": 5,
+    "fatG": 0,
+    "sodiumMg": 180
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-20",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 16.5,
+     "proteinG": 0.204,
+     "carbsG": 4.08,
+     "fatG": 0.0,
+     "sodiumMg": 122.0
+    },
+    "results": {
+     "kcal": "wrong",
+     "proteinG": "match",
+     "carbsG": "wrong",
+     "fatG": "match",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "otherMarket",
+    "reason": "The photo is a Middle East sticker per 100 g: 97 kcal, 720 mg sodium. The US label works out to 118 kcal and 1059 mg."
+   }
+  },
+  {
+   "barcode": "0021000658831",
+   "product": "Kraft Original Mac & Cheese 7.25 oz",
+   "brand": "Kraft",
+   "region": "US",
+   "category": "boxed mac and cheese",
+   "packSize": "206 g",
+   "barcodeSource": "maker page (kraftheinz.com)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0021000658831",
+   "truth": {
+    "basisQuantity": 62,
+    "basisUnit": "g",
+    "kcal": 220,
+    "proteinG": 8,
+    "carbsG": 43,
+    "fatG": 2,
+    "sodiumMg": 530
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-09",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": null,
+     "proteinG": null,
+     "carbsG": null,
+     "fatG": null,
+     "sodiumMg": null
+    },
+    "results": {
+     "kcal": "missing",
+     "proteinG": "missing",
+     "carbsG": "missing",
+     "fatG": "missing",
+     "sodiumMg": "missing"
+    },
+    "allMatch": false,
+    "reasonKind": "missingValues",
+    "reason": "Only as-prepared values are stored (350 kcal), and they differ from the panel now on the pack (320). The dry mix fields are empty."
+   },
+   "note": "Values are for the dry mix. The maker page has blanks, and shows sodium 550."
+  },
+  {
+   "barcode": "0041789002113",
+   "product": "Maruchan Ramen Chicken 3 oz",
+   "brand": "Maruchan",
+   "region": "US",
+   "category": "instant noodles",
+   "packSize": "85 g",
+   "barcodeSource": "retailer listing (fairwaymarket.com), and the photo",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0041789002113",
+   "truth": {
+    "basisQuantity": 43,
+    "basisUnit": "g",
+    "kcal": 190,
+    "proteinG": 4,
+    "carbsG": 27,
+    "fatG": 7,
+    "sodiumMg": 760
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-19",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 190.0,
+     "proteinG": 4.0,
+     "carbsG": 27.0,
+     "fatG": 7.01,
+     "sodiumMg": 761.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Maker page not found."
+  },
+  {
+   "barcode": "0051000012517",
+   "product": "Campbell's Condensed Chicken Noodle",
+   "brand": "Campbell's",
+   "region": "US",
+   "category": "canned soup",
+   "packSize": "10.75 oz",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.campbells.com/products/condensed/chicken-noodle-soup/",
+   "truth": {
+    "basisQuantity": 120,
+    "basisUnit": "ml",
+    "kcal": 60,
+    "proteinG": 3,
+    "carbsG": 8,
+    "fatG": 2,
+    "sodiumMg": 840
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-25",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 60.0,
+     "proteinG": 2.5,
+     "carbsG": 6.67,
+     "fatG": 1.67,
+     "sodiumMg": 742.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "wrong",
+     "fatG": "wrong",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "outdatedLabel",
+    "reason": "Looks like an older label. The photo says 890 mg sodium, the maker now says 840, the record says 742."
+   },
+   "note": "Per 1/2 cup condensed."
+  },
+  {
+   "barcode": "0034000004409",
+   "product": "Reese's Peanut Butter Cups 1.5 oz",
+   "brand": "Reese's",
+   "region": "US",
+   "category": "chocolate candy",
+   "packSize": "42 g",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.hersheyland.com/products/reeses-milk-chocolate-peanut-butter-cups-1-5-oz.html",
+   "truth": {
+    "basisQuantity": 42,
+    "basisUnit": "g",
+    "kcal": 210,
+    "proteinG": 4,
+    "carbsG": 24,
+    "fatG": 12,
+    "sodiumMg": 135
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-03-25",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 220.0,
+     "proteinG": 5.0,
+     "carbsG": 23.0,
+     "fatG": 13.0,
+     "sodiumMg": 160.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "wrong",
+     "carbsG": "match",
+     "fatG": "wrong",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "outdatedLabel",
+    "reason": "Record and photo show an old format panel: 220 kcal, 13 g fat, 160 mg sodium. The maker now says 210, 12 and 135."
+   }
+  },
+  {
+   "barcode": "0894700010137",
+   "product": "Chobani Nonfat Plain Greek 32 oz",
+   "brand": "Chobani",
+   "region": "US",
+   "category": "yogurt",
+   "packSize": "907 g",
+   "barcodeSource": "retailer listings (fairwaymarket.com, brookshires.com)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://chobani.com/products/yogurt-greek-nonfat-plain-large-size-tub",
+   "truth": {
+    "basisQuantity": 170,
+    "basisUnit": "g",
+    "kcal": 90,
+    "proteinG": 16,
+    "carbsG": 6,
+    "fatG": 0,
+    "sodiumMg": 65
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-30",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 90.0,
+     "proteinG": 16.1,
+     "carbsG": 6.8,
+     "fatG": 0.0,
+     "sodiumMg": 59.5
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "wrong",
+     "fatG": "match",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "unclear",
+    "reason": "Round per 100 g entries (4 g carbs, 35 mg sodium) that do not match the pack."
+   },
+   "note": "A photo of the pack gives the same values."
+  },
+  {
+   "barcode": "0611269991000",
+   "product": "Red Bull Energy Drink 8.4 fl oz",
+   "brand": "Red Bull",
+   "region": "US",
+   "category": "energy drink",
+   "packSize": "250 ml",
+   "barcodeSource": "retailer listing (fairwaymarket.com)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink-ingredients-list",
+   "truth": {
+    "basisQuantity": 250,
+    "basisUnit": "ml",
+    "kcal": 110,
+    "proteinG": 0,
+    "carbsG": 29,
+    "fatG": 0,
+    "sodiumMg": 105
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-09-05",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 110.0,
+     "proteinG": 0.0,
+     "carbsG": 27.5,
+     "fatG": 0.0,
+     "sodiumMg": 102.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "wrong",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": false,
+    "reasonKind": "otherMarket",
+    "reason": "The photo is a Brazilian can: 11 g carbs per 100 ml. The US label says 29 g a can."
+   },
+   "note": "Read through a fetch tool, not on the raw page."
+  },
+  {
+   "barcode": "0052000328684",
+   "product": "Gatorade Lemon-Lime 20 fl oz",
+   "brand": "Gatorade",
+   "region": "US",
+   "category": "sports drink",
+   "packSize": "591 ml",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://smartlabel.pepsico.info/052000328684-0011-en-US/index.html",
+   "truth": {
+    "basisQuantity": 591,
+    "basisUnit": "ml",
+    "kcal": 140,
+    "proteinG": 0,
+    "carbsG": 36,
+    "fatG": 0,
+    "sodiumMg": 270
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-06-05",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 142.0,
+     "proteinG": 0.0,
+     "carbsG": 36.0,
+     "fatG": 0.0,
+     "sodiumMg": 0.27
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "unitError",
+    "reason": "Sodium is stored 1000 times too low: 0.27 mg, not 270. The salt field on the same record is right."
+   }
+  },
+  {
+   "barcode": "0016000431010",
+   "product": "Nature Valley Oats 'n Honey, 12 pouches",
+   "brand": "Nature Valley",
+   "region": "US",
+   "category": "snack bar",
+   "packSize": "17.88 oz",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.naturevalley.com/products/oats-n-honey-crunchy-granola-bars",
+   "truth": {
+    "basisQuantity": 42,
+    "basisUnit": "g",
+    "kcal": 190,
+    "proteinG": 3,
+    "carbsG": 29,
+    "fatG": 7,
+    "sodiumMg": 140
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-07-14",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 190.0,
+     "proteinG": 3.0,
+     "carbsG": 29.0,
+     "fatG": 7.0,
+     "sodiumMg": 140.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "0071921003395",
+   "product": "DiGiorno Rising Crust Pepperoni 27.5 oz",
+   "brand": "DiGiorno",
+   "region": "US",
+   "category": "frozen pizza",
+   "packSize": "780 g",
+   "barcodeSource": "UPC databases (upcitemdb.com, barcodespider.com)",
+   "truthKind": null,
+   "truthUrl": null,
+   "truth": null,
+   "openFoodFacts": {
+    "found": false,
+    "lastModified": null,
+    "basisUsed": null,
+    "values": {},
+    "results": {},
+    "allMatch": null,
+    "reasonKind": "notFound",
+    "reason": "No record for this code. The newer 24.7 oz pack, 0071921823795, is there and all five values match its photo."
+   },
+   "note": "Older pack. No maker page or pack photo could be read for it. Kept because Open Food Facts had no entry; swapping it after that would flatter the found rate."
+  },
+  {
+   "barcode": "0074570004003",
+   "product": "Haagen-Dazs Vanilla 14 fl oz",
+   "brand": "Haagen-Dazs",
+   "region": "US",
+   "category": "ice cream",
+   "packSize": "414 ml",
+   "barcodeSource": "maker page (icecream.com)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0074570004003",
+   "truth": {
+    "basisQuantity": 129,
+    "basisUnit": "g",
+    "kcal": 320,
+    "proteinG": 6,
+    "carbsG": 26,
+    "fatG": 21,
+    "sodiumMg": 75
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-10",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 320.0,
+     "proteinG": 6.0,
+     "carbsG": 26.0,
+     "fatG": 21.0,
+     "sodiumMg": 75.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Backup for Ben & Jerry's Half Baked (0076840101320): maker page refused, and the photo filed as nutrition shows the front of the tub."
+  },
+  {
+   "barcode": "0013764027053",
+   "product": "Dave's Killer Bread 21 Whole Grains and Seeds 27 oz",
+   "brand": "Dave's Killer Bread",
+   "region": "US",
+   "category": "bread",
+   "packSize": "765 g",
+   "barcodeSource": "nutrition database (tools.myfooddata.com)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0013764027053",
+   "truth": {
+    "basisQuantity": 45,
+    "basisUnit": "g",
+    "kcal": 110,
+    "proteinG": 6,
+    "carbsG": 22,
+    "fatG": 1.5,
+    "sodiumMg": 170
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-10",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 110.0,
+     "proteinG": 6.0,
+     "carbsG": 22.0,
+     "fatG": 1.5,
+     "sodiumMg": 170.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Photo also in the label set. A retailer lists a newer panel: 120 kcal, 180 mg sodium."
+  },
+  {
+   "barcode": "0048001213487",
+   "product": "Hellmann's Real Mayonnaise 30 oz",
+   "brand": "Hellmann's",
+   "region": "US",
+   "category": "mayonnaise",
+   "packSize": "887 ml",
+   "barcodeSource": "maker URL (hellmanns.com) and retailer listings",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0048001213487",
+   "truth": {
+    "basisQuantity": 13,
+    "basisUnit": "g",
+    "kcal": 90,
+    "proteinG": 0,
+    "carbsG": 0,
+    "fatG": 10,
+    "sodiumMg": 90
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-10-12",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 90.0,
+     "proteinG": 0.0,
+     "carbsG": 0.0,
+     "fatG": 10.0,
+     "sodiumMg": 90.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Maker page refused the request."
+  },
+  {
+   "barcode": "3017620422003",
+   "product": "Nutella 400 g",
+   "brand": "Ferrero",
+   "region": "EU",
+   "category": "spread",
+   "packSize": "400 g",
+   "barcodeSource": "retailer listings (friandiz.com, extenc.com)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.nutella.com/fr/fr/produits/nutella",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 539,
+    "proteinG": 6.3,
+    "carbsG": 57.5,
+    "fatG": 30.9,
+    "saltG": 0.107
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-28",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 539.0,
+     "proteinG": 6.3,
+     "carbsG": 57.5,
+     "fatG": 30.9,
+     "saltG": 0.107
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Open Food Facts values for this code were seen in an access test before the truth was fixed."
+  },
+  {
+   "barcode": "5449000000996",
+   "product": "Coca-Cola Original Taste 330 ml can",
+   "brand": "Coca-Cola",
+   "region": "EU",
+   "category": "cola",
+   "packSize": "330 ml",
+   "barcodeSource": "wholesaler data sheet (bradleysfoods.co.uk)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.coca-cola.com/ie/en/brands/coca-cola/original",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "ml",
+    "kcal": 42,
+    "proteinG": 0,
+    "carbsG": 10.6,
+    "fatG": 0,
+    "saltG": 0
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-22",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 44.0,
+     "proteinG": 0.0,
+     "carbsG": 10.9,
+     "fatG": 0.0,
+     "saltG": 0.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Read through a fetch tool, not on the raw page. Ireland page."
+  },
+  {
+   "barcode": "8076800195057",
+   "product": "Barilla Spaghetti n.5 500 g",
+   "brand": "Barilla",
+   "region": "EU",
+   "category": "pasta",
+   "packSize": "500 g",
+   "barcodeSource": "retailer listings (kespro.com, buonitaly.it)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/8076800195057",
+   "truth": {
+    "basisQuantity": 80,
+    "basisUnit": "g",
+    "kcal": 287,
+    "proteinG": 10,
+    "carbsG": 57,
+    "fatG": 1.6,
+    "sodiumMg": 4
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-28",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 287.2,
+     "proteinG": 10.4,
+     "carbsG": 56.8,
+     "fatG": 1.6,
+     "sodiumMg": 3.2
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "sodiumMg": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "rounding",
+    "reason": "Under 1 mg of sodium apart."
+   },
+   "note": "Maker page refused. The photo shows the Latin American label on the same code; values are per 80 g dry, in whole grams."
+  },
+  {
+   "barcode": "4001686322840",
+   "product": "Haribo Goldbaeren 175 g",
+   "brand": "Haribo",
+   "region": "EU",
+   "category": "gummies",
+   "packSize": "175 g",
+   "barcodeSource": "retailer listing (worldofsweets.de)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.haribo.com/de-de/produkte/haribo/goldbaeren",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 343,
+    "proteinG": 6.9,
+    "carbsG": 77,
+    "fatG": 0.5,
+    "saltG": 0.07,
+    "lessThan": [
+     "fatG"
+    ]
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-27",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 343.0,
+     "proteinG": 6.9,
+     "carbsG": 77.0,
+     "fatG": 0.5,
+     "saltG": 0.07
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "7622202257124",
+   "product": "Milka Alpenmilch 90 g",
+   "brand": "Milka",
+   "region": "EU",
+   "category": "chocolate bar",
+   "packSize": "90 g",
+   "barcodeSource": "retailer listings (worldofsweets.de, sweets-online.com)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.milka.com/de/produkte/milka-alpenmilch-90g-39030/",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 539,
+    "proteinG": 6.5,
+    "carbsG": 57,
+    "fatG": 31,
+    "saltG": 0.28
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-20",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 539.0,
+     "proteinG": 6.5,
+     "carbsG": 57.0,
+     "fatG": 31.0,
+     "saltG": 0.28
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "The frozen list says 100 g; the maker now sells 90 g."
+  },
+  {
+   "barcode": "9002490100070",
+   "product": "Red Bull Energy Drink 250 ml",
+   "brand": "Red Bull",
+   "region": "EU",
+   "category": "energy drink",
+   "packSize": "250 ml",
+   "barcodeSource": "wholesaler listing (gunz.cc)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/9002490100070",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "ml",
+    "kcal": 46,
+    "proteinG": 0,
+    "carbsG": 11,
+    "fatG": 0,
+    "saltG": 0.1
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-16",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 46.0,
+     "proteinG": 0.0,
+     "carbsG": 11.0,
+     "fatG": 0.0,
+     "saltG": 0.1
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Spanish can."
+  },
+  {
+   "barcode": "7622210988034",
+   "product": "LU Veritable Petit Beurre 200 g",
+   "brand": "LU",
+   "region": "EU",
+   "category": "biscuit",
+   "packSize": "200 g",
+   "barcodeSource": "retailer listing (delices-de-france.fr)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/7622210988034",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 440,
+    "proteinG": 8.0,
+    "carbsG": 73,
+    "fatG": 12,
+    "saltG": 1.4
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-16",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 440.0,
+     "proteinG": 8.0,
+     "carbsG": 73.0,
+     "fatG": 12.0,
+     "saltG": 1.4
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "7622300315733",
+   "product": "Philadelphia Original 175 g",
+   "brand": "Philadelphia",
+   "region": "EU",
+   "category": "cheese",
+   "packSize": "175 g",
+   "barcodeSource": "retailer listings (taste-your-world.de)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.philadelphia.eu/de/produkte/philadelphia-doppelrahmstufe-35319/",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 226,
+    "proteinG": 5.4,
+    "carbsG": 4.3,
+    "fatG": 21.0,
+    "saltG": 0.75
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-18",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 225.0,
+     "proteinG": 5.4,
+     "carbsG": 4.3,
+     "fatG": 21.0,
+     "saltG": 0.75
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "5410126926026",
+   "product": "Lotus Biscoff 250 g",
+   "brand": "Lotus",
+   "region": "EU",
+   "category": "speculoos",
+   "packSize": "250 g",
+   "barcodeSource": "retailer listing",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.biscoff.com/en/our-products/biscoff-classic-cookie-250g",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 484,
+    "proteinG": 4.9,
+    "carbsG": 72.6,
+    "fatG": 19.0,
+    "saltG": 0.92
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-03-27",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 487.1795,
+     "proteinG": 5.1282,
+     "carbsG": 73.0769,
+     "fatG": 19.2308,
+     "saltG": 0.8974
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "7394376616501",
+   "product": "Oatly Barista Edition 1 l",
+   "brand": "Oatly",
+   "region": "EU",
+   "category": "plant milk",
+   "packSize": "1 l",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.oatly.com/de-de/products/oat-drink/oat-drink-barista-edition-1l",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "ml",
+    "kcal": 61,
+    "proteinG": 1.1,
+    "carbsG": 7.1,
+    "fatG": 3.0,
+    "saltG": 0.1
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-19",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 61.0,
+     "proteinG": 1.1,
+     "carbsG": 7.1,
+     "fatG": 3.0,
+     "saltG": 0.1
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   }
+  },
+  {
+   "barcode": "80042556",
+   "product": "Mutti Polpa 400 g",
+   "brand": "Mutti",
+   "region": "EU",
+   "category": "tomato",
+   "packSize": "400 g",
+   "barcodeSource": "maker catalogue 2023 (mutti-parma.com)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.mutti.com/it/prodotti/polpa-di-pomodoro-in-finissimi-pezzi/",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 26,
+    "proteinG": 1.2,
+    "carbsG": 3.9,
+    "fatG": 0.2,
+    "saltG": 0.3
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-25",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 26.0,
+     "proteinG": 1.2,
+     "carbsG": 3.9,
+     "fatG": 0.2,
+     "saltG": 0.3
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "EAN-8."
+  },
+  {
+   "barcode": "5053990167807",
+   "product": "Pringles Original 185 g",
+   "brand": "Pringles",
+   "region": "EU",
+   "category": "crisps",
+   "packSize": "185 g",
+   "barcodeSource": "retailer listings (germanfoodcorner.de, foodstore.one)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/5053990167807",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 528,
+    "proteinG": 6.2,
+    "carbsG": 54,
+    "fatG": 31,
+    "saltG": 1.0
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-13",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 528.0,
+     "proteinG": 6.2,
+     "carbsG": 54.0,
+     "fatG": 31.0,
+     "saltG": 1.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Retailers list three different panels for this pack: 516, 528 and 534 kcal."
+  },
+  {
+   "barcode": "49698626",
+   "product": "Cup Noodle 78 g",
+   "brand": "Nissin",
+   "region": "Asia",
+   "category": "cup noodle",
+   "packSize": "78 g",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.nissin.com/jp/product/items/13462/",
+   "truth": {
+    "basisQuantity": 78,
+    "basisUnit": "g",
+    "kcal": 364,
+    "proteinG": 10.7,
+    "carbsG": 45.1,
+    "fatG": 15.6,
+    "saltG": 4.6
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-09-17",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 364.0,
+     "proteinG": 10.7,
+     "carbsG": 45.1,
+     "fatG": 15.6,
+     "saltG": 4.6
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "EAN-8."
+  },
+  {
+   "barcode": "4901005009158",
+   "product": "Pocky Chocolate, 2 bags",
+   "brand": "Glico",
+   "region": "Asia",
+   "category": "biscuit stick",
+   "packSize": "58 g",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.glico.com/jp/product/chocolate/pocky/47776/",
+   "truth": {
+    "basisQuantity": 29,
+    "basisUnit": "g",
+    "kcal": 142,
+    "proteinG": 2.6,
+    "carbsG": 19.4,
+    "fatG": 6.3,
+    "saltG": 0.15
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-09-05",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 142.0,
+     "proteinG": 2.6,
+     "carbsG": 19.4,
+     "fatG": 6.3,
+     "saltG": 0.185
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "entryError",
+    "reason": "Record says 0.185 g salt. Its own photo says 0.15, the same as the maker."
+   }
+  },
+  {
+   "barcode": "4901330504779",
+   "product": "Calbee Potato Chips Usushio 55 g",
+   "brand": "Calbee",
+   "region": "Asia",
+   "category": "potato chips",
+   "packSize": "55 g",
+   "barcodeSource": "retailer listings (kilat.jp, Yahoo Shopping)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.calbee.co.jp/products/detail/?p=20220909090902",
+   "truth": {
+    "basisQuantity": 55,
+    "basisUnit": "g",
+    "kcal": 308,
+    "proteinG": 2.8,
+    "carbsG": 29.7,
+    "fatG": 19.8,
+    "saltG": 0.5
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-05-11",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 308.0,
+     "proteinG": 2.8,
+     "carbsG": 29.7,
+     "fatG": 19.8,
+     "saltG": 0.493
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "The frozen list says 60 g; the maker now sells 55 g."
+  },
+  {
+   "barcode": "45019517",
+   "product": "Pocari Sweat 500 ml",
+   "brand": "Otsuka",
+   "region": "Asia",
+   "category": "ion drink",
+   "packSize": "500 ml",
+   "barcodeSource": "retailer listings (shop.aeon.com, lohaco.yahoo.co.jp)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.otsuka.co.jp/products/nutraceutical/pocarisweat/",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "ml",
+    "kcal": 25,
+    "proteinG": 0,
+    "carbsG": 6.2,
+    "fatG": 0,
+    "saltG": 0.12
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-09-12",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 25.0,
+     "proteinG": 0.0,
+     "carbsG": 6.2,
+     "fatG": 0.0,
+     "saltG": 0.12
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "EAN-8. The code first used, 4987035332602, is the 24 bottle case."
+  },
+  {
+   "barcode": "4901577042072",
+   "product": "Kewpie Mayonnaise 450 g",
+   "brand": "Kewpie",
+   "region": "Asia",
+   "category": "mayonnaise",
+   "packSize": "450 g",
+   "barcodeSource": "same maker page",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.kewpie.co.jp/products/detail/4901577042072/",
+   "truth": {
+    "basisQuantity": 15,
+    "basisUnit": "g",
+    "kcal": 100,
+    "proteinG": 0.4,
+    "carbsG": 0.1,
+    "fatG": 11.2,
+    "saltG": 0.3
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-07",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 100.0,
+     "proteinG": 0.4,
+     "carbsG": 0.0,
+     "fatG": 11.0,
+     "saltG": 0.75
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "wrong",
+     "fatG": "match",
+     "saltG": "wrong"
+    },
+    "allMatch": false,
+    "reasonKind": "otherMarket",
+    "reason": "The photo is a Canadian import sticker with 300 mg sodium. The maker says 0.3 g salt, about 120 mg sodium. Carbs 0 against 0.1 is rounding."
+   }
+  },
+  {
+   "barcode": "4902777015927",
+   "product": "Meiji Milk Chocolate 50 g",
+   "brand": "Meiji",
+   "region": "Asia",
+   "category": "chocolate",
+   "packSize": "50 g",
+   "barcodeSource": "retailer listing (matsukiyo.co.jp)",
+   "truthKind": "makerPage",
+   "truthUrl": "https://www.meiji.co.jp/products/chocolate/04777.html",
+   "truth": {
+    "basisQuantity": 50,
+    "basisUnit": "g",
+    "kcal": 283,
+    "proteinG": 3.8,
+    "carbsG": 26.7,
+    "fatG": 18.4,
+    "saltG": 0.065
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2025-12-08",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 283.0,
+     "proteinG": 4.0,
+     "carbsG": 26.7,
+     "fatG": 18.4,
+     "saltG": 0.065
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "wrong",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": false,
+    "reasonKind": "rounding",
+    "reason": "Protein 4.0 against 3.8 g. Cause not checked."
+   }
+  },
+  {
+   "barcode": "8801043150620",
+   "product": "Nongshim Shin Ramyun 120 g",
+   "brand": "Nongshim",
+   "region": "Asia",
+   "category": "packet noodle",
+   "packSize": "120 g",
+   "barcodeSource": "retailer listings (holleysfinefoods.com, east-asia-mart.eu)",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/8801043150620",
+   "truth": {
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 422,
+    "proteinG": 8.2,
+    "carbsG": 68,
+    "fatG": 13,
+    "saltG": 3.8
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-12-12",
+    "basisUsed": "per100",
+    "values": {
+     "kcal": 422.0,
+     "proteinG": 8.2,
+     "carbsG": 68.0,
+     "fatG": 13.0,
+     "saltG": 3.8
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "match",
+     "carbsG": "match",
+     "fatG": "match",
+     "saltG": "match"
+    },
+    "allMatch": true
+   },
+   "note": "Export pack with a European panel."
+  },
+  {
+   "barcode": "0089686010947",
+   "product": "Indomie Mi Goreng 85 g",
+   "brand": "Indomie",
+   "region": "Asia",
+   "category": "packet noodle",
+   "packSize": "85 g",
+   "barcodeSource": "food database (chompthis.com), and the photo",
+   "truthKind": "packPhoto",
+   "truthUrl": "https://world.openfoodfacts.org/product/0089686010947",
+   "truth": {
+    "basisQuantity": 85,
+    "basisUnit": "g",
+    "kcal": 410,
+    "proteinG": 8.0,
+    "carbsG": 54.3,
+    "fatG": 17.2,
+    "sodiumMg": 869
+   },
+   "openFoodFacts": {
+    "found": true,
+    "lastModified": "2026-11-30",
+    "basisUsed": "serving",
+    "values": {
+     "kcal": 400.0,
+     "proteinG": 7.0,
+     "carbsG": 55.0,
+     "fatG": 16.0,
+     "sodiumMg": 860.0
+    },
+    "results": {
+     "kcal": "match",
+     "proteinG": "wrong",
+     "carbsG": "match",
+     "fatG": "wrong",
+     "sodiumMg": "match"
+    },
+    "allMatch": false,
+    "reasonKind": "otherMarket",
+    "reason": "Record says 400 kcal, 7 g protein, 16 g fat. Its own photo, a Hong Kong pack, says 410, 8.0 and 17.2."
+   },
+   "note": "Export pack."
+  }
+ ],
+ "labels": [
+  {
+   "barcode": "0898999000503",
+   "product": "Coconut water 1 l",
+   "brand": "Vita Coco",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0898999000503.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/089/899/900/0503/nutrition_en.238.full.jpg",
+   "imageSha256": "b8f35fbcdfc7ea07cb4b802f0f4ac6da8a5dbb7dced18ebead2daae7a801cd51",
+   "pageUrl": "https://world.openfoodfacts.org/product/0898999000503",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved",
+    "angled"
+   ],
+   "panel": {
+    "servingSize": "8 fl oz (240 ml)",
+    "basisQuantity": 240,
+    "basisUnit": "ml",
+    "kcal": 45,
+    "proteinG": 0,
+    "carbsG": 11,
+    "fatG": 0,
+    "sugarG": 11,
+    "saturatedFatG": 0,
+    "sodiumMg": 75
+   }
+  },
+  {
+   "barcode": "0013764027053",
+   "product": "21 Whole Grains and Seeds bread",
+   "brand": "Dave's Killer Bread",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0013764027053.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/001/376/402/7053/nutrition_en.536.full.jpg",
+   "imageSha256": "51cdb302cf2df94e3fbe2d9f502cf79545a651db4c70b8b5b587e0f7d52bd0e4",
+   "pageUrl": "https://world.openfoodfacts.org/product/0013764027053",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "dark"
+   ],
+   "panel": {
+    "servingSize": "1 slice (45 g)",
+    "basisQuantity": 45,
+    "basisUnit": "g",
+    "kcal": 110,
+    "proteinG": 6,
+    "carbsG": 22,
+    "fatG": 1.5,
+    "sugarG": 4,
+    "saturatedFatG": 0,
+    "sodiumMg": 170
+   }
+  },
+  {
+   "barcode": "0811620022118",
+   "product": "High protein milk shake 11.5 fl oz",
+   "brand": "fairlife",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0811620022118.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/081/162/002/2118/nutrition_en.2807.full.jpg",
+   "imageSha256": "16f5c260144ed2dac3258acab298613ef2a8d34814c5ff8b391f177b7886a7b8",
+   "pageUrl": "https://world.openfoodfacts.org/product/0811620022118",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved",
+    "blurry",
+    "dark"
+   ],
+   "panel": {
+    "servingSize": "1 bottle (340 ml)",
+    "basisQuantity": 340,
+    "basisUnit": "ml",
+    "kcal": 150,
+    "proteinG": 30,
+    "carbsG": 4,
+    "fatG": 2.5,
+    "sugarG": 2,
+    "saturatedFatG": 1.5,
+    "sodiumMg": 230
+   }
+  },
+  {
+   "barcode": "0096619194261",
+   "product": "Ancient Grains Probiotic Granola",
+   "brand": "Kirkland Signature",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0096619194261.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/009/661/919/4261/nutrition_en.201.full.jpg",
+   "imageSha256": "91e0d81655df69b43a0a83895d449de93213ac3a7b15f915386e565e6be82348",
+   "pageUrl": "https://world.openfoodfacts.org/product/0096619194261",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved",
+    "twoColumns"
+   ],
+   "panel": {
+    "servingSize": "3/4 cup (55 g)",
+    "basisQuantity": 55,
+    "basisUnit": "g",
+    "kcal": 250,
+    "proteinG": 5,
+    "carbsG": 39,
+    "fatG": 9,
+    "sugarG": 9,
+    "saturatedFatG": 1.5,
+    "sodiumMg": 135
+   },
+   "note": "First column, cereal alone. With 1/2 cup skim milk the panel says 290 kcal."
+  },
+  {
+   "barcode": "0072250037129",
+   "product": "100% Whole Wheat Bread",
+   "brand": "Nature's Own",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0072250037129.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/007/225/003/7129/nutrition_en.162.full.jpg",
+   "imageSha256": "9a856dec2a82e0e812c036e5e901738e27e77da8f108a87c97db622b5faa45f6",
+   "pageUrl": "https://world.openfoodfacts.org/product/0072250037129",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "creased"
+   ],
+   "panel": {
+    "servingSize": "1 slice (26 g)",
+    "basisQuantity": 26,
+    "basisUnit": "g",
+    "kcal": 60,
+    "proteinG": 3,
+    "carbsG": 13,
+    "fatG": 0.5,
+    "sugarG": 1,
+    "saturatedFatG": 0,
+    "sodiumMg": 140,
+    "lessThan": [
+     "sugarG"
+    ]
+   }
+  },
+  {
+   "barcode": "0894700010137",
+   "product": "Greek Yogurt Nonfat Plain 32 oz",
+   "brand": "Chobani",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0894700010137.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/089/470/001/0137/nutrition_en.840.full.jpg",
+   "imageSha256": "a763cf2ccc8c153f87c2c25382447fd6d4f91e04cfd56a6cb7d979b4af80c8b1",
+   "pageUrl": "https://world.openfoodfacts.org/product/0894700010137",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved",
+    "angled"
+   ],
+   "panel": {
+    "servingSize": "3/4 cup (170 g)",
+    "basisQuantity": 170,
+    "basisUnit": "g",
+    "kcal": 90,
+    "proteinG": 16,
+    "carbsG": 6,
+    "fatG": 0,
+    "sugarG": 6,
+    "saturatedFatG": 0,
+    "sodiumMg": 65
+   }
+  },
+  {
+   "barcode": "0051500255162",
+   "product": "Creamy Peanut Butter 16 oz",
+   "brand": "Jif",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0051500255162.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/005/150/025/5162/nutrition_en.209.full.jpg",
+   "imageSha256": "80122b9aaa55daf09051fc93f8be77c8f4a72fbb8164d362239b2814372fd876",
+   "pageUrl": "https://world.openfoodfacts.org/product/0051500255162",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved",
+    "cropped"
+   ],
+   "panel": {
+    "servingSize": "(33 g), rest out of frame",
+    "basisQuantity": 33,
+    "basisUnit": "g",
+    "kcal": 190,
+    "proteinG": 7,
+    "carbsG": 8,
+    "fatG": 16,
+    "sugarG": 3,
+    "saturatedFatG": 3.5,
+    "sodiumMg": 140
+   },
+   "note": "The left edge of the panel is out of frame, so the serving size is part hidden."
+  },
+  {
+   "barcode": "0689544083016",
+   "product": "Total 0% yogurt 32 oz",
+   "brand": "Fage",
+   "barcodeCountry": "US",
+   "panelLanguages": [
+    "en"
+   ],
+   "imageFile": "images/0689544083016.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/068/954/408/3016/nutrition_en.464.full.jpg",
+   "imageSha256": "e03cab1bf9db60ee3a3b8f0c3f250c319aa8638fa2a6ef53ce659d0e49a5c6e3",
+   "pageUrl": "https://world.openfoodfacts.org/product/0689544083016",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved",
+    "smallInFrame"
+   ],
+   "panel": {
+    "servingSize": "3/4 cup (170 g)",
+    "basisQuantity": 170,
+    "basisUnit": "g",
+    "kcal": 90,
+    "proteinG": 18,
+    "carbsG": 5,
+    "fatG": 0,
+    "sugarG": 5,
+    "saturatedFatG": 0,
+    "sodiumMg": 65
+   }
+  },
+  {
+   "barcode": "3760049798609",
+   "product": "Rye and seed sliced bread 500 g",
+   "brand": "La Boulangere",
+   "barcodeCountry": "FR",
+   "panelLanguages": [
+    "fr"
+   ],
+   "imageFile": "images/3760049798609.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/376/004/979/8609/nutrition_fr.161.full.jpg",
+   "imageSha256": "1788721f9077be010293940638c1ad9ba7783df146d4783f5aaf4e9fec11db7e",
+   "pageUrl": "https://world.openfoodfacts.org/product/3760049798609",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "blurry",
+    "creased",
+    "twoColumns"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 297,
+    "proteinG": 12,
+    "carbsG": 37,
+    "fatG": 9.6,
+    "sugarG": 4.2,
+    "saturatedFatG": 1.0,
+    "saltG": 0.96
+   },
+   "note": "Per 100 g column. One slice (35.7 g) is 105 kcal."
+  },
+  {
+   "barcode": "3329770077003",
+   "product": "Skyr nature 0% 850 g",
+   "brand": "Yoplait",
+   "barcodeCountry": "FR",
+   "panelLanguages": [
+    "fr",
+    "nl",
+    "en"
+   ],
+   "imageFile": "images/3329770077003.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/332/977/007/7003/nutrition_en.166.full.jpg",
+   "imageSha256": "e7b23b348e8c378bbdc267839edf1364a36ec63e06fac52539aa750274299d38",
+   "pageUrl": "https://world.openfoodfacts.org/product/3329770077003",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "runningText"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 57,
+    "proteinG": 9.5,
+    "carbsG": 3.6,
+    "fatG": 0.5,
+    "sugarG": 3.6,
+    "saturatedFatG": 0.1,
+    "saltG": 0.14,
+    "lessThan": [
+     "fatG",
+     "saturatedFatG"
+    ]
+   }
+  },
+  {
+   "barcode": "3168930163480",
+   "product": "Gazpacho 1 l",
+   "brand": "Alvalle",
+   "barcodeCountry": "FR",
+   "panelLanguages": [
+    "fr"
+   ],
+   "imageFile": "images/3168930163480.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/316/893/016/3480/nutrition_en.161.full.jpg",
+   "imageSha256": "14347c7682408997ecdae3d4e24240b22efc8e67fa91e6e3f84d04197b4e8ea5",
+   "pageUrl": "https://world.openfoodfacts.org/product/3168930163480",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "twoColumns"
+   ],
+   "panel": {
+    "servingSize": "100 ml",
+    "basisQuantity": 100,
+    "basisUnit": "ml",
+    "kcal": 40,
+    "proteinG": 0.9,
+    "carbsG": 3.5,
+    "fatG": 2.2,
+    "sugarG": 3.3,
+    "saturatedFatG": 0.4,
+    "saltG": 0.62
+   },
+   "note": "Per 100 ml column. 200 ml is 81 kcal."
+  },
+  {
+   "barcode": "4056489366461",
+   "product": "Extra dark chocolate 85% 100 g",
+   "brand": "Lidl",
+   "barcodeCountry": "DE",
+   "panelLanguages": [
+    "en",
+    "nl",
+    "fr",
+    "es"
+   ],
+   "imageFile": "images/4056489366461.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/405/648/936/6461/nutrition_en.35.full.jpg",
+   "imageSha256": "6858a95da646bd26ccbfbb99036bcb072f038203f22ff2f88bbf20f3c2ee290f",
+   "pageUrl": "https://world.openfoodfacts.org/product/4056489366461",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 588,
+    "proteinG": 10.5,
+    "carbsG": 21.2,
+    "fatG": 48.1,
+    "sugarG": 12.8,
+    "saturatedFatG": 29.0,
+    "saltG": 0.02
+   }
+  },
+  {
+   "barcode": "4014400400007",
+   "product": "Toffifee 125 g",
+   "brand": "Storck",
+   "barcodeCountry": "DE",
+   "panelLanguages": [
+    "de",
+    "fr"
+   ],
+   "imageFile": "images/4014400400007.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/401/440/040/0007/nutrition_en.664.full.jpg",
+   "imageSha256": "80f096b61b2fb1dde936c4d6431de5a538a917c86564c98306c612281735eec8",
+   "pageUrl": "https://world.openfoodfacts.org/product/4014400400007",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "blurry",
+    "glare"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 521,
+    "proteinG": 6.0,
+    "carbsG": 58.9,
+    "fatG": 29.0,
+    "sugarG": 48.8,
+    "saturatedFatG": 12.7,
+    "saltG": 0.27
+   }
+  },
+  {
+   "barcode": "8052575090230",
+   "product": "Nocciolata 250 g",
+   "brand": "Rigoni di Asiago",
+   "barcodeCountry": "IT",
+   "panelLanguages": [
+    "fr"
+   ],
+   "imageFile": "images/8052575090230.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/805/257/509/0230/nutrition_en.62.full.jpg",
+   "imageSha256": "7406190ec96253f58c0e02bfa1f06c66341b60036be2a9c9bec9d2dfeeedda87",
+   "pageUrl": "https://world.openfoodfacts.org/product/8052575090230",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 544,
+    "proteinG": 8.1,
+    "carbsG": 54,
+    "fatG": 32,
+    "sugarG": 51,
+    "saturatedFatG": 5.7,
+    "saltG": 0.12
+   }
+  },
+  {
+   "barcode": "8076809513753",
+   "product": "Pesto alla Genovese 190 g",
+   "brand": "Barilla",
+   "barcodeCountry": "IT",
+   "panelLanguages": [
+    "fr",
+    "de",
+    "nl"
+   ],
+   "imageFile": "images/8076809513753.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/807/680/951/3753/nutrition_en.514.full.jpg",
+   "imageSha256": "6cd351013b5cb8d85f97ca667dfa1d4f79a0bab72778f80faf6030768e2e4a65",
+   "pageUrl": "https://world.openfoodfacts.org/product/8076809513753",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 492,
+    "proteinG": 4.7,
+    "carbsG": 11,
+    "fatG": 47,
+    "sugarG": 5.0,
+    "saturatedFatG": 5.3,
+    "saltG": 3.2
+   }
+  },
+  {
+   "barcode": "8445290133403",
+   "product": "Nesquik 300 g",
+   "brand": "Nestle",
+   "barcodeCountry": "ES",
+   "panelLanguages": [
+    "fr",
+    "nl",
+    "de"
+   ],
+   "imageFile": "images/8445290133403.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/844/529/013/3403/nutrition_en.159.full.jpg",
+   "imageSha256": "3a3f78f102affe60b37790d2db8ae1227a4ee50ac69bc683cd0dfce871bada34",
+   "pageUrl": "https://world.openfoodfacts.org/product/8445290133403",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "curved",
+    "blurry",
+    "threeColumns"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 386,
+    "proteinG": 5.1,
+    "carbsG": 78.9,
+    "fatG": 3.6,
+    "sugarG": 75.1,
+    "saturatedFatG": 1.6,
+    "saltG": 0.41
+   },
+   "note": "Per 100 g powder column. Per 100 ml made up is 72 kcal, per portion 151."
+  },
+  {
+   "barcode": "8436547770137",
+   "product": "Goat kefir 500 g",
+   "brand": "Arte Lactico Caprino",
+   "barcodeCountry": "ES",
+   "panelLanguages": [
+    "es",
+    "pt"
+   ],
+   "imageFile": "images/8436547770137.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/843/654/777/0137/nutrition_es.95.full.jpg",
+   "imageSha256": "73517506045086dff29879810c2e0917126c4cf3e393449b84b79dfd37b031ba",
+   "pageUrl": "https://world.openfoodfacts.org/product/8436547770137",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "lowResolution",
+    "curved"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 74,
+    "proteinG": 3.9,
+    "carbsG": 5.1,
+    "fatG": 4.2,
+    "sugarG": 2.3,
+    "saturatedFatG": 2.9,
+    "saltG": 0.08
+   }
+  },
+  {
+   "barcode": "4902494008004",
+   "product": "Ramune soda 200 ml",
+   "brand": "Hata",
+   "barcodeCountry": "JP",
+   "panelLanguages": [
+    "ja"
+   ],
+   "imageFile": "images/4902494008004.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/490/249/400/8004/nutrition_ja.55.full.jpg",
+   "imageSha256": "0eccca16279b11e1ea211612e857abefb80b55c712639cf53de0952254a354a3",
+   "pageUrl": "https://world.openfoodfacts.org/product/4902494008004",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [],
+   "panel": {
+    "servingSize": "100 ml",
+    "basisQuantity": 100,
+    "basisUnit": "ml",
+    "kcal": 35,
+    "proteinG": 0,
+    "carbsG": 8.7,
+    "fatG": 0,
+    "sugarG": null,
+    "saturatedFatG": null,
+    "saltG": 0
+   },
+   "note": "The panel has no sugar or saturated fat line."
+  },
+  {
+   "barcode": "4902201183031",
+   "product": "KitKat dark matcha 10 pieces",
+   "brand": "Nestle",
+   "barcodeCountry": "JP",
+   "panelLanguages": [
+    "ja"
+   ],
+   "imageFile": "images/4902201183031.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/490/220/118/3031/nutrition_ja.35.full.jpg",
+   "imageSha256": "ecb18c8f3fa541848aeba453378b67411841fb783a689600a1a99325af38d742",
+   "pageUrl": "https://world.openfoodfacts.org/product/4902201183031",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [],
+   "panel": {
+    "servingSize": "1 piece (11.3 g)",
+    "basisQuantity": 11.3,
+    "basisUnit": "g",
+    "kcal": 61,
+    "proteinG": 0.5,
+    "carbsG": 7.0,
+    "fatG": 3.5,
+    "sugarG": 4.8,
+    "saturatedFatG": 2.2,
+    "saltGRange": [
+     0.01,
+     0.05
+    ]
+   },
+   "note": "Salt is printed as a range."
+  },
+  {
+   "barcode": "8720182556738",
+   "product": "Dijon mustard 360 g",
+   "brand": "Maille",
+   "barcodeCountry": "NL",
+   "panelLanguages": [
+    "fr"
+   ],
+   "imageFile": "images/8720182556738.jpg",
+   "imageUrl": "https://images.openfoodfacts.org/images/products/872/018/255/6738/nutrition_fr.20.full.jpg",
+   "imageSha256": "0a2b401adb595cd51465a5fc8b937e14cadc85b9974ac39437096db714d2fba0",
+   "pageUrl": "https://world.openfoodfacts.org/product/8720182556738",
+   "licence": "CC BY-SA 3.0",
+   "credit": "Open Food Facts contributors",
+   "traits": [
+    "rotated",
+    "blurry",
+    "runningText"
+   ],
+   "panel": {
+    "servingSize": "100 g",
+    "basisQuantity": 100,
+    "basisUnit": "g",
+    "kcal": 144,
+    "proteinG": 7.6,
+    "carbsG": 2.6,
+    "fatG": 10,
+    "sugarG": 2.0,
+    "saturatedFatG": 0.7,
+    "saltG": 4.9
+   },
+   "note": "Per 100 g values. The text also gives 10 g portions."
+  }
+ ]
+}
