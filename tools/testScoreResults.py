@@ -116,6 +116,15 @@ class Statistics(unittest.TestCase):
                                      sr.weightedRanks(ones, np.array([1, 2, 3, 4])))
         self.assertAlmostEqual(rho[0], math.sqrt(0.9))
 
+    def testPlatesAreDrawnWhole(self):
+        counts = next(sr.countChunks(5, 50, 1, ["a", "a", "b", "c", "c"]))
+        self.assertTrue((counts[:, 0] == counts[:, 1]).all() and (counts[:, 3] == counts[:, 4]).all())
+        self.assertTrue((counts[:, 0] + counts[:, 2] + counts[:, 3] == 3).all())  # three plates, three picks
+
+    def testPlatesFlipTogether(self):
+        # Plate sums are 3, 3 and 3, so 2 of the 8 sign patterns reach 9. Dish by dish it would be 2 of 32.
+        self.assertEqual(sr.permutationTest([1, 2, 3, 1, 2], plates=["a", "a", "b", "c", "c"]), (0.25, "exact"))
+
     def testDrawsMatchPlainResampling(self):
         rng = np.random.default_rng(1)
         x, y = rng.integers(0, 6, 9).astype(float), rng.normal(size=9)

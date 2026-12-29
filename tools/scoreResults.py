@@ -73,7 +73,7 @@ def baselineRows(arms):
         for dishId, value in known.items():
             if len(known) > 1:
                 guesses[dishId][nutrient] = (total - value) / (len(known) - 1)
-    return {dishId: {**{key: row[key] for key in ("ingredientCount",) if key in row},
+    return {dishId: {**{key: row[key] for key in ("ingredientCount", "plate") if key in row},
                      "id": dishId, "arm": baselineArm, "truth": row["truth"],
                      "estimate": guesses[dishId], "error": None}
             for dishId, row in dishes.items()}
@@ -90,10 +90,19 @@ def readEstimate(row, nutrient):
 # Statistics. Each works on a counts matrix: one row per draw, one column per dish, holding how often
 # the draw picked the dish. A row of ones gives the plain figure, so both share the same code.
 
-def countChunks(n, draws, seed):
+def countChunks(n, draws, seed, plates=None):
+    """With `plates` (one label per dish), draws whole plates, so repeat photos of a plate stay together."""
     rng = np.random.default_rng(seed)
+    plateOf = np.arange(n) if plates is None else np.unique(plates, return_inverse=True)[1]
+    count = plateOf.max() + 1
     for start in range(0, draws, chunkSize):
-        yield rng.multinomial(n, np.full(n, 1 / n), size=min(chunkSize, draws - start)).astype(float)
+        yield rng.multinomial(count, np.full(count, 1 / count), size=min(chunkSize, draws - start)).astype(float)[:, plateOf]
+
+
+def platesOf(rows):
+    """Plate labels when every row has one, else None."""
+    labels = [row.get("plate") for row in rows]
+    return labels if labels and None not in labels else None
 
 
 def divide(top, bottom):
@@ -186,10 +195,10 @@ def interval(values):
     return [float(edge) for edge in np.quantile(values, [0.025, 0.975])] if len(values) else None
 
 
-def withIntervals(function, n, draws, seed):
+def withIntervals(function, n, draws, seed, plates=None):
     """Runs function(counts) on the plain data and on every draw. Returns {name: {"value", "ci"}}."""
     plain = function(np.ones((1, n)))
-    chunks = [function(counts) for counts in countChunks(n, draws, seed)] if n > 1 else []
+    chunks = [function(counts) for counts in countChunks(n, draws, seed, plates)] if n > 1 else []
     result = {}
     for name, value in plain.items():
         point = clean(value[0])
@@ -220,13 +229,16 @@ def measure(rows, nutrient, draws=defaultDraws, seed=defaultSeed, failuresAsZero
     result["ranges"] = int((low <= high).sum()) if nutrient == "kcal" else 0
     stats = withIntervals(
         lambda counts: computeStats(counts, truth, estimate, usePercent, low, high, nutrient == "kcal", correlate),
-        len(kept), draws, seed)
+        len(kept), draws, seed, platesOf([row for row, _ in kept]))
     return {**result, **{name: stats.get(name, empty) for name in statNames}}
 
 
-def permutationTest(differences, draws=defaultDraws, seed=defaultSeed):
-    """Two-sided sign-flip test of a zero mean. Tries every flip when there are few enough."""
+def permutationTest(differences, draws=defaultDraws, seed=defaultSeed, plates=None):
+    """Two-sided sign-flip test of a zero mean. Tries every flip when there are few enough.
+    With `plates`, all dishes of a plate flip together."""
     differences = np.asarray(differences, dtype=float)
+    if plates is not None:
+        differences = np.bincount(np.unique(plates, return_inverse=True)[1], weights=differences)
     n = len(differences)
     edge = abs(differences.sum()) - 1e-9 * (1 + np.abs(differences).sum())
     if 2 ** n <= draws:
@@ -242,7 +254,7 @@ def permutationTest(differences, draws=defaultDraws, seed=defaultSeed):
 
 def compareArms(rowsA, rowsB, nutrient, draws=defaultDraws, seed=defaultSeed, failuresAsZero=False):
     """MAE of A minus MAE of B on the dishes both ran. Below zero, A is closer to the truth."""
-    errorsA, errorsB = [], []
+    errorsA, errorsB, used = [], [], []
     for dishId in rowsA:
         if dishId not in rowsB or not isNumber(rowsA[dishId]["truth"].get(nutrient)):
             continue
@@ -253,13 +265,14 @@ def compareArms(rowsA, rowsB, nutrient, draws=defaultDraws, seed=defaultSeed, fa
         if None not in pair:
             errorsA.append(abs(pair[0] - truth))
             errorsB.append(abs(pair[1] - truth))
+            used.append(rowsA[dishId])
     n = len(errorsA)
     if n == 0:
         return {"n": 0, "maeA": None, "maeB": None, "difference": {"value": None, "ci": None},
                 "pValue": None, "test": None}
     differences = np.array(errorsA) - np.array(errorsB)
-    stats = withIntervals(lambda counts: {"difference": weightedMean(counts, differences)}, n, draws, seed)
-    pValue, test = permutationTest(differences, draws, seed)
+    stats = withIntervals(lambda counts: {"difference": weightedMean(counts, differences)}, n, draws, seed, platesOf(used))
+    pValue, test = permutationTest(differences, draws, seed, platesOf(used))
     return {"n": n, "maeA": float(np.mean(errorsA)), "maeB": float(np.mean(errorsB)), **stats,
             "pValue": pValue, "test": test}
 
@@ -281,11 +294,15 @@ def ingredientSplit(arms):
             for name, low, high in ingredientGroups] if counts else []
 
 
+def drawUnit(arms):
+    return "plates" if platesOf([row for rows in arms.values() for row in rows.values()]) else "dishes"
+
+
 def scoreAll(arms, draws=defaultDraws, seed=defaultSeed):
     everyArm = {**arms, baselineArm: baselineRows(arms)}
     dishCount = len(everyArm[baselineArm])
     scores = {
-        "settings": {"draws": draws, "seed": seed, "interval": "95% percentile bootstrap over dishes",
+        "settings": {"draws": draws, "seed": seed, "interval": f"95% percentile bootstrap over {drawUnit(arms)}",
                      "percentErrorFloorKcal": percentErrorFloor, "baselineArm": baselineArm},
         "dishes": dishCount, "arms": {}, "comparisons": [], "byPortion": [], "byIngredients": [],
     }
@@ -350,7 +367,7 @@ def makeMarkdown(scores):
     settings = scores["settings"]
     parts = [
         "# Scores\n",
-        f"{scores['dishes']} dishes. Brackets hold 95% intervals from {settings['draws']:,} bootstrap draws over dishes "
+        f"{scores['dishes']} dishes. Brackets hold 95% intervals from {settings['draws']:,} bootstrap draws over {settings['interval'].split()[-1]} "
         f"(seed {settings['seed']}). `{baselineArm}` guesses every dish as the mean of the others.\n",
         "## Runs\n",
         table(["Arm", "Scored", "Failed", "Not run"], [
@@ -642,8 +659,15 @@ def main():
     parser.add_argument("--out", required=True, help="folder for scores.json, scores.md and the figures")
     parser.add_argument("--reference", action="append", default=[], type=readReference,
                         help='line on the bar chart, as "name=percent"; repeat for more')
+    parser.add_argument("--plates", help="JSON file {dish id: plate id}; intervals then draw plates, not dishes")
     options = parser.parse_args()
     arms = loadResults(options.files)
+    if options.plates:
+        with open(options.plates, encoding="utf-8") as file:
+            plates = json.load(file)
+        for rows in arms.values():
+            for dishId, row in rows.items():
+                row["plate"] = plates[dishId]
     scores = scoreAll(arms)
     os.makedirs(options.out, exist_ok=True)
     writeText(os.path.join(options.out, "scores.json"), json.dumps(scores, indent=2, ensure_ascii=False) + "\n")

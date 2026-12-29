@@ -55,7 +55,7 @@ Each dish runs once per arm. We never rerun a dish because the answer looks wron
 
 ## Changes
 
-All of these came before any test run.
+Items 1 to 7 came before any test run.
 
 1. Added the Tune set. Forty dishes were too few to tell versions apart.
 2. Added a measuring step to the analyzer. On the Tune set it cut calorie error from about 36% to about 29%. Added the **oneLook** arm so that the test set can confirm or refute that gain.
@@ -64,3 +64,4 @@ All of these came before any test run.
 5. The sizes arm passed its check on training dishes: camera volume ranks true weight at 0.83 (185 dishes).
 6. Checked the measuring step against the depth camera on the Tune set. Its plate widths are right (median 0.99 of the true width, 80% between 0.93 and 1.15), but its volumes run small (median 0.78). We left this alone rather than fit a correction to one camera rig.
 7. Froze the engine in the commit that adds this line. The test run uses that commit.
+8. During the test run the AI account hit its weekly usage limit. The provider refused 441 of the 1,000 planned runs (81 oneLook, 120 photo, 120 sizes, 120 weight), so those dishes got no answer. We ran only those again an hour later, with the same frozen build. We kept every answer that had come back, and looked at no scores in between.
