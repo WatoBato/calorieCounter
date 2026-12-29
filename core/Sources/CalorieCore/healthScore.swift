@@ -38,21 +38,39 @@ public struct HealthScore: Equatable, Sendable {
     /// What pulls the score down comes first, then what lifts it.
     public let reasons: [Reason]
 
+    /// Items eaten together. For food, drinks add what is in them but not their weight, or a glass of water would lift the score.
+    /// Milk drinks look like soup or yogurt here, so their weight does count.
+    public static func meal(_ items: [MealItem], plantShare: Double? = nil, kind: Kind = .food) -> HealthScore? {
+        let food = kind == .drink ? items : items.filter { !isThin($0.per100) }
+        let grams = (food.isEmpty ? items : food).reduce(0) { $0 + $1.grams }
+        return mealScore(items.map(\.nutrients), grams: grams, plantShare: plantShare, kind: kind)
+    }
+
+    /// Water with at most some sugar or alcohol in it: soda, juice, tea, beer.
+    private static func isThin(_ per100: Nutrients) -> Bool {
+        per100.protein + per100.fat <= 1.2 && per100.carbs < 20 && (per100.fiber ?? per100.carbs) < 0.4 && (per100.sodium ?? 0) <= 100
+    }
+
     /// - Parameters:
-    ///   - nutrients: Totals for the meal, not per 100 g.
+    ///   - nutrients: Totals for one food or drink, not per 100 g. For several, pass the items: one gap in a sum costs the score.
     ///   - plantShare: Share of the weight that is fruit, vegetables, legumes or whole grains, 0 to 1. Leave out
     ///     potatoes. Count juice only when `kind` is `.drink`, and olive or avocado oil only when it is `.nutsOrOil`.
     /// - Returns: `nil` for water, black coffee and the like, for alcohol, and when sugar, saturated fat or sodium is unknown.
     public static func meal(_ nutrients: Nutrients, grams: Double, plantShare: Double? = nil, kind: Kind = .food) -> HealthScore? {
-        // A large black coffee has about 6 kcal.
-        guard grams > 0, nutrients.kcal >= 15 else { return nil }
-        // Nutri-Score does not cover alcohol, whose energy is missing from the macros.
-        if kind == .drink, nutrients.macroEnergy < 0.75 * nutrients.kcal { return nil }
-        let per100 = nutrients.scaled(by: 100 / grams)
+        mealScore([nutrients], grams: grams, plantShare: plantShare, kind: kind)
+    }
+
+    private static func mealScore(_ foods: [Nutrients], grams: Double, plantShare: Double?, kind: Kind) -> HealthScore? {
+        guard grams > 0 else { return nil }
+        let foods = foods.map { $0.scaled(by: 100 / grams) }
+        let per100 = foods.reduce(.zero, +)
+        // EU law calls a drink "energy-free" at up to 4 kcal in 100 ml (Regulation 1924/2006). Celery has 14.
+        guard per100.kcal > 4 else { return nil }
+        if kind == .drink, isAlcoholic(per100) { return nil }
         // Sugar can't exceed carbs, nor saturated fat total fat, so small totals earn 0 points either way.
-        guard let sodium = per100.sodium,
-              let sugar = per100.sugar ?? (per100.carbs <= 0.5 ? 0 : nil),
-              let saturatedFat = per100.saturatedFat ?? (per100.fat <= 1 ? 0 : nil)
+        guard let sodium = total(.sodium, \.sodium, of: foods, slack: 0, in: \.kcal),
+              let sugar = total(.sugar, \.sugar, of: foods, slack: 0.5, in: \.carbs),
+              let saturatedFat = total(.saturatedFat, \.saturatedFat, of: foods, slack: 1, in: \.fat)
         else { return nil }
         let share = plantShare ?? 0
         let isDrink = kind == .drink
@@ -88,12 +106,12 @@ public struct HealthScore: Equatable, Sendable {
         if fatPoints >= 4 { reasons.insert(.highSaturatedFat) }
         if saltPoints >= 4 { reasons.insert(.highSodium) }
         if energyPoints >= 4, kind == .food { reasons.insert(.highEnergy) }
-        if let fiber = nutrients.fiber, !isDrink {
-            let fiberMarks = fiber / nutrients.kcal * 1000 / fiberGoal
+        if let fiber = per100.fiber, !isDrink {
+            let fiberMarks = fiber / per100.kcal * 1000 / fiberGoal
             if fiberMarks < 0.5 { reasons.insert(.lowFiber) } else if fiberMarks >= 1 { reasons.insert(.goodFiber) }
         }
         // A fifth of energy from protein is the EU limit for "high protein" (Regulation 1924/2006).
-        if nutrients.protein * 4 >= 0.2 * nutrients.kcal { reasons.insert(.goodProtein) }
+        if per100.protein * 4 >= 0.2 * per100.kcal { reasons.insert(.goodProtein) }
         if let plantShare, kind == .food {
             if plantShare <= 0.4 { reasons.insert(.fewPlants) } else if plantShare > 0.8 { reasons.insert(.manyPlants) }
         }
@@ -103,15 +121,31 @@ public struct HealthScore: Equatable, Sendable {
     /// Weights follow the index: 10 each for sodium, saturated fat, added sugar and protein foods, 30 for fruit,
     /// vegetables and whole grains. We add 10 for fiber. Dairy, refined grains and unsaturated fats are left out.
     ///
-    /// - Parameter plantShare: As in `meal`, for all food eaten, without drinks. When unknown, plants are left out of the score.
-    /// - Returns: `nil` under 800 kcal, so that eating very little never earns a score, and when a nutrient we need is unknown.
-    public static func day(_ nutrients: Nutrients, plantShare: Double? = nil) -> HealthScore? {
-        guard nutrients.kcal >= 800, let sodium = nutrients.sodium, let saturatedFat = nutrients.saturatedFat,
-              let sugar = nutrients.sugar, let fiber = nutrients.fiber
+    /// - Parameters:
+    ///   - foods: One entry for each food and drink. A sum hides the sugar in drinks, and one gap in it costs the score.
+    ///   - minimumKcal: The plan's `minimumKcal`.
+    ///   - plantShare: As in `meal`, for all food eaten, without drinks. When unknown, plants are left out of the score.
+    /// - Returns: `nil` under the minimum, so that eating very little never earns a score, and when a nutrient we need is unknown.
+    ///   Alcoholic drinks count for their sugar only.
+    public static func day(_ foods: [Nutrients], minimumKcal: Int, plantShare: Double? = nil) -> HealthScore? {
+        let sober = foods.filter { !isAlcoholic($0) }
+        let nutrients = sober.reduce(.zero, +)
+        guard nutrients.kcal >= Double(minimumKcal) else { return nil }
+        // Our own choice: foods with 2% of the day's energy may leave a value out. That moves the score by a few points at most.
+        let slack = 0.02 * nutrients.kcal
+        guard let sodium = total(.sodium, \.sodium, of: sober, slack: slack, in: \.kcal),
+              let saturatedFat = total(.saturatedFat, \.saturatedFat, of: sober, slack: slack / 9, in: \.fat),
+              let fiber = total(.fiber, \.fiber, of: sober, slack: slack / 4, in: \.carbs),
+              let sugar = total(.sugar, \.sugar, of: foods, slack: slack / 4, in: \.carbs)
         else { return nil }
         let thousands = nutrients.kcal / 1000
-        // The index limits added sugar. We only know total sugar, so take off the plants' share as a rough guess.
-        let addedSugar = sugar * (1 - (plantShare ?? 0))
+        // The index limits added sugar. We only know total sugar, so take off the plants' share as a rough guess, but not from
+        // soda, juice or sweets: whole fruit has at most about 17 g of sugar to a gram of fiber (grapes).
+        let bareSugar = foods.reduce(0) { sum, food in
+            let sugar = food.sugar ?? 0
+            return sugar > 20 * (food.fiber ?? 0) ? sum + sugar : sum
+        }
+        let addedSugar = bareSugar + (sugar - bareSugar) * (1 - (plantShare ?? 0))
 
         var parts: [(marks: Double, weight: Double, bad: Reason, good: Reason?)] = [
             (marks(addedSugar * 4 / nutrients.kcal, zeroAt: 0.26, fullAt: 0.065), 10, .highSugar, nil),
@@ -133,6 +167,17 @@ public struct HealthScore: Equatable, Sendable {
 
     /// Grams per 1,000 kcal, from the Dietary Guidelines for Americans.
     private static let fiberGoal = 14.0
+
+    /// Alcohol's energy is missing from the macros, and neither score covers it.
+    private static func isAlcoholic(_ nutrients: Nutrients) -> Bool { nutrients.macroEnergy < 0.75 * nutrients.kcal }
+
+    /// Adds up a nutrient. `nil` if the foods that don't fully list it hold more than `slack` of `whole`, which bounds what is missing.
+    private static func total(
+        _ detail: Nutrients.Detail, _ part: (Nutrients) -> Double?, of foods: [Nutrients], slack: Double, in whole: (Nutrients) -> Double
+    ) -> Double? {
+        let unlisted = foods.filter { part($0) == nil || $0.partial.contains(detail) }.reduce(0) { $0 + whole($1) }
+        return unlisted > slack ? nil : foods.reduce(0) { $0 + (part($1) ?? 0) }
+    }
 
     /// One point for each limit passed. The margin hides rounding from the per-100 g sums.
     private static func points(_ value: Double, _ limits: [Double]) -> Int {

@@ -127,13 +127,15 @@ public struct Exercise: Codable, Equatable, Identifiable, Sendable {
         return runBands.last { mph >= $0.mph }?.level ?? runBands[0].level
     }
 
-    /// Lowest speed of each band. The first two are walking.
+    /// Lowest speed of each band. Codes from 17000 are walking. The one jogging entry under 4 mph, 12026, gives 3.3 MET
+    /// up to 3.7 mph, less than a walk from 2.8 mph on, so from there we use the walk.
     private static let runBands: [(mph: Double, level: Level)] = [
-        (0, Level("17151", 2.3)), (2.0, Level("17152", 2.8)), (2.6, Level("12026", 3.3)), (4.0, Level("12028", 6.5)),
-        (4.3, Level("12029", 7.8)), (5.0, Level("12030", 8.5)), (5.5, Level("12045", 9.0)), (6.0, Level("12050", 9.3)),
-        (6.7, Level("12060", 10.5)), (7.0, Level("12070", 11.0)), (7.5, Level("12080", 11.8)), (8.0, Level("12090", 12.0)),
-        (8.6, Level("12100", 12.5)), (9.0, Level("12110", 13.0)), (9.3, Level("12115", 14.8)), (11.0, Level("12130", 16.8)),
-        (12.0, Level("12132", 18.5)), (13.0, Level("12134", 19.8)), (14.0, Level("12135", 23.0)),
+        (0, Level("17151", 2.3)), (2.0, Level("17152", 2.8)), (2.6, Level("12026", 3.3)), (2.8, Level("17190", 3.8)),
+        (3.5, Level("17200", 4.8)), (4.0, Level("12028", 6.5)), (4.3, Level("12029", 7.8)), (5.0, Level("12030", 8.5)),
+        (5.5, Level("12045", 9.0)), (6.0, Level("12050", 9.3)), (6.7, Level("12060", 10.5)), (7.0, Level("12070", 11.0)),
+        (7.5, Level("12080", 11.8)), (8.0, Level("12090", 12.0)), (8.6, Level("12100", 12.5)), (9.0, Level("12110", 13.0)),
+        (9.3, Level("12115", 14.8)), (11.0, Level("12130", 16.8)), (12.0, Level("12132", 18.5)), (13.0, Level("12134", 19.8)),
+        (14.0, Level("12135", 23.0)),
     ]
 }
 

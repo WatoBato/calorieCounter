@@ -14,12 +14,22 @@ private func day(_ year: Int, _ month: Int, _ day: Int) -> Date {
 
 private let today = day(2026, 1, 1)
 
+private func birthday(_ year: Int, _ month: Int, _ date: Int) -> StreakTracker.Day {
+    StreakTracker.Day(day(year, month, date), calendar: calendar)
+}
+
+private func zone(_ name: String, _ identifier: Calendar.Identifier = .gregorian) -> Calendar {
+    var calendar = Calendar(identifier: identifier)
+    calendar.timeZone = TimeZone(identifier: name)!
+    return calendar
+}
+
 private func person(
     _ sex: Profile.Sex, age: Int, cm: Double, kg: Double, _ workouts: Profile.Workouts = .zeroToTwo,
     _ goal: Profile.Goal = .maintain, target: Double = 0, pace: Double = 0, _ diet: Profile.Diet = .balanced
 ) -> Profile {
     Profile(
-        sex: sex, birthDate: day(2026 - age, 1, 1), heightCm: cm, weightKg: kg, workouts: workouts, goal: goal,
+        sex: sex, birthDate: birthday(2026 - age, 1, 1), heightCm: cm, weightKg: kg, workouts: workouts, goal: goal,
         targetWeightKg: target, paceKgPerWeek: pace, diet: diet)
 }
 
@@ -30,42 +40,44 @@ private func plan(_ profile: Profile) throws -> GoalPlan {
 /// Protein, fat, carbs.
 private func grams(_ plan: GoalPlan) -> [Int] { [plan.protein, plan.fat, plan.carbs] }
 
-/// 0.5 kg a week = 0.5 x 7700 / 7 = 550 kcal a day. This person needs no clamp.
-private let steadyLoss = person(.female, age: 30, cm: 165, kg: 70, .threeToFive, .lose, target: 62, pace: 0.5)
+/// 0.4 kg a week = 0.4 x 7700 / 7 = 440 kcal a day. This person needs no clamp.
+private let steadyLoss = person(.female, age: 30, cm: 165, kg: 70, .threeToFive, .lose, target: 62, pace: 0.4)
 
 // MARK: Energy
 
-@Test func womanLosingHalfAKilo() throws {
+@Test func womanLosingSlowly() throws {
     let plan = try plan(steadyLoss)
     // Rest: 10x70 + 6.25x165 - 5x30 - 161 = 700 + 1031.25 - 150 - 161 = 1420.25
     #expect(plan.restingKcal == 1420)
     // x 1.55 = 2201.39
     #expect(plan.maintenanceKcal == 2201)
-    // 2201.39 - 550 = 1651.39, rounded up
-    #expect(plan.kcal == 1652)
+    // 2201.39 - 440 = 1761.39, rounded up
+    #expect(plan.kcal == 1762)
     // 1420.25 x (1.55 - 1.375) = 248.5
     #expect(plan.exerciseKcal == 249)
+    // 1420.25 + 248.54 = 1668.79, rounded up
+    #expect(plan.minimumKcal == 1669)
     // 70 / 1.65^2 = 70 / 2.7225 = 25.71
     #expect(abs(plan.bmi - 25.71) < 0.005)
-    // (1652 - 2201.39) / 1100 = -0.4994
-    #expect(abs(plan.weeklyChangeKg + 0.4994) < 0.0001)
-    // 8 kg / 0.4994 x 7 = 112.1, so 113 days: 30 more in January, 28, 31, then 24 in April
-    #expect(plan.goalDate == day(2026, 4, 24))
+    // (1762 - 2201.39) / 1100 = -0.3994
+    #expect(abs(plan.weeklyChangeKg + 0.3994) < 0.0001)
+    // 8 kg / 0.3994 x 7 = 140.2, so 141 days: 30 more in January, 28, 31, 30, then 22 in May
+    #expect(plan.goalDate == day(2026, 5, 22))
     #expect(plan.notes.isEmpty)
 }
 
-@Test func womanLosingHalfAKiloMacros() throws {
+@Test func womanLosingSlowlyMacros() throws {
     let plan = try plan(steadyLoss)
     // Weight at BMI 25 = 25 x 2.7225 = 68.06 kg. x 1.6 = 108.9
     #expect(plan.protein == 109)
-    // 0.30 x 1652 / 9 = 55.07
-    #expect(plan.fat == 55)
-    // (1652 - 436 - 495) / 4 = 180.25
-    #expect(plan.carbs == 180)
-    // 14 x 1.652 = 23.1
-    #expect(plan.fiber == 23)
-    // 45 x 1.652 = 74.3
-    #expect(plan.sugarLimit == 74)
+    // 0.30 x 1762 / 9 = 58.7
+    #expect(plan.fat == 59)
+    // (1762 - 436 - 531) / 4 = 198.75
+    #expect(plan.carbs == 199)
+    // 14 x 1.762 = 24.7
+    #expect(plan.fiber == 25)
+    // 45 x 1.762 = 79.3
+    #expect(plan.sugarLimit == 79)
     #expect(plan.sodiumLimit == 2300)
     #expect(plan.waterMl == 1600)
 }
@@ -102,19 +114,19 @@ private let steadyLoss = person(.female, age: 30, cm: 165, kg: 70, .threeToFive,
 // MARK: Safety
 
 @Test func lossNeverPassesOneKilo() throws {
-    // 1% of 120 kg is 1.2 kg, so the 1 kg cap applies.
-    // 1200 + 1156.25 - 175 + 5 = 2186.25. x 1.55 = 3388.69. - 1100 = 2288.69
-    let plan = try plan(person(.male, age: 35, cm: 185, kg: 120, .threeToFive, .lose, target: 95, pace: 1.5))
-    #expect(plan.kcal == 2289)
+    // 1% of 210 kg is 2.1 kg, so the 1 kg cap applies.
+    // 2100 + 1250 - 125 + 5 = 3230. x 1.375 = 4441.25. - 1100 = 3341.25
+    let plan = try plan(person(.male, age: 25, cm: 200, kg: 210, .zeroToTwo, .lose, target: 170, pace: 1.5))
+    #expect(plan.kcal == 3342)
     #expect(plan.notes == [.lossSlowed(kgPerWeek: 1)])
 }
 
 @Test func lossNeverPassesOnePercentOfWeight() throws {
-    // 1% of 60 kg = 0.6 kg = 660 kcal a day.
-    // 600 + 1031.25 - 125 - 161 = 1345.25. x 1.725 = 2320.56. - 660 = 1660.56
-    let plan = try plan(person(.female, age: 25, cm: 165, kg: 60, .sixOrMore, .lose, target: 55, pace: 1))
-    #expect(plan.kcal == 1661)
-    #expect(plan.notes == [.lossSlowed(kgPerWeek: 0.6)])
+    // 1% of 43 kg = 0.43 kg = 473 kcal a day.
+    // 430 + 937.5 - 90 + 5 = 1282.5. x 1.725 = 2212.31. - 473 = 1739.31, just over 1282.5 x 1.35 = 1731.4
+    let plan = try plan(person(.male, age: 18, cm: 150, kg: 43, .sixOrMore, .lose, target: 42, pace: 1))
+    #expect(plan.kcal == 1740)
+    #expect(plan.notes == [.lossSlowed(kgPerWeek: 0.43)])
 }
 
 @Test(arguments: [Profile.Sex.female, .unspecified])
@@ -145,6 +157,64 @@ func neverUnderTwelveHundred(sex: Profile.Sex) throws {
     let plan = try plan(person(.female, age: 55, cm: 160, kg: 70, .zeroToTwo, .lose, target: 60, pace: 0.7))
     #expect(plan.kcal == 1264)
     #expect(plan.notes.last == .raisedToRestingBurn(kcal: 1264))
+}
+
+@Test func workoutsAreAddedToTheFloor() throws {
+    // 1000 + 968.75 - 300 - 161 = 1507.75. Workouts: x (1.725 - 1.375) = 527.7. Sum 2035.46.
+    // x 1.725 = 2600.9, and - 1000 of loss would leave 1500.9.
+    let heavy = try plan(person(.female, age: 60, cm: 155, kg: 100, .sixOrMore, .lose, target: 80, pace: 1))
+    #expect(heavy.kcal == 2036)
+    #expect(heavy.minimumKcal == 2036)
+    #expect(heavy.notes == [.raisedToRestingBurn(kcal: 2036)])
+    // 750 + 1031.25 - 200 - 161 = 1420.25. x 1.35 = 1917.3
+    let lighter = try plan(person(.female, age: 40, cm: 165, kg: 75, .sixOrMore, .lose, target: 65, pace: 1))
+    #expect(lighter.kcal == 1918)
+}
+
+@Test func aSlowPaceIsNotRefused() throws {
+    // 1100 + 1156.25 - 150 + 5 = 2111.25. x 1.725 = 3641.91. 0.1 lb = 0.04536 kg = 49.9 kcal a day. 3592.01, rounded up
+    let pace = BodyUnits.kilograms(pounds: 0.1)
+    let plan = try plan(person(.male, age: 30, cm: 185, kg: 110, .sixOrMore, .lose, target: 100, pace: pace))
+    #expect(plan.kcal == 3593)
+    #expect(plan.notes.isEmpty)
+}
+
+@Test(arguments: [Profile.Goal.lose, .gain])
+func aPaceLostInRoundingIsRefused(goal: Profile.Goal) throws {
+    // 798 + 1125 - 200 + 5 = 1728. x 1.375 = 2376 exactly.
+    func paced(_ pace: Double) -> Profile {
+        person(.male, age: 40, cm: 180, kg: 79.8, .zeroToTwo, goal, target: goal == .gain ? 85 : 75, pace: pace)
+    }
+    #expect(throws: PlanRefusal.badInput(.pace)) { try plan(paced(0.0005)) }
+    // 0.01 x 1100 = 11 kcal a day
+    let slowest = try plan(paced(0.01))
+    #expect(slowest.kcal == (goal == .gain ? 2387 : 2365))
+    #expect(try #require(slowest.goalDate) > today)
+}
+
+@Test func theMinimumMayAddWeight() throws {
+    // 450 + 925 - 425 - 161 = 789. x 1.375 = 1084.875. (1200 - 1084.875) / 1100 = 0.10466
+    let hold = try plan(person(.female, age: 85, cm: 148, kg: 45))
+    #expect(hold.kcal == 1200)
+    #expect(abs(hold.weeklyChangeKg - 0.10466) < 0.00001)
+    #expect(hold.notes == [.raisedToMinimum(kcal: 1200), .minimumAddsWeight(kgPerWeek: hold.weeklyChangeKg)])
+    // 0.10466 kg = 0.2307 lb
+    #expect(hold.notes[1].text.contains("0.1 kg (0.23 lb) a week"))
+    // 250 + 750 - 300 + 5 = 705. x 1.375 = 969.375. (1500 - 969.375) / 1100 = 0.48239, not the 0.1 asked for
+    let gain = try plan(person(.male, age: 60, cm: 120, kg: 25, .zeroToTwo, .gain, target: 27, pace: 0.1))
+    #expect(abs(gain.weeklyChangeKg - 0.48239) < 0.00001)
+    #expect(gain.notes == [.underweight, .raisedToMinimum(kcal: 1500), .minimumAddsWeight(kgPerWeek: gain.weeklyChangeKg)])
+}
+
+@Test func paceNotesTellThePaceWeUse() throws {
+    // The floor sets this pace, not the 0.7 kg cap.
+    let raised = try plan(person(.female, age: 55, cm: 160, kg: 70, .zeroToTwo, .lose, target: 60, pace: 1))
+    #expect(raised.notes == [.raisedToRestingBurn(kcal: 1264)])
+    // 500 x 7 / 7700 = 0.4545 kg = 1.002 lb
+    let gain = try plan(person(.male, age: 25, cm: 180, kg: 65, .threeToFive, .gain, target: 72, pace: 0.5))
+    #expect(gain.notes.map(\.text) == ["We slowed this to 0.45 kg (1.0 lb) a week, about 500 extra kcal a day."])
+    // Both show as 0.45 kg.
+    #expect(try plan(person(.male, age: 25, cm: 180, kg: 65, .threeToFive, .gain, target: 72, pace: 0.4549)).notes.isEmpty)
 }
 
 @Test func noLossPlanWithoutARealDeficit() {
@@ -194,10 +264,61 @@ func teensOnlyHoldWeight(goal: Profile.Goal) throws {
     #expect(grams(plan) == [72, 89, 394])
 }
 
+@Test func thinTeensGetTheLowWeightNote() throws {
+    // 38 / 1.7^2 = 13.1. WHO's lines at 17 are 16.4 for girls and 16.9 for boys.
+    let thin = try plan(person(.female, age: 17, cm: 170, kg: 38, .zeroToTwo, .gain, target: 50, pace: 0.25))
+    #expect(thin.goal == .maintain)
+    #expect(thin.notes == [.underweight, .underEighteen])
+    // 20 / 1.4^2 = 10.2, under 13.7
+    #expect(try plan(person(.male, age: 10, cm: 140, kg: 20)).notes.contains(.underweight))
+    // 28 / 1.4^2 = 14.3 is healthy at 10, though far under 18.5
+    #expect(try !plan(person(.male, age: 10, cm: 140, kg: 28)).notes.contains(.underweight))
+}
+
+@Test func bothLowWeightLimitsAgree() {
+    // At 100 cm, BMI equals weight.
+    #expect(BodyMassIndex(kg: GoalPlanner.lowestHealthyBmi, cm: 100).band == .healthy)
+    #expect(BodyMassIndex(kg: GoalPlanner.lowestHealthyBmi.nextDown, cm: 100).band == .underweight)
+}
+
+@Test(arguments: [Calendar.Identifier.gregorian, .islamicUmmAlQura, .islamicCivil, .hebrew, .buddhist])
+func ageIsCountedInGregorianYears(identifier: Calendar.Identifier) throws {
+    var teen = steadyLoss
+    // 17 years and 6 months, but 18 Islamic years
+    teen.birthDate = birthday(2008, 6, 15)
+    #expect(try GoalPlanner.plan(for: teen, on: today, calendar: zone("UTC", identifier)).goal == .maintain)
+    #expect(try GoalPlanner.plan(for: teen, on: day(2026, 6, 15), calendar: zone("UTC", identifier)).goal == .lose)
+}
+
+@Test func travelDoesNotChangeAge() throws {
+    let tokyo = zone("Asia/Tokyo"), losAngeles = zone("America/Los_Angeles")
+    let born = tokyo.date(from: DateComponents(year: 2008, month: 1, day: 2))!
+    var teen = steadyLoss
+    teen.birthDate = StreakTracker.Day(born, calendar: tokyo)
+    func goal(onDay date: Int) throws -> Profile.Goal {
+        let noon = losAngeles.date(from: DateComponents(year: 2026, month: 1, day: date, hour: 12))!
+        return try GoalPlanner.plan(for: teen, on: noon, calendar: losAngeles).goal
+    }
+    #expect(try goal(onDay: 1) == .maintain)
+    #expect(try goal(onDay: 2) == .lose)
+}
+
+@Test func birthdayCountsWhereClocksChangeAtMidnight() throws {
+    // In São Paulo 19 October 2008 began at 01:00.
+    let saoPaulo = zone("America/Sao_Paulo")
+    func noon(_ year: Int, _ date: Int) -> Date {
+        saoPaulo.date(from: DateComponents(year: year, month: 10, day: date, hour: 12))!
+    }
+    var teen = steadyLoss
+    teen.birthDate = StreakTracker.Day(saoPaulo.startOfDay(for: noon(2008, 19)), calendar: saoPaulo)
+    #expect(try GoalPlanner.plan(for: teen, on: noon(2026, 18), calendar: saoPaulo).goal == .maintain)
+    #expect(try GoalPlanner.plan(for: teen, on: noon(2026, 19), calendar: saoPaulo).goal == .lose)
+}
+
 @Test func adultRulesStartOnTheBirthday() throws {
     var profile = person(.male, age: 18, cm: 180, kg: 90, .threeToFive, .lose, target: 80, pace: 0.5)
     #expect(try plan(profile).goal == .lose)
-    profile.birthDate = day(2008, 1, 2)
+    profile.birthDate = birthday(2008, 1, 2)
     #expect(try plan(profile).goal == .maintain)
 }
 
@@ -213,7 +334,7 @@ func teensOnlyHoldWeight(goal: Profile.Goal) throws {
         change(&copy)
         return copy
     }
-    #expect(throws: PlanRefusal.badInput(.age)) { try plan(broken { $0.birthDate = day(2027, 1, 1) }) }
+    #expect(throws: PlanRefusal.badInput(.age)) { try plan(broken { $0.birthDate = birthday(2027, 1, 1) }) }
     #expect(throws: PlanRefusal.badInput(.height)) { try plan(broken { $0.heightCm = 0 }) }
     #expect(throws: PlanRefusal.badInput(.weight)) { try plan(broken { $0.weightKg = .nan }) }
     #expect(throws: PlanRefusal.badInput(.targetWeight)) { try plan(broken { $0.targetWeightKg = 0 }) }
@@ -265,7 +386,9 @@ func teensOnlyHoldWeight(goal: Profile.Goal) throws {
                                 let profile = person(sex, age: age, cm: cm, kg: kg, workouts, goal, target: target, pace: pace, diet)
                                 guard let plan = try? plan(profile) else { continue }
                                 plans += 1
-                                let safe = plan.kcal >= (sex == .male ? 1500 : 1200) && plan.kcal >= plan.restingKcal
+                                let safe = plan.kcal >= (sex == .male ? 1500 : 1200) && plan.kcal >= plan.minimumKcal
+                                    // Rounding of the two can add 1.
+                                    && plan.kcal - plan.exerciseKcal >= plan.restingKcal - 1
                                     && plan.weeklyChangeKg >= -min(1, kg / 100) - 1e-9 && plan.weeklyChangeKg <= 0.4546
                                     && (plan.goal != .lose || (age >= 18 && target / (cm * cm / 10_000) >= 18.5 && plan.weeklyChangeKg < 0))
                                     && (age >= 18 || plan.goal == .maintain)
@@ -289,46 +412,73 @@ func teensOnlyHoldWeight(goal: Profile.Goal) throws {
 
 private func food(_ kcal: Double) -> Nutrients { Nutrients(kcal: kcal, protein: 0, carbs: 0, fat: 0) }
 
-/// The plan is 1652 kcal with 249 kcal of workouts already in it.
+/// The plan is 1762 kcal, at least 1669, with 249 kcal of workouts a day already in it: 1743 a week.
 private func budget(
-    eaten: [Double], burned: Double = 0, yesterday: DayLog? = nil, addsBurned: Bool = false, rollsOver: Bool = false
+    _ profile: Profile = steadyLoss, eaten: [Double], burned: Double = 0, earlier: Double = 0, yesterday: DayLog? = nil,
+    addsBurned: Bool = false, rollsOver: Bool = false
 ) throws -> DayBudget {
     DayBudget(
-        plan: try plan(steadyLoss), today: DayLog(foods: eaten.map(food), burnedKcal: burned), yesterday: yesterday,
-        addsBurned: addsBurned, rollsOver: rollsOver)
+        plan: try plan(profile), today: DayLog(foods: eaten.map(food), burnedKcal: burned, burnedEarlierKcal: earlier),
+        yesterday: yesterday, addsBurned: addsBurned, rollsOver: rollsOver)
 }
 
 @Test func caloriesLeftAndBalance() throws {
-    // 1652 - 600 - 400 = 652
+    // 1762 - 600 - 400 = 762
     let under = try budget(eaten: [600, 400])
-    #expect(under.caloriesLeft == 652)
+    #expect(under.caloriesLeft == 762)
     #expect(under.balance == .under)
-    #expect(try budget(eaten: [1652]).balance == .met)
-    let over = try budget(eaten: [1700])
-    #expect(over.caloriesLeft == -48)
+    #expect(try budget(eaten: [1762]).balance == .met)
+    let over = try budget(eaten: [1800])
+    #expect(over.caloriesLeft == -38)
     #expect(over.balance == .over)
 }
 
 @Test func onlyBurnBeyondThePlanIsAdded() throws {
-    // 400 - 249 = 151
-    #expect(try budget(eaten: [1000], burned: 400, addsBurned: true).caloriesLeft == 803)
-    #expect(try budget(eaten: [1000], burned: 200, addsBurned: true).caloriesLeft == 652)
-    #expect(try budget(eaten: [1000], burned: 400).caloriesLeft == 652)
+    // 1500 + 400 - 1743 = 157
+    #expect(try budget(eaten: [1000], burned: 400, earlier: 1500, addsBurned: true).caloriesLeft == 919)
+    // Only today's burn, not what earlier days already got
+    #expect(try budget(eaten: [1000], burned: 400, earlier: 2000, addsBurned: true).caloriesLeft == 1162)
+    #expect(try budget(eaten: [1000], burned: 400, addsBurned: true).caloriesLeft == 762)
+    #expect(try budget(eaten: [1000], burned: 400, earlier: 1500).caloriesLeft == 762)
 }
 
 @Test(arguments: [
-    (DayLog(foods: [food(1500)]), 152.0),  // 1652 - 1500
-    (DayLog(foods: [food(1000)]), 200.0),  // 652, capped
+    (3, 457.5, 0.0),  // 1372.5, less than the plan counts
+    (3, 581.0, 0.0),  // 1743, just what it counts
+    (5, 581.0, 1162.0),  // 2905 - 1743
+])
+func aWeekOfWorkoutsIsPaidOnce(sessions: Int, burned: Double, expected: Double) throws {
+    let credits = try (0..<sessions).map {
+        try budget(eaten: [], burned: burned, earlier: Double($0) * burned, addsBurned: true).burnedCredit
+    }
+    #expect(credits.reduce(0, +) == expected)
+}
+
+@Test func hugeEntriesDoNotCrash() throws {
+    #expect(try budget(eaten: [500], burned: 1e20, addsBurned: true).caloriesLeft == 1_000_000)
+    let endless = try budget(eaten: [.infinity])
+    #expect(endless.caloriesLeft == -1_000_000)
+    #expect(endless.balance == .over)
+    // Infinity less infinity is not a number.
+    #expect(try budget(eaten: [.infinity], burned: .infinity, addsBurned: true).caloriesLeft == -1_000_000)
+}
+
+@Test(arguments: [
+    (DayLog(foods: [food(1600)]), 162.0),  // 1762 - 1600
+    (DayLog(foods: [food(1000)]), 200.0),  // 762, capped
+    (DayLog(foods: [food(881)]), 200.0),  // half the plan
+    (DayLog(foods: [food(880)]), 0.0),  // less than half, so not a full log
+    (DayLog(foods: [food(5)]), 0.0),  // one coffee
     (DayLog(foods: [food(1900)]), 0.0),  // over, and never taken away
     (DayLog(), 0.0),  // nothing logged
     (DayLog(burnedKcal: 900), 0.0),  // a workout but no food
     (DayLog(foods: [food(0)]), 0.0),  // only water
-    (DayLog(foods: [food(1700)], burnedKcal: 400), 103.0),  // 1652 + 151 - 1700
+    (DayLog(foods: [food(1800)], burnedKcal: 400, burnedEarlierKcal: 1500), 119.0),  // 1762 + 157 - 1800
 ] as [(DayLog, Double)])
 func rollover(yesterday: DayLog, expected: Double) throws {
     let budget = try budget(eaten: [], yesterday: yesterday, addsBurned: true, rollsOver: true)
     #expect(budget.rolledOver == expected)
-    #expect(budget.caloriesLeft == 1652 + Int(expected))
+    #expect(budget.caloriesLeft == 1762 + Int(expected))
 }
 
 @Test func rolloverNeedsItsSwitchAndAYesterday() throws {
@@ -337,27 +487,54 @@ func rollover(yesterday: DayLog, expected: Double) throws {
 }
 
 @Test(arguments: [
-    ([], .noData), ([0], .noData), ([900], .onTrack), ([1752], .onTrack), ([1753], .close), ([1852], .close), ([1853], .over),
+    ([], .noData), ([0], .noData), ([1862], .onTrack), ([1863], .close), ([1962], .close), ([1963], .over),
+    // The minimum is 1669.
+    ([1569], .onTrack), ([1568], .close), ([1469], .close), ([1468], .tooLow), ([5], .tooLow),
 ] as [([Double], DayBudget.Status)])
 func weekStripStatus(eaten: [Double], expected: DayBudget.Status) throws {
     #expect(try budget(eaten: eaten).status == expected)
 }
 
+@Test(arguments: [
+    (900, .tooLow), (2804, .tooLow), (2805, .close), (2905, .onTrack), (3105, .onTrack), (3205, .close), (3206, .over),
+] as [(Double, DayBudget.Status)])
+func gainDaysCanFallShort(eaten: Double, expected: DayBudget.Status) throws {
+    // 650 + 1125 - 125 + 5 = 1655. x 1.55 = 2565.25. + 440 = 3005.25, rounded down
+    let gain = person(.male, age: 25, cm: 180, kg: 65, .threeToFive, .gain, target: 72, pace: 0.4)
+    #expect(try budget(gain, eaten: [eaten]).status == expected)
+}
+
 @Test func veryLowDaysAreFlagged() throws {
-    // The minimum is resting burn rounded up: 1421
-    #expect(try budget(eaten: [1420]).isBelowMinimum)
-    #expect(try !budget(eaten: [1421]).isBelowMinimum)
+    #expect(try budget(eaten: [1668]).isBelowMinimum)
+    #expect(try !budget(eaten: [1669]).isBelowMinimum)
     #expect(try !budget(eaten: []).isBelowMinimum)
 }
 
+@Test(arguments: [true, false])
+func extraBurnRaisesTheDaysMinimum(addsBurned: Bool) throws {
+    func isLow(_ profile: Profile = steadyLoss, eaten: Double, burned: Double, earlier: Double = 0) throws -> Bool {
+        try budget(profile, eaten: [eaten], burned: burned, earlier: earlier, addsBurned: addsBurned).isBelowMinimum
+    }
+    // 1669 + 157 = 1826
+    #expect(try isLow(eaten: 1825, burned: 400, earlier: 1500))
+    #expect(try !isLow(eaten: 1826, burned: 400, earlier: 1500))
+    // A usual workout is in the plan, so eating to plan is not too low.
+    #expect(try !isLow(eaten: 1762, burned: 457.5))
+    // No workouts planned: 2379 - 1200 = 1179, under the 1730 of resting burn
+    #expect(try isLow(person(.male, age: 40, cm: 180, kg: 80), eaten: 2379, burned: 1200))
+    // 1400 - 1200 = 200
+    let active = person(.female, age: 25, cm: 165, kg: 60, .sixOrMore, .lose, target: 55, pace: 1)
+    #expect(try isLow(active, eaten: 1400, burned: 1200))
+}
+
 @Test func macroProgress() throws {
-    let lunch = Nutrients(kcal: 500, protein: 54.5, carbs: 45, fat: 11, sodium: 1150)
+    let lunch = Nutrients(kcal: 500, protein: 54.5, carbs: 45, fat: 14.75, sodium: 1150)
     let budget = DayBudget(
         plan: try plan(steadyLoss), today: DayLog(foods: [lunch, lunch]), yesterday: nil, addsBurned: false, rollsOver: false)
-    // Goals are 109, 180 and 55 g
+    // Goals are 109, 199 and 59 g
     #expect(budget.protein.fraction == 1)
-    #expect(budget.carbs.left == 90)
-    #expect(budget.fat.fraction == 0.4)
+    #expect(budget.carbs.left == 109)
+    #expect(budget.fat.fraction == 0.5)
     #expect(budget.sodium?.left == 0)
     // No food listed fiber, and unknown is not zero.
     #expect(budget.fiber == nil)
@@ -374,4 +551,13 @@ func weekStripStatus(eaten: [Double], expected: DayBudget.Status) throws {
     #expect(BodyUnits.feetAndInches(centimeters: 170.18) == (5, 7))
     // 182 / 2.54 = 71.65 in, which is 6 ft 0 in and not 5 ft 12 in
     #expect(BodyUnits.feetAndInches(centimeters: 182) == (6, 0))
+}
+
+@Test func aFoodWithUnknownSodiumMarksTheDayAsAtLeast() throws {
+    let known = Nutrients(kcal: 200, protein: 10, carbs: 20, fat: 9, fiber: 3, sugar: 2, sodium: 300)
+    let unknown = Nutrients(kcal: 100, protein: 5, carbs: 10, fat: 4, fiber: 1, sugar: 1)
+    let budget = DayBudget(plan: try plan(steadyLoss), today: DayLog(foods: [known, unknown]), yesterday: nil, addsBurned: false, rollsOver: false)
+    #expect(budget.sodium?.eaten == 300)
+    #expect(budget.sodium?.isPartial == true)
+    #expect(budget.fiber?.isPartial == false)
 }

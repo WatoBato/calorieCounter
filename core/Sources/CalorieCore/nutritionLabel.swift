@@ -20,9 +20,10 @@ public struct NutritionLabel: Equatable, Sendable {
         public let name: String
         /// Never rounded. `nil` on heading rows and when not known.
         public let amount: Double?
-        /// "12g", "<1g", or the serving size. `nil` on heading rows and when not known.
+        /// "12g", "<1g", or the serving size. "at least 12g" when some foods in the sum did not list it.
+        /// `nil` on heading rows and when not known.
         public let amountText: String?
-        /// `nil` when the nutrient has no Daily Value or the amount is not known.
+        /// `nil` when the nutrient has no Daily Value or the amount is not fully known.
         public let percentDailyValue: Int?
         public let indent: Int
         public let isBold: Bool
@@ -54,14 +55,18 @@ public struct NutritionLabel: Equatable, Sendable {
         _ nutrients: Nutrients, servingText: String, servings: Double? = nil, rounding: Rounding = .label
     ) -> NutritionLabel {
         func row(
-            _ name: String, _ amount: Double?, _ unit: String, dailyValue: Double? = nil, indent: Int = 0,
-            kind: Kind = .nutrient, rule: (Double) -> Double?
+            _ name: String, _ amount: Double?, _ unit: String, _ detail: Nutrients.Detail? = nil, dailyValue: Double? = nil,
+            indent: Int = 0, kind: Kind = .nutrient, rule: (Double) -> Double?
         ) -> Row {
             let isBold = indent == 0 && kind != .vitaminOrMineral
-            guard let amount = usable(amount) else {
-                return Row(kind, name, indent: indent, isBold: isBold, isKnown: false)
-            }
+            let unknown = Row(kind, name, indent: indent, isBold: isBold, isKnown: false)
+            guard let amount = usable(amount) else { return unknown }
             let shown = rounding == .exact ? amount : rule(amount)
+            if let detail, nutrients.partial.contains(detail) {
+                // "At least 0g" says nothing.
+                guard let shown, number(shown) != "0" else { return unknown }
+                return Row(kind, name, amount: amount, text: "at least " + number(shown) + unit, indent: indent, isBold: isBold)
+            }
             let percent = dailyValue.map { dailyValue in
                 // The rule allows the shown or the true amount. Use the true one, but never print "0g 2%".
                 let percent = shown == 0 ? 0 : clean(amount / dailyValue * 100)
@@ -90,19 +95,19 @@ public struct NutritionLabel: Equatable, Sendable {
             row("Calories", n.kcal, "", kind: .calories, rule: calories),
             Row(.percentHeading, "% Daily Value*", isBold: true),
             row("Total Fat", n.fat, "g", dailyValue: 78, rule: fat),
-            row("Saturated Fat", n.saturatedFat, "g", dailyValue: 20, indent: 1, rule: fat),
-            row("Trans Fat", n.transFat, "g", indent: 1, rule: fat),
-            row("Cholesterol", n.cholesterol, "mg", dailyValue: 300, rule: cholesterol),
-            row("Sodium", n.sodium, "mg", dailyValue: 2300, rule: sodium),
+            row("Saturated Fat", n.saturatedFat, "g", .saturatedFat, dailyValue: 20, indent: 1, rule: fat),
+            row("Trans Fat", n.transFat, "g", .transFat, indent: 1, rule: fat),
+            row("Cholesterol", n.cholesterol, "mg", .cholesterol, dailyValue: 300, rule: cholesterol),
+            row("Sodium", n.sodium, "mg", .sodium, dailyValue: 2300, rule: sodium),
             row("Total Carbohydrate", n.carbs, "g", dailyValue: 275, rule: grams),
-            row("Dietary Fiber", n.fiber, "g", dailyValue: 28, indent: 1, rule: grams),
-            row("Total Sugars", n.sugar, "g", indent: 1, rule: grams),
+            row("Dietary Fiber", n.fiber, "g", .fiber, dailyValue: 28, indent: 1, rule: grams),
+            row("Total Sugars", n.sugar, "g", .sugar, indent: 1, rule: grams),
             // No percent: it needs a protein quality score, (c)(7)(ii), which we do not have.
             row("Protein", n.protein, "g", rule: grams),
-            row("Vitamin D", n.vitaminD, "mcg", dailyValue: 20, kind: .vitaminOrMineral, rule: tenths),
-            row("Calcium", n.calcium, "mg", dailyValue: 1300, kind: .vitaminOrMineral, rule: tens),
-            row("Iron", n.iron, "mg", dailyValue: 18, kind: .vitaminOrMineral, rule: tenths),
-            row("Potassium", n.potassium, "mg", dailyValue: 4700, kind: .vitaminOrMineral, rule: tens),
+            row("Vitamin D", n.vitaminD, "mcg", .vitaminD, dailyValue: 20, kind: .vitaminOrMineral, rule: tenths),
+            row("Calcium", n.calcium, "mg", .calcium, dailyValue: 1300, kind: .vitaminOrMineral, rule: tens),
+            row("Iron", n.iron, "mg", .iron, dailyValue: 18, kind: .vitaminOrMineral, rule: tenths),
+            row("Potassium", n.potassium, "mg", .potassium, dailyValue: 4700, kind: .vitaminOrMineral, rule: tens),
             Row(.footnote, "* Share of an adult's Daily Value, based on 2,000 calories a day."),
         ]
         return NutritionLabel(rows: rows)
@@ -112,17 +117,22 @@ public struct NutritionLabel: Equatable, Sendable {
     /// EU table per 100 g. `nutrients` is for `grams` of food.
     public static func eu(_ nutrients: Nutrients, grams: Double = 100, rounding: Rounding = .label) -> NutritionLabel {
         func row(
-            _ name: String, _ amount: Double?, indent: Int = 0, traceLimit: Double = 0.5, fineStep: Double = 0.1,
-            coarseFrom: Double = 10
+            _ name: String, _ amount: Double?, _ detail: Nutrients.Detail? = nil, indent: Int = 0, traceLimit: Double = 0.5,
+            fineStep: Double = 0.1, coarseFrom: Double = 10
         ) -> Row {
-            guard let amount = usable(amount) else { return Row(.nutrient, name, indent: indent, isKnown: false) }
-            let text: String
+            let unknown = Row(.nutrient, name, indent: indent, isKnown: false)
+            guard let amount = usable(amount) else { return unknown }
+            var text: String
             if rounding == .exact || amount == 0 {
                 text = number(amount)
             } else if amount <= traceLimit {
                 text = "<\(traceLimit)"
             } else {
                 text = number(nearest(amount < coarseFrom ? fineStep : fineStep * 10, amount))
+            }
+            if let detail, nutrients.partial.contains(detail) {
+                guard text != "0", !text.hasPrefix("<") else { return unknown }
+                text = "at least " + text
             }
             return Row(.nutrient, name, amount: amount, text: text + " g", indent: indent)
         }
@@ -134,18 +144,19 @@ public struct NutritionLabel: Equatable, Sendable {
                 .map { number(rounding == .exact ? $0 : nearest(1, $0)) + " " + $1 }.joined(separator: " / ")
         }
         // EU carbohydrate leaves out fibre; `Nutrients.carbs` counts it.
-        let carbs = usable(n.carbs).map { max(0, $0 - (usable(n.fiber) ?? 0)) }
+        let fibre = n.partial.contains(.fiber) ? nil : n.fiber
+        let carbs = usable(n.carbs).map { max(0, $0 - (usable(fibre) ?? 0)) }
         return NutritionLabel(rows: [
             Row(.title, "Nutrition", isBold: true),
             Row(.amountHeading, "Per 100 g", isBold: true),
             Row(.calories, "Energy", amount: energy, text: energyText, isKnown: energy != nil),
             row("Fat", n.fat),
-            row("of which saturates", n.saturatedFat, indent: 1, traceLimit: 0.1),
-            row(n.fiber == nil ? "Carbohydrate, with any fibre" : "Carbohydrate", carbs),
-            row("of which sugars", n.sugar, indent: 1),
-            row("Fibre", n.fiber),
+            row("of which saturates", n.saturatedFat, .saturatedFat, indent: 1, traceLimit: 0.1),
+            row(fibre == nil ? "Carbohydrate, with any fibre" : "Carbohydrate", carbs),
+            row("of which sugars", n.sugar, .sugar, indent: 1),
+            row("Fibre", n.fiber, .fiber),
             row("Protein", n.protein),
-            row("Salt", n.sodium.map { $0 * 2.5 / 1000 }, traceLimit: 0.0125, fineStep: 0.01, coarseFrom: 1),
+            row("Salt", n.sodium.map { $0 * 2.5 / 1000 }, .sodium, traceLimit: 0.0125, fineStep: 0.01, coarseFrom: 1),
         ])
     }
 

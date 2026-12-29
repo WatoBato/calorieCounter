@@ -8,17 +8,22 @@ private let utc: Calendar = {
     return calendar
 }()
 
-/// 8 am, `offset` days after 1 January 2026.
-private func day(_ offset: Int, hour: Int = 8, in calendar: Calendar = utc) -> Date {
+/// `offset` days after 1 January 2026.
+private func day(_ offset: Int) -> StreakTracker.Day { StreakTracker.Day(number: 20_454 + offset) }
+
+/// 8 am on that day.
+private func time(_ offset: Int, hour: Int = 8, in calendar: Calendar = utc) -> Date {
     calendar.date(from: DateComponents(year: 2026, month: 1, day: 1 + offset, hour: hour))!
 }
 
-private func weights(_ kgs: [(Int, Double)]) -> WeightHistory {
-    WeightHistory(kgs.map { WeightEntry(date: day($0.0), kg: $0.1) }, calendar: utc)
+private func weighIn(_ offset: Int, _ kg: Double, hour: Int = 8, in calendar: Calendar = utc) -> WeightEntry {
+    WeightEntry(date: time(offset, hour: hour, in: calendar), kg: kg, calendar: calendar)
 }
 
+private func weights(_ kgs: [(Int, Double)]) -> WeightHistory { WeightHistory(kgs.map { weighIn($0.0, $0.1) }) }
+
 private func meals(_ kcals: [(Int, Double)]) -> IntakeHistory {
-    IntakeHistory(kcals.map { (day($0.0), Nutrients(kcal: $0.1, protein: 0, carbs: 0, fat: 0)) }, calendar: utc)
+    IntakeHistory(kcals.map { (day($0.0), Nutrients(kcal: $0.1, protein: 0, carbs: 0, fat: 0)) })
 }
 
 private func isClose(_ value: Double?, _ want: Double, within gap: Double = 1e-6) -> Bool {
@@ -37,9 +42,7 @@ private let threeWeighIns = weights([(3, 78), (0, 80), (1, 79)])
 }
 
 @Test func lastWeighInOfADayWins() {
-    let history = WeightHistory([
-        WeightEntry(date: day(1, hour: 20), kg: 79), WeightEntry(date: day(1, hour: 7), kg: 90), WeightEntry(date: day(0), kg: 80),
-    ], calendar: utc)
+    let history = WeightHistory([weighIn(1, 79, hour: 20), weighIn(1, 90, hour: 7), weighIn(0, 80)])
     #expect(history.points.map(\.kg) == [80, 79])
     #expect(isClose(history.points.last?.trendKg, 79.8))
 }
@@ -47,8 +50,6 @@ private let threeWeighIns = weights([(3, 78), (0, 80), (1, 79)])
 @Test func changeNeedsEnoughHistory() {
     #expect(isClose(threeWeighIns.change(over: .days3, today: day(3)), -0.848))
     #expect(isClose(threeWeighIns.change(over: .allTime, today: day(3)), -0.848))
-    // Days count, not hours: 1 am on day 3 is still three days after 8 am on day 0.
-    #expect(isClose(threeWeighIns.change(over: .days3, today: day(3, hour: 1)), -0.848))
     for window in [WeightHistory.Window.days7, .days14, .days30, .days90] {
         #expect(threeWeighIns.change(over: window, today: day(3)) == nil)
     }
@@ -64,12 +65,19 @@ private let threeWeighIns = weights([(3, 78), (0, 80), (1, 79)])
 }
 
 @Test func goalShareWorksBothWays() {
-    #expect(isClose(threeWeighIns.goalShare(startKg: 80, goalKg: 70), 0.0848))
-    #expect(isClose(weights([(0, 62)]).goalShare(startKg: 60, goalKg: 70), 0.2))
-    #expect(weights([(0, 69)]).goalShare(startKg: 80, goalKg: 70) == 1)
-    #expect(weights([(0, 81)]).goalShare(startKg: 80, goalKg: 70) == 0)
-    #expect(weights([(0, 80)]).goalShare(startKg: 80, goalKg: 80) == nil)
-    #expect(weights([]).goalShare(startKg: 80, goalKg: 70) == nil)
+    #expect(isClose(threeWeighIns.goalShare(startKg: 80, goalKg: 70, today: day(3)), 0.0848))
+    #expect(isClose(weights([(0, 62)]).goalShare(startKg: 60, goalKg: 70, today: day(3)), 0.2))
+    #expect(weights([(0, 69)]).goalShare(startKg: 80, goalKg: 70, today: day(3)) == 1)
+    #expect(weights([(0, 81)]).goalShare(startKg: 80, goalKg: 70, today: day(3)) == 0)
+    #expect(weights([(0, 80)]).goalShare(startKg: 80, goalKg: 80, today: day(3)) == nil)
+    #expect(weights([]).goalShare(startKg: 80, goalKg: 70, today: day(3)) == nil)
+}
+
+@Test func goalShareLeavesOutLaterWeighIns() {
+    let history = weights([(0, 80), (5, 70)])
+    #expect(history.goalShare(startKg: 80, goalKg: 70, today: day(0)) == 0)
+    // 1 - 0.8^5 = 0.67232 of the way.
+    #expect(isClose(history.goalShare(startKg: 80, goalKg: 70, today: day(5)), 0.67232))
 }
 
 @Test func lineFitsByLeastSquares() throws {
@@ -81,10 +89,10 @@ private let threeWeighIns = weights([(3, 78), (0, 80), (1, 79)])
 
 @Test func goalDateFollowsTheTrend() {
     // 78 kg on day 20, so 3 kg more at 0.1 a day is 30 days on.
-    #expect(steadyLoss.goalDate(goalKg: 75, today: day(20)) == utc.startOfDay(for: day(50)))
+    #expect(steadyLoss.goalDate(goalKg: 75, today: day(20)) == day(50))
     #expect(steadyLoss.goalDate(goalKg: 82, today: day(20)) == nil)
     // 38 kg at 0.1 a day is 380 days; at 0.001 a day, 3 kg is over 8 years.
-    #expect(steadyLoss.goalDate(goalKg: 40, today: day(20)) == utc.startOfDay(for: day(400)))
+    #expect(steadyLoss.goalDate(goalKg: 40, today: day(20)) == day(400))
     #expect(weights((0...20).map { ($0, 80 - 0.001 * Double($0)) }).goalDate(goalKg: 77, today: day(20)) == nil)
     #expect(weights((0...20).map { ($0, 80) }).goalDate(goalKg: 75, today: day(20)) == nil)
     #expect(weights((0...13).map { ($0, 80 - 0.1 * Double($0)) }).goalDate(goalKg: 75, today: day(13)) == nil)
@@ -109,10 +117,24 @@ private let threeWeighIns = weights([(3, 78), (0, 80), (1, 79)])
     #expect(history.averageKcal(from: day(2), through: day(0)) == nil)
 }
 
+@Test func waterAndBlackCoffeeAreNotADayOfFood() throws {
+    let foods = FoodDatabase.bundled
+    let water = try #require(foods.food(id: 173647)).per100.scaled(by: 2.5)
+    let coffee = try #require(foods.food(id: 171890)).per100.scaled(by: 2.4)
+    let meal = Nutrients(kcal: 2200, protein: 0, carbs: 0, fat: 0)
+    let intake = IntakeHistory((0..<28).flatMap { offset in
+        offset.isMultiple(of: 2) ? [(day(offset), meal)] : [(day(offset), water), (day(offset), coffee)]
+    })
+    #expect(intake.averageKcal(from: day(0), through: day(27)) == 2200)
+    #expect(isClose(intake.measuredExpenditure(weights: weights((0...28).map { ($0, 70) }), today: day(28)), 2200))
+    // Still shown: about 2.4 kcal of coffee.
+    #expect(intake.days(from: day(1), through: day(1)).first?.total?.kcal ?? 0 > 0)
+}
+
 @Test func macrosStackByDay() {
     let lunch = Nutrients(kcal: 410, protein: 20, carbs: 50, fat: 6)
     let snack = Nutrients(kcal: 80, protein: 10, carbs: 0, fat: 4)
-    let days = IntakeHistory([(day(0), lunch), (day(0, hour: 22), snack), (day(2), snack)], calendar: utc)
+    let days = IntakeHistory([(day(0), lunch), (day(0), snack), (day(2), snack)])
         .days(from: day(0), through: day(2))
     #expect(days.map { $0.total?.kcal } == [490, nil, 80])
     // 30 g x 4, 50 g x 4, 10 g x 9.
@@ -120,19 +142,42 @@ private let threeWeighIns = weights([(3, 78), (0, 80), (1, 79)])
     #expect(days[1].proteinKcal == 0)
 }
 
-// Clocks go forward on 8 March 2026 in Los Angeles, and at midnight on 6 September 2026 in Santiago.
-@Test(arguments: [("America/Los_Angeles", 60), ("America/Santiago", 241)])
+// Clocks go forward on 8 March 2026 in Los Angeles, and at midnight on 6 September in Santiago and 24 April in Cairo, so
+// those days start at 1 am. Each run is tried with the change inside it and on its first day.
+@Test(arguments: [
+    ("America/Los_Angeles", 60), ("America/Los_Angeles", 66), ("America/Santiago", 241), ("America/Santiago", 248), ("Africa/Cairo", 113),
+])
 func clockChangesDoNotLoseADay(zone: String, first: Int) throws {
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = try #require(TimeZone(identifier: zone))
-    let offsets = Array(first..<(first + 15))
+    let offsets = Array(first...(first + 14))
     let food = Nutrients(kcal: 2000, protein: 0, carbs: 0, fat: 0)
-    let intake = IntakeHistory(offsets.map { (day($0, hour: 23, in: calendar), food) }, calendar: calendar)
-    let days = intake.days(from: day(first, in: calendar), through: day(first + 14, in: calendar))
+    let intake = IntakeHistory(offsets.map { (StreakTracker.Day(time($0, hour: 23, in: calendar), calendar: calendar), food) })
+    let days = intake.days(from: day(first), through: day(first + 14))
     #expect(days.count == 15)
     #expect(days.allSatisfy { $0.total?.kcal == 2000 })
-    let history = WeightHistory(offsets.map { WeightEntry(date: day($0, in: calendar), kg: 80) }, calendar: calendar)
-    #expect(history.change(over: .days14, today: day(first + 14, in: calendar)) == 0)
+    let history = WeightHistory(offsets.map { weighIn($0, 80, in: calendar) })
+    #expect(history.points.map(\.day) == offsets.map(day))
+    #expect(history.change(over: .days14, today: day(first + 14)) == 0)
+    #expect(isClose(intake.measuredExpenditure(weights: history, today: day(first + 14)), 2000))
+    // One day on, 80 + 0.2 x -5 = 79.
+    let drop = WeightHistory([weighIn(first, 80, in: calendar), weighIn(first + 1, 75, in: calendar)])
+    #expect(isClose(drop.points.last?.trendKg, 79))
+}
+
+@Test func travelLeavesWeighInsOnTheirDay() throws {
+    var losAngeles = utc, tokyo = utc
+    losAngeles.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+    tokyo.timeZone = try #require(TimeZone(identifier: "Asia/Tokyo"))
+    // 7 pm on day 5 in Los Angeles is noon on day 6 in Tokyo.
+    let evening = weighIn(5, 80, hour: 19, in: losAngeles)
+    let saved = try JSONDecoder().decode(WeightEntry.self, from: JSONEncoder().encode(evening))
+    #expect(StreakTracker.Day(saved.date, calendar: tokyo) == day(6))
+    #expect(saved.day == day(5))
+    // Flying the other way, a weigh-in on day 5 can come after one on day 6. The line still runs by day.
+    let history = WeightHistory([weighIn(6, 70, in: tokyo), evening])
+    #expect(history.points.map(\.day) == [day(5), day(6)])
+    #expect(isClose(history.points.last?.trendKg, 78))
 }
 
 @Test func expenditureComesFromFoodAndWeight() {
@@ -163,4 +208,22 @@ func clockChangesDoNotLoseADay(zone: String, first: Int) throws {
     let history = weights((0...28).map { ($0, 80 - 0.1 * Double($0) + ($0.isMultiple(of: 2) ? 0.5 : -0.5)) })
     let intake = meals((0..<28).map { ($0, $0.isMultiple(of: 7) ? 3200 : 1800) })
     #expect(isClose(intake.measuredExpenditure(weights: history, today: day(28)), 2770, within: 50))
+}
+
+@Test func expenditureNeedsEnoughWeighIns() {
+    // Weekly from 80 kg, down 0.1 kg a day. Three span 14 days, but one glass of water could swing them.
+    let intake = meals((0..<28).map { ($0, 2000) })
+    let weekly = { (count: Int) in weights((0..<count).map { ($0 * 7, 80 - 0.7 * Double($0)) }) }
+    #expect(intake.measuredExpenditure(weights: weekly(3), today: day(28)) == nil)
+    #expect(isClose(intake.measuredExpenditure(weights: weekly(4), today: day(28)), 2770))
+    #expect(intake.measuredExpenditure(weights: weights([(0, 70), (14, 73)]), today: day(14)) == nil)
+}
+
+@Test func unlikelyExpenditureIsNotShown() {
+    // Up 3 kg in 14 days on 1600 kcal: 1600 - 3 / 14 x 7700 = -50.
+    let bloated = weights((0...14).map { ($0, 70 + 3 * Double($0) / 14) })
+    #expect(meals((0..<14).map { ($0, 1600) }).measuredExpenditure(weights: bloated, today: day(14)) == nil)
+    // 7 kg typed for 70: 14127.5 kcal a day.
+    let typo = weights((0...13).map { ($0, 70) } + [(14, 7)])
+    #expect(meals((0..<14).map { ($0, 2000) }).measuredExpenditure(weights: typo, today: day(14)) == nil)
 }

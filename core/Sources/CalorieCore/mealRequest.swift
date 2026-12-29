@@ -59,13 +59,16 @@ public struct MealRequest: Sendable, Equatable {
         self.shareEaten = shareEaten
     }
 
+    /// `knownGrams` when it can be a real weight. Text fields let "nan" and "1e19" through.
+    var scaleGrams: Double? { knownGrams.flatMap { $0 > 0 && $0 < 100_000 ? $0 : nil } }
+
     var contextText: String {
         var lines: [String] = []
         if !place.isEmpty { lines.append("Place or brand: \(place)") }
         if !note.isEmpty { lines.append("User's note: \(note)") }
         if let vessel { lines.append("Served in: \(vessel.title)") }
         if !dimensions.isEmpty { lines.append("Sizes the user gave: \(dimensions)") }
-        if let knownGrams { lines.append("The food alone weighs \(Int(knownGrams.rounded())) g on a scale. Item grams must add up to this.") }
+        if let scaleGrams { lines.append("The food alone weighs \(Int(scaleGrams.rounded())) g on a scale. Item grams must add up to this.") }
         return lines.isEmpty ? "The user gave no extra details." : lines.joined(separator: "\n")
     }
 }

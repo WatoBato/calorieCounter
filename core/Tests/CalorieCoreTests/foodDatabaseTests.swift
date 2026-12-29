@@ -254,9 +254,140 @@ private func order(_ query: String, _ names: [String]) -> [String] {
     #expect(times[times.count / 2] < .milliseconds(20))
 }
 
+/// USDA rows picked by reading the table: what a person means by the plain word.
+@Test(arguments: [
+    ("zucchini", "Squash, summer, zucchini"), ("pizza", "Pizza, cheese"), ("pizza slice", "Pizza, cheese"), ("2 slices of pizza", "Pizza, cheese"),
+    ("salad", "Lettuce, salad"), ("cake", "Cake or cupcake, NFS"), ("birthday cake", "Cake or cupcake, NFS"), ("peas", "Peas, green"),
+    ("toast", "Bread, white, toasted"), ("meatballs", "Meatballs, NS"), ("parmesan", "Cheese, parmesan"), ("spaghetti", "Pasta, cooked"),
+    ("flour", "Wheat flour, white"), ("chocolate", "Candies, milk chocolate"), ("cocoa", "Hot chocolate / cocoa"), ("bun", "Roll, white, hamburger bun"),
+    ("veal", "Veal, chop"), ("vegetables", "Vegetables, mixed"),
+])
+func aPlainWordFindsThePlainFood(query: String, start: String) {
+    #expect(FoodDatabase.bundled.search(query).first?.name.hasPrefix(start) == true)
+}
+
+/// The plain meaning gives way when more words follow.
+@Test(arguments: [
+    ("pizza sauce", "Sauce, pizza"), ("french toast", "French toast"), ("zucchini bread", "Bread, zucchini"), ("hot chocolate", "Hot chocolate"),
+    ("veggie burger", "Veggie burger"), ("chicken parmesan", "Restaurant, Italian, chicken parmesan"),
+])
+func aPlainWordKeepsItsDishes(query: String, start: String) {
+    #expect(FoodDatabase.bundled.search(query).first?.name.hasPrefix(start) == true)
+}
+
+@Test func cookedPeasAreNearTheTop() {
+    #expect(FoodDatabase.bundled.search("peas", limit: 5).contains { $0.name.hasPrefix("Green peas") && $0.name.contains("cooked") })
+}
+
+@Test(arguments: ["shepherd's pie", "McDonald's french fries", "Wendy's chicken nuggets", "Reese's peanut butter cups"])
+func curlyQuotesMatchStraightOnes(query: String) {
+    let curly = query.replacingOccurrences(of: "'", with: "\u{2019}")
+    #expect(FoodDatabase.bundled.search(curly) == FoodDatabase.bundled.search(query))
+    #expect(FoodDatabase.bundled.search("\u{201C}\(curly)\u{201D}").first == FoodDatabase.bundled.search(query).first)
+}
+
+@Test(arguments: [
+    ("taco without cheese", "taco", ["taco, cheese", ", cheese"]), ("coffee without sugar", "coffee", ["with sugar"]),
+    ("coffee no sugar", "coffee", ["with sugar"]), ("coffee with no sugar", "coffee", ["with sugar"]),
+    ("salad without dressing", "salad", ["salad dressing"]), ("burger without cheese", "hamburger", ["with cheese"]),
+    ("burger no cheese or bacon", "hamburger", ["with cheese", "with bacon"]), ("pasta without sauce", "pasta", ["with sauce", "cream sauce"]),
+    ("toast no peanut butter", "bread", ["peanut"]),
+])
+func deniedWordsAreNotInTheHits(query: String, food: String, bans: [String]) {
+    let names = FoodDatabase.bundled.search(query, limit: 5).map { $0.name.lowercased() }
+    #expect(names.first?.contains(food) == true)
+    #expect(!names.contains { name in bans.contains(where: name.contains) }, "\(names)")
+}
+
+@Test func denyingEndsWhereTheNextFoodStarts() {
+    #expect(FoodDatabase.bundled.search("no sugar ice cream").first?.name == "Ice cream, NFS")
+    #expect(FoodDatabase.bundled.search("no sugar added ice cream").first?.name == "Ice cream, NFS")
+    #expect(FoodDatabase.bundled.search("rice, cooked without salt, white").first?.name.hasPrefix("Rice, white") == true)
+    #expect(order("stew without beans with carrots", ["Stew, beans", "Stew, carrots"]).first == "Stew, carrots")
+}
+
+@Test(arguments: [
+    ("turkey sandwiches", "turkey sandwich"), ("ham sandwiches", "ham sandwich"), ("cookies", "cookie"), ("apple pies", "apple pie"),
+    ("fruit smoothies", "fruit smoothie"), ("squashes", "squash"), ("knishes", "knish"), ("relishes", "relish"), ("veggies", "veggie"),
+    ("radishes", "radish"), ("peaches", "peach"), ("quiches", "quiche"), ("cherries", "cherry"), ("lunch boxes", "lunch box"),
+])
+func pluralsFindTheSameFood(plural: String, singular: String) {
+    #expect(FoodDatabase.bundled.search(plural).first == FoodDatabase.bundled.search(singular).first)
+}
+
+@Test func pluralsFindSomething() {
+    for word in ["squashes", "knishes", "relishes", "veggies"] { #expect(!FoodDatabase.bundled.search(word).isEmpty) }
+    #expect(FoodDatabase.bundled.search("turkey sandwiches").first?.name.hasPrefix("Turkey sandwich") == true)
+    #expect(FoodDatabase.bundled.search("cookies").first?.name == "Cookie, NFS")
+}
+
+@Test(arguments: [
+    ("2 eggs", "eggs"), ("2 pancakes", "pancakes"), ("12 oz steak", "steak"), ("100g chicken breast", "chicken breast"),
+    ("chicken breast 200 g", "chicken breast"), ("1/2 avocado", "avocado"), ("1 1/2 cups rice", "rice"), ("2.5 bagels", "bagels"),
+])
+func countsAreNotFoodWords(query: String, food: String) {
+    #expect(FoodDatabase.bundled.search(query) == FoodDatabase.bundled.search(food))
+}
+
+@Test func numbersThatNameTheFoodStay() {
+    #expect(FoodDatabase.bundled.search("2% milk").first?.name == "Milk, reduced fat (2%)")
+    #expect(FoodDatabase.bundled.search("80/20 ground beef").first?.name.contains("80% lean meat / 20% fat") == true)
+    #expect(FoodDatabase.bundled.search("93/7 ground turkey").first?.name.contains("93% lean, 7% fat") == true)
+}
+
+@Test func aMissingWordLowersTheScore() throws {
+    let database = FoodDatabase(foods: [food(1, "Hummus"), food(2, "Oil, cold pressed")])
+    #expect(try #require(database.rankedSearch("hummus").first).score == 1)
+    #expect(try #require(database.rankedSearch("large hummus").first).score == 1)
+    let partial = try #require(database.rankedSearch("zzqqxx hummus").first)
+    #expect(partial.food.id == 1 && partial.score < 0.6)
+    // Only "cold" is known, and it names no food.
+    #expect(database.search("cold zzqqxx").isEmpty)
+}
+
+@Test(arguments: [
+    ("cold brew", "Coffee"), ("dr pepper", "Soft drink, pepper type"), ("butter chicken", "Chicken curry"), ("penne vodka", "Pasta with sauce"),
+    ("apple crisp", "Crisp, apple"), ("peach crisp", "Crisp, peach"), ("crisps", "Potato chips"), ("salted crisps", "Potato chips"),
+])
+func namesUsdaWordsAnotherWay(query: String, start: String) {
+    #expect(FoodDatabase.bundled.search(query).first?.name.hasPrefix(start) == true)
+}
+
+@Test func crispLettuceIsLettuce() {
+    #expect(FoodDatabase.bundled.search("crisp lettuce").first?.name.hasPrefix("Lettuce") == true)
+}
+
+@Test func oneFrenchFryIsStillAFry() {
+    #expect(FoodDatabase.bundled.search("french fry") == FoodDatabase.bundled.search("french fries"))
+}
+
+/// Values read from the USDA files.
+@Test func bundledFoodsKeepWhatUsdaMeasured() throws {
+    func food(_ id: Int) throws -> Food { try #require(FoodDatabase.bundled.food(id: id)) }
+    #expect(try food(2_644_285).per100.fiber == 6.69) // canned black beans, by the newer fiber method
+    #expect(try food(2_346_401).per100.fiber == nil) // raw russet potato, where that method counts starch
+    #expect(try food(2_727_569).per100.carbs == 0) // raw chicken breast, -0.428 by difference
+    #expect(try food(2_758_989).per100.sugar == 10.7) // peanut butter, all of it sucrose
+    #expect(try food(2_346_411).portionName == "1.0 reference serving")
+    #expect(!FoodDatabase.bundled.foods.contains { $0.per100.carbs < 0 || $0.portionName?.contains("RACC") == true })
+}
+
 @Test func addingKeepsUnknownApartFromZero() {
     let known = Nutrients(kcal: 10, protein: 1, carbs: 1, fat: 0, fiber: 2)
     let unknown = Nutrients(kcal: 5, protein: 0, carbs: 1, fat: 0)
+    for sum in [known + unknown, unknown + known, known + unknown + known] {
+        #expect(sum.partial == [.fiber])
+    }
     #expect((known + unknown).fiber == 2)
     #expect((unknown + unknown).fiber == nil)
+    #expect((unknown + unknown).partial.isEmpty)
+    #expect((known + known).partial.isEmpty)
+    #expect((known + unknown).scaled(by: 2).partial == [.fiber])
+    #expect((known + unknown).scaled(by: 2).fiber == 4)
+}
+
+@Test func zeroStartsASumWithoutTouchingIt() {
+    let known = Nutrients(kcal: 10, protein: 1, carbs: 1, fat: 0, fiber: 2)
+    #expect([known].reduce(.zero, +) == known)
+    #expect(known + .zero == known)
 }

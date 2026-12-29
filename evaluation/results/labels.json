@@ -1,0 +1,594 @@
+[
+ {
+  "barcode": "0898999000503",
+  "product": "Coconut water 1 l",
+  "truth": {
+   "servingSize": "8 fl oz (240 ml)",
+   "basisQuantity": 240,
+   "basisUnit": "ml",
+   "kcal": 45,
+   "proteinG": 0,
+   "carbsG": 11,
+   "fatG": 0,
+   "sugarG": 11,
+   "saturatedFatG": 0,
+   "sodiumMg": 75
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 11,
+   "fat": 0,
+   "fiber": 0,
+   "kcal": 45,
+   "protein": 0,
+   "saturatedFat": 0,
+   "servingAmount": 240,
+   "servingText": "8 FL OZ (240 mL)",
+   "sodiumMg": 75,
+   "sugar": 11,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "0013764027053",
+  "product": "21 Whole Grains and Seeds bread",
+  "truth": {
+   "servingSize": "1 slice (45 g)",
+   "basisQuantity": 45,
+   "basisUnit": "g",
+   "kcal": 110,
+   "proteinG": 6,
+   "carbsG": 22,
+   "fatG": 1.5,
+   "sugarG": 4,
+   "saturatedFatG": 0,
+   "sodiumMg": 170
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 22,
+   "fat": 1.5,
+   "fiber": 4,
+   "kcal": 110,
+   "protein": 6,
+   "saturatedFat": 0,
+   "servingAmount": 45,
+   "servingText": "1 Slice (45g/1.6oz)",
+   "sodiumMg": 170,
+   "sugar": 4,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "0811620022118",
+  "product": "High protein milk shake 11.5 fl oz",
+  "truth": {
+   "servingSize": "1 bottle (340 ml)",
+   "basisQuantity": 340,
+   "basisUnit": "ml",
+   "kcal": 150,
+   "proteinG": 30,
+   "carbsG": 4,
+   "fatG": 2.5,
+   "sugarG": 2,
+   "saturatedFatG": 1.5,
+   "sodiumMg": 230
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 4,
+   "fat": 2.5,
+   "fiber": 1,
+   "kcal": 150,
+   "protein": 30,
+   "saturatedFat": 1.5,
+   "servingAmount": 340,
+   "servingText": "1 Bottle (340mL)",
+   "sodiumMg": 230,
+   "sugar": 2,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "0096619194261",
+  "product": "Ancient Grains Probiotic Granola",
+  "truth": {
+   "servingSize": "3/4 cup (55 g)",
+   "basisQuantity": 55,
+   "basisUnit": "g",
+   "kcal": 250,
+   "proteinG": 5,
+   "carbsG": 39,
+   "fatG": 9,
+   "sugarG": 9,
+   "saturatedFatG": 1.5,
+   "sodiumMg": 135
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 39,
+   "fat": 9,
+   "fiber": 6,
+   "kcal": 250,
+   "protein": 5,
+   "saturatedFat": 1.5,
+   "servingAmount": 55,
+   "servingText": "3/4 cup cereal (55g)",
+   "sodiumMg": 135,
+   "sugar": 9,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "0072250037129",
+  "product": "100% Whole Wheat Bread",
+  "truth": {
+   "servingSize": "1 slice (26 g)",
+   "basisQuantity": 26,
+   "basisUnit": "g",
+   "kcal": 60,
+   "proteinG": 3,
+   "carbsG": 13,
+   "fatG": 0.5,
+   "sugarG": 1,
+   "saturatedFatG": 0,
+   "sodiumMg": 140,
+   "lessThan": [
+    "sugarG"
+   ]
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 13,
+   "fat": 0.5,
+   "fiber": 2,
+   "kcal": 60,
+   "protein": 3,
+   "saturatedFat": 0,
+   "servingAmount": 26,
+   "servingText": "1 Slice (26g/0.9oz)",
+   "sodiumMg": 140,
+   "sugar": 1,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "0894700010137",
+  "product": "Greek Yogurt Nonfat Plain 32 oz",
+  "truth": {
+   "servingSize": "3/4 cup (170 g)",
+   "basisQuantity": 170,
+   "basisUnit": "g",
+   "kcal": 90,
+   "proteinG": 16,
+   "carbsG": 6,
+   "fatG": 0,
+   "sugarG": 6,
+   "saturatedFatG": 0,
+   "sodiumMg": 65
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 6,
+   "fat": 0,
+   "fiber": 0,
+   "kcal": 90,
+   "protein": 16,
+   "saturatedFat": 0,
+   "servingAmount": 170,
+   "servingText": "3/4 cup (170g)",
+   "sodiumMg": 65,
+   "sugar": 6,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "0051500255162",
+  "product": "Creamy Peanut Butter 16 oz",
+  "truth": {
+   "servingSize": "(33 g), rest out of frame",
+   "basisQuantity": 33,
+   "basisUnit": "g",
+   "kcal": 190,
+   "proteinG": 7,
+   "carbsG": 8,
+   "fatG": 16,
+   "sugarG": 3,
+   "saturatedFatG": 3.5,
+   "sodiumMg": 140
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 8,
+   "fat": 16,
+   "fiber": 2,
+   "kcal": 190,
+   "protein": 7,
+   "saturatedFat": 3.5,
+   "sodiumMg": 140,
+   "sugar": 3,
+   "unsure": [
+    "servingAmount"
+   ]
+  }
+ },
+ {
+  "barcode": "0689544083016",
+  "product": "Total 0% yogurt 32 oz",
+  "truth": {
+   "servingSize": "3/4 cup (170 g)",
+   "basisQuantity": 170,
+   "basisUnit": "g",
+   "kcal": 90,
+   "proteinG": 18,
+   "carbsG": 5,
+   "fatG": 0,
+   "sugarG": 5,
+   "saturatedFatG": 0,
+   "sodiumMg": 65
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 5,
+   "fat": 0,
+   "fiber": 0,
+   "kcal": 90,
+   "protein": 18,
+   "saturatedFat": 0,
+   "servingAmount": 170,
+   "servingText": "3/4 cup (170g)",
+   "sodiumMg": 65,
+   "sugar": 5,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "3760049798609",
+  "product": "Rye and seed sliced bread 500 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 297,
+   "proteinG": 12,
+   "carbsG": 37,
+   "fatG": 9.6,
+   "sugarG": 4.2,
+   "saturatedFatG": 1.0,
+   "saltG": 0.96
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 37,
+   "fat": 9.6,
+   "fiber": 7.2,
+   "kcal": 297,
+   "protein": 12,
+   "saturatedFat": 1,
+   "servingAmount": 35.7,
+   "servingText": "1 tranche (env. 35,7 g)",
+   "sodiumMg": 384,
+   "sugar": 4.2,
+   "unsure": [
+    "fat"
+   ]
+  }
+ },
+ {
+  "barcode": "3329770077003",
+  "product": "Skyr nature 0% 850 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 57,
+   "proteinG": 9.5,
+   "carbsG": 3.6,
+   "fatG": 0.5,
+   "sugarG": 3.6,
+   "saturatedFatG": 0.1,
+   "saltG": 0.14,
+   "lessThan": [
+    "fatG",
+    "saturatedFatG"
+   ]
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 3.6,
+   "fat": 0.5,
+   "kcal": 57,
+   "protein": 9.5,
+   "saturatedFat": 0.1,
+   "sodiumMg": 56,
+   "sugar": 3.6,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "3168930163480",
+  "product": "Gazpacho 1 l",
+  "truth": {
+   "servingSize": "100 ml",
+   "basisQuantity": 100,
+   "basisUnit": "ml",
+   "kcal": 40,
+   "proteinG": 0.9,
+   "carbsG": 3.5,
+   "fatG": 2.2,
+   "sugarG": 3.3,
+   "saturatedFatG": 0.4,
+   "saltG": 0.62
+  },
+  "reading": {
+   "basis": "per100ml",
+   "carbs": 3.5,
+   "fat": 2.2,
+   "fiber": 1.2,
+   "kcal": 40,
+   "protein": 0.9,
+   "saturatedFat": 0.4,
+   "servingAmount": 200,
+   "servingText": "200 ml",
+   "sodiumMg": 248,
+   "sugar": 3.3,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "4056489366461",
+  "product": "Extra dark chocolate 85% 100 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 588,
+   "proteinG": 10.5,
+   "carbsG": 21.2,
+   "fatG": 48.1,
+   "sugarG": 12.8,
+   "saturatedFatG": 29.0,
+   "saltG": 0.02
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 21.2,
+   "fat": 48.1,
+   "kcal": 588,
+   "protein": 10.5,
+   "saturatedFat": 29,
+   "sodiumMg": 8,
+   "sugar": 12.8,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "4014400400007",
+  "product": "Toffifee 125 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 521,
+   "proteinG": 6.0,
+   "carbsG": 58.9,
+   "fatG": 29.0,
+   "sugarG": 48.8,
+   "saturatedFatG": 12.7,
+   "saltG": 0.27
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 58.9,
+   "fat": 29,
+   "kcal": 521,
+   "protein": 6,
+   "saturatedFat": 12.7,
+   "sodiumMg": 108,
+   "sugar": 48.8,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "8052575090230",
+  "product": "Nocciolata 250 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 544,
+   "proteinG": 8.1,
+   "carbsG": 54,
+   "fatG": 32,
+   "sugarG": 51,
+   "saturatedFatG": 5.7,
+   "saltG": 0.12
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 54,
+   "fat": 32,
+   "fiber": 3.6,
+   "kcal": 544,
+   "protein": 8.1,
+   "saturatedFat": 5.7,
+   "sodiumMg": 48,
+   "sugar": 51,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "8076809513753",
+  "product": "Pesto alla Genovese 190 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 492,
+   "proteinG": 4.7,
+   "carbsG": 11,
+   "fatG": 47,
+   "sugarG": 5.0,
+   "saturatedFatG": 5.3,
+   "saltG": 3.2
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 11,
+   "fat": 47,
+   "fiber": 3,
+   "kcal": 492,
+   "protein": 4.7,
+   "saturatedFat": 5.3,
+   "sodiumMg": 1280,
+   "sugar": 5,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "8445290133403",
+  "product": "Nesquik 300 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 386,
+   "proteinG": 5.1,
+   "carbsG": 78.9,
+   "fatG": 3.6,
+   "sugarG": 75.1,
+   "saturatedFatG": 1.6,
+   "saltG": 0.41
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 78.9,
+   "fat": 3.6,
+   "fiber": 7.7,
+   "kcal": 386,
+   "protein": 5.1,
+   "saturatedFat": 1.6,
+   "sodiumMg": 164,
+   "sugar": 75.1,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "8436547770137",
+  "product": "Goat kefir 500 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 74,
+   "proteinG": 3.9,
+   "carbsG": 5.1,
+   "fatG": 4.2,
+   "sugarG": 2.3,
+   "saturatedFatG": 2.9,
+   "saltG": 0.08
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 5.1,
+   "fat": 4.2,
+   "kcal": 74,
+   "protein": 3.9,
+   "saturatedFat": 2.9,
+   "sodiumMg": 32,
+   "sugar": 2.3,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "4902494008004",
+  "product": "Ramune soda 200 ml",
+  "truth": {
+   "servingSize": "100 ml",
+   "basisQuantity": 100,
+   "basisUnit": "ml",
+   "kcal": 35,
+   "proteinG": 0,
+   "carbsG": 8.7,
+   "fatG": 0,
+   "sugarG": null,
+   "saturatedFatG": null,
+   "saltG": 0
+  },
+  "reading": {
+   "basis": "per100ml",
+   "carbs": 8.7,
+   "fat": 0,
+   "kcal": 35,
+   "protein": 0,
+   "sodiumMg": 0,
+   "unsure": []
+  }
+ },
+ {
+  "barcode": "4902201183031",
+  "product": "KitKat dark matcha 10 pieces",
+  "truth": {
+   "servingSize": "1 piece (11.3 g)",
+   "basisQuantity": 11.3,
+   "basisUnit": "g",
+   "kcal": 61,
+   "proteinG": 0.5,
+   "carbsG": 7.0,
+   "fatG": 3.5,
+   "sugarG": 4.8,
+   "saturatedFatG": 2.2,
+   "saltGRange": [
+    0.01,
+    0.05
+   ]
+  },
+  "reading": {
+   "basis": "serving",
+   "carbs": 7,
+   "fat": 3.5,
+   "kcal": 61,
+   "protein": 0.5,
+   "saturatedFat": 2.2,
+   "servingAmount": 11.3,
+   "servingText": "1枚(標準11.3g)当たり",
+   "sugar": 4.8,
+   "unsure": [
+    "fiber",
+    "sodiumMg"
+   ]
+  }
+ },
+ {
+  "barcode": "8720182556738",
+  "product": "Dijon mustard 360 g",
+  "truth": {
+   "servingSize": "100 g",
+   "basisQuantity": 100,
+   "basisUnit": "g",
+   "kcal": 144,
+   "proteinG": 7.6,
+   "carbsG": 2.6,
+   "fatG": 10,
+   "sugarG": 2.0,
+   "saturatedFatG": 0.7,
+   "saltG": 4.9
+  },
+  "reading": {
+   "basis": "per100g",
+   "carbs": 2.6,
+   "fat": 10,
+   "fiber": 3.8,
+   "kcal": 144,
+   "protein": 7.6,
+   "saturatedFat": 0.7,
+   "servingAmount": 10,
+   "servingText": "portion de 10 g",
+   "sodiumMg": 1960,
+   "sugar": 2,
+   "unsure": [
+    "sugar"
+   ]
+  }
+ }
+]

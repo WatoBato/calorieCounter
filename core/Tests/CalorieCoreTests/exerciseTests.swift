@@ -33,7 +33,7 @@ private struct FailingClient: ModelClient {
 
 // Minutes for one mile, then the Compendium's code and MET for that pace.
 @Test(arguments: [
-    (40.0, "17151", 2.3), (20.0, "12026", 3.3), (12.0, "12030", 8.5), (10.0, "12050", 9.3), (9.0, "12060", 10.5),
+    (40.0, "17151", 2.3), (22.5, "12026", 3.3), (20.0, "17190", 3.8), (16.0, "17200", 4.8), (12.0, "12030", 8.5), (10.0, "12050", 9.3), (9.0, "12060", 10.5),
     (8.5, "12070", 11.0), (8.0, "12080", 11.8), (7.5, "12090", 12.0), (7.0, "12100", 12.5), (6.5, "12110", 13.0),
     (6.0, "12115", 14.8), (5.0, "12132", 18.5), (3.0, "12135", 23.0),
 ])
@@ -41,6 +41,16 @@ func paceFindsItsBand(minutes: Double, code: String, met: Double) {
     let level = Exercise.runLevel(meters: mile, minutes: minutes)
     #expect(level.code == code)
     #expect(level.met == met)
+}
+
+@Test func slowRunsBurnNoLessThanAWalk() {
+    // 5 km in 48 min is 3.9 mph, 4.8 MET: 3.8 x 3.5 x 70 / 200 x 48 = 223.44, as for the brisk walk.
+    let run = Exercise(date: noon, runMeters: 5000, minutes: 48, weightKg: 70)
+    let walk = Exercise(date: noon, activity: .walking, effort: .high, minutes: 48, weightKg: 70)
+    #expect(abs(run.kcal - 223.44) < 0.001)
+    #expect(run.kcal == walk.kcal)
+    let mets = (10...150).map { Exercise.runLevel(meters: mile * Double($0) / 10, minutes: 60).met }
+    #expect(zip(mets, mets.dropFirst()).allSatisfy { $0 <= $1 })
 }
 
 @Test func emptyRunBurnsNothing() {
@@ -103,15 +113,17 @@ func badAnswersThrow(json: String) async {
     #expect(schema["additionalProperties"] as? Bool == false)
 }
 
-@Test func waterAddsUpByLocalDay() throws {
+@Test func waterAddsUpByTheDayItWasDrunk() throws {
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
     // Noon UTC is 4 am in Los Angeles, so 5 hours before is the day before.
-    let drinks = [
-        Water(date: noon, ml: 500), Water(date: noon.addingTimeInterval(3600), ml: 250),
-        Water(date: noon.addingTimeInterval(-5 * 3600), ml: 1000),
+    var drinks = [
+        Water(date: noon, ml: 500, calendar: calendar), Water(date: noon.addingTimeInterval(3600), ml: 250, calendar: calendar),
+        Water(date: noon.addingTimeInterval(-5 * 3600), ml: 1000, calendar: calendar),
     ]
-    let total = Water.totalMl(drinks, on: noon, calendar: calendar)
+    // Saved days stay put, even when read back in Tokyo.
+    drinks = try JSONDecoder().decode([Water].self, from: JSONEncoder().encode(drinks))
+    let total = Water.totalMl(drinks, on: StreakTracker.Day(noon, calendar: calendar))
     #expect(total == 750)
     #expect(Water.goalShare(totalMl: total, goalMl: 2000) == 0.375)
     #expect(Water.goalShare(totalMl: total, goalMl: 500) == 1.5)
@@ -121,7 +133,7 @@ func badAnswersThrow(json: String) async {
 @Test func ouncesConvert() {
     // A US gallon is 128 fl oz, or 3785.411784 ml.
     #expect(abs(Water.ml(flOz: 128) - 3785.411784) < 1e-6)
-    #expect(abs(Water(date: noon, ml: 3785.411784).flOz - 128) < 1e-9)
+    #expect(abs(Water(date: noon, ml: 3785.411784, calendar: Calendar(identifier: .gregorian)).flOz - 128) < 1e-9)
 }
 
 @Test(arguments: [(Water.Preset.cup, 8.0), (.glass, 12.0), (.bottle, 17.0), (.largeBottle, 25.0)])

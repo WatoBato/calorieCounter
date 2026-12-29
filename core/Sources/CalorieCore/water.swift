@@ -3,12 +3,15 @@ import Foundation
 /// One drink of water.
 public struct Water: Codable, Equatable, Identifiable, Sendable {
     public let id: UUID
-    public var date: Date
+    public let date: Date
+    /// The day where the user was, so later travel cannot move it.
+    public let day: StreakTracker.Day
     public var ml: Double
 
-    public init(id: UUID = UUID(), date: Date, ml: Double) {
+    public init(id: UUID = UUID(), date: Date, ml: Double, calendar: Calendar) {
         self.id = id
         self.date = date
+        day = StreakTracker.Day(date, calendar: calendar)
         self.ml = ml
     }
 
@@ -44,8 +47,8 @@ public struct Water: Codable, Equatable, Identifiable, Sendable {
         }
     }
 
-    public static func totalMl(_ drinks: [Water], on day: Date, calendar: Calendar) -> Double {
-        drinks.filter { calendar.isDate($0.date, inSameDayAs: day) }.reduce(0) { $0 + $1.ml }
+    public static func totalMl(_ drinks: [Water], on day: StreakTracker.Day) -> Double {
+        drinks.filter { $0.day == day }.reduce(0) { $0 + $1.ml }
     }
 
     /// 1 means the goal is met; it can go past 1.

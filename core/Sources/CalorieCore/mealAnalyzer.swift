@@ -7,7 +7,7 @@ import Foundation
 /// 3. Ask the model what the foods are and how much there is of each.
 /// 4. Match each food to a USDA row. The model picks from a short list; code drops a pick whose
 ///    figures are far off. Where nothing fits, the model's own figures stand in.
-/// Code does all the sums.
+/// Code does all the sums. Only step 3 has to work: when another fails, the answer goes on without it.
 public struct MealAnalyzer: Sendable {
     public var client: any ModelClient
     public var database: FoodDatabase
@@ -32,21 +32,74 @@ public struct MealAnalyzer: Sendable {
     }
 
     public func analyze(_ request: MealRequest) async throws -> MealAnalysis {
-        async let research = research(request)
-        async let sizes = measuresFirst && !request.photos.isEmpty ? measure(request) : nil
-        return try await estimate(request, research: research, sizes: sizes, extraText: "")
+        async let research = attempt { try await self.research(request) }
+        async let sizes = measuresFirst && !request.photos.isEmpty ? attempt { try await measure(request) } : nil
+        let answer = try await estimate(request, research: research, sizes: sizes, extraText: "")
+        var analysis = try await meal(from: answer, request: request, research: research, sizes: sizes)
+        if let scaleGrams = request.scaleGrams { analysis.items = MealAnalyzer.fit(analysis.items, toGrams: scaleGrams) }
+        return analysis
+    }
+
+    /// Runs a step the answer can do without. Nil when it fails; still throws when the user cancels.
+    private func attempt<Answer: Sendable>(_ step: @Sendable () async throws -> Answer?) async throws -> Answer? {
+        do { return try await step() } catch {
+            try Task.checkCancellation()
+            if error is CancellationError { throw error }
+            return nil
+        }
     }
 
     /// Applies the user's correction ("it was turkey, not beef", "half the rice") to an earlier answer.
+    /// Servings and share eaten stay as set on `analysis`.
     public func refine(_ analysis: MealAnalysis, request: MealRequest, correction: String) async throws -> MealAnalysis {
         let earlier = analysis.items.map { item in
-            "- \(item.name): \(Int(item.grams.rounded())) g, \(Int(item.per100.kcal.rounded())) kcal per 100 g"
+            "- \(MealAnalyzer.oneLine(item.name)): \(MealAnalyzer.whole(item.grams)) g, \(MealAnalyzer.whole(item.per100.kcal)) kcal per 100 g"
         }.joined(separator: "\n")
         let extraText = "\(Prompts.refineNote)\nEarlier answer, \(analysis.title):\n\(earlier)\nThe user says: \(correction)"
-        var refined = try await estimate(request, research: analysis.research, sizes: analysis.sizes, extraText: extraText)
+        let answer = try await estimate(request, research: analysis.research, sizes: analysis.sizes, extraText: extraText)
+        guard !answer.items.isEmpty || analysis.items.isEmpty else { throw ModelError.badAnswer("The correction came back with no food.") }
+        var refined = try await meal(from: answer, request: request, research: analysis.research, sizes: analysis.sizes)
+        refined.items = MealAnalyzer.keep(analysis.items, in: refined.items, answers: answer.items, correction: correction)
         refined.servings = analysis.servings
+        refined.shareEaten = analysis.shareEaten
+        // The user's words outrank the scale. Without a number in them, a small gap is only rounding.
+        if let scaleGrams = request.scaleGrams, !correction.contains(where: \.isNumber),
+           abs(refined.items.reduce(0) { $0 + $1.grams } - scaleGrams) <= 0.05 * scaleGrams {
+            refined.items = MealAnalyzer.fit(refined.items, toGrams: scaleGrams)
+        }
         return refined
     }
+
+    /// Items that keep their name keep their id. They also keep figures from a barcode, the user or a
+    /// published page, unless the user named the item and the model changed its calories.
+    private static func keep(
+        _ earlier: [MealItem], in items: [MealItem], answers: [EstimateAnswer.Item], correction: String
+    ) -> [MealItem] {
+        var earlier = earlier
+        let correction = correction.lowercased()
+        return zip(items, answers).map { item, answer in
+            guard let index = earlier.firstIndex(where: { $0.name.lowercased() == item.name.lowercased() }) else { return item }
+            let old = earlier.remove(at: index)
+            var kept = item
+            kept.id = old.id
+            switch (old.source, item.source) {
+            case (.usda, _), (.modelEstimate, _), (.published, .published): return kept
+            case (.barcode, _), (.user, _), (.published, _): break
+            }
+            let isNamed = old.name.lowercased().split { !$0.isLetter }.contains { $0.count > 2 && correction.contains($0) }
+            if !isNamed || whole(answer.per100.kcal) == whole(old.per100.kcal) {
+                kept.per100 = old.per100
+                kept.source = old.source
+            }
+            return kept
+        }
+    }
+
+    /// A whole number as text. `Int` would crash on NaN or a huge value.
+    private static func whole(_ value: Double) -> String { String(format: "%.0f", value.rounded()) }
+
+    /// Keeps outside text on its own line, so it can't pose as another part of the prompt.
+    private static func oneLine(_ text: String) -> String { text.split(whereSeparator: \.isNewline).joined(separator: " ") }
 
     /// Looks the place up. Returns nil when the user named none, or when look-ups are off.
     public func research(_ request: MealRequest) async throws -> Research? {
@@ -58,7 +111,7 @@ public struct MealAnalyzer: Sendable {
             schemaJson: Prompts.researchSchema, allowsWeb: true, effort: effort))
         do {
             var found = try JSONDecoder().decode(Research.self, from: reply.json)
-            found.facts.removeAll { URL(string: $0.url)?.scheme?.hasPrefix("http") != true }
+            found.facts.removeAll { !["http", "https"].contains(URL(string: $0.url)?.scheme?.lowercased()) }
             return found
         } catch { throw ModelError.badAnswer("research: \(error)") }
     }
@@ -77,41 +130,49 @@ public struct MealAnalyzer: Sendable {
     private func measure(_ request: MealRequest) async throws -> MeasuredScene? {
         let reply = try await client.answer(ModelRequest(
             system: Prompts.measure, userText: request.contextText, photos: request.photos, schemaJson: Prompts.measureSchema, effort: effort))
-        guard let scene = try? JSONDecoder().decode(MeasuredScene.self, from: reply.json), !scene.foods.isEmpty else { return nil }
+        guard let scene = try? JSONDecoder().decode(MeasuredScene.self, from: reply.json), !scene.foods.isEmpty,
+              scene.foods.allSatisfy({ $0.volumeMl < 100_000 })
+        else { return nil }
         return scene
     }
 
     private func text(for scene: MeasuredScene) -> String {
         func short(_ value: Double) -> String { String(format: "%.1f", value) }
         let foods = scene.foods.map { food in
-            "- \(food.name): \(short(food.lengthCm)) x \(short(food.widthCm)) cm, \(short(food.heightCm)) cm high, about \(Int(food.volumeMl.rounded())) ml of food"
+            "- \(food.name): \(short(food.lengthCm)) x \(short(food.widthCm)) cm, \(short(food.heightCm)) cm high, about \(MealAnalyzer.whole(food.volumeMl)) ml of food"
         }.joined(separator: "\n")
         let vessel = scene.vesselWidthCm.map { "The vessel is about \(short($0)) cm wide. " } ?? ""
         return "Sizes measured from the photo in an earlier step (take these as the scale; correct one only if the photo plainly shows it is wrong). \(vessel)\n\(foods)"
     }
 
-    private func estimate(_ request: MealRequest, research: Research?, sizes: MeasuredScene?, extraText: String) async throws -> MealAnalysis {
+    private func estimate(_ request: MealRequest, research: Research?, sizes: MeasuredScene?, extraText: String) async throws -> EstimateAnswer {
         var text = request.contextText
         if let research {
-            text += "\n\nResearch on the place\(research.isConfirmed ? "" : " (not confirmed)"): \(research.summary)\n"
-            text += research.facts.map { "- \($0.text) [\($0.url)]" }.joined(separator: "\n")
+            text += "\n\nResearch on the place\(research.isConfirmed ? "" : " (not confirmed)"): \(MealAnalyzer.oneLine(research.summary))\n"
+            text += research.facts.map { "- \(MealAnalyzer.oneLine($0.text)) [\($0.url)]" }.joined(separator: "\n")
         }
         if let sizes { text += "\n\n\(self.text(for: sizes))" }
         if !extraText.isEmpty { text += "\n\n\(extraText)" }
         let reply = try await client.answer(ModelRequest(
             system: Prompts.estimate, userText: text, photos: request.photos, schemaJson: Prompts.estimateSchema, effort: effort))
-        let answer: EstimateAnswer
-        do { answer = try JSONDecoder().decode(EstimateAnswer.self, from: reply.json) } catch {
-            throw ModelError.badAnswer("estimate: \(error)")
-        }
-        let answerItems = answer.items.filter { $0.grams > 0 }
-        let rows = matchesFoodTable ? try await pickRows(answerItems) : answerItems.map { _ in nil }
-        var items = zip(answerItems, rows).map { item(from: $0, row: $1, research: research) }
-        if let knownGrams = request.knownGrams, knownGrams > 0 { items = MealAnalyzer.fit(items, toGrams: knownGrams) }
+        do {
+            var answer = try JSONDecoder().decode(EstimateAnswer.self, from: reply.json)
+            answer.items.removeAll { !($0.grams > 0) }
+            return answer
+        } catch { throw ModelError.badAnswer("estimate: \(error)") }
+    }
+
+    private func meal(
+        from answer: EstimateAnswer, request: MealRequest, research: Research?, sizes: MeasuredScene?
+    ) async throws -> MealAnalysis {
+        let rows = matchesFoodTable ? try await attempt { try await pickRows(answer.items) } : nil
+        let items = answer.items.enumerated().map { item(from: $1, row: rows?[$0], research: research) }
+        // Some replies give a percent: 70 for 0.7.
+        func share(_ value: Double) -> Double { min(1, max(0, value > 2 ? value / 100 : value)) }
         return MealAnalysis(
             title: answer.title, items: items, shareEaten: min(1, max(0, request.shareEaten)),
-            confidence: min(1, max(0, answer.confidence)), question: answer.question, research: research, sizes: sizes,
-            kind: HealthScore.Kind(rawValue: answer.kind) ?? .food, plantShare: min(1, max(0, answer.plantShare)))
+            confidence: share(answer.confidence), question: answer.question, research: research, sizes: sizes,
+            kind: HealthScore.Kind(rawValue: answer.kind) ?? .food, plantShare: share(answer.plantShare))
     }
 
     /// Scales item weights so that they add up to the weight from the user's scale.
@@ -164,25 +225,32 @@ public struct MealAnalyzer: Sendable {
             source = .usda(id: row.id, name: row.name)
         }
         return MealItem(
-            name: answer.name, grams: grams, gramsLow: min(grams, max(0, answer.gramsLow)), gramsHigh: max(grams, answer.gramsHigh),
-            per100: per100, source: source, isHidden: answer.isHidden, reason: answer.reason)
+            name: answer.name, grams: grams, gramsLow: min(grams, max(0, answer.gramsLow)),
+            gramsHigh: max(grams, min(answer.gramsHigh, 10_000)), per100: per100, source: source, isHidden: answer.isHidden, reason: answer.reason)
     }
 
-    /// Takes published figures only when their url is one the research step read.
+    /// Takes published figures only from a page the research step read about the right place, and only
+    /// when they fit the model's own. Half or double means another amount: a whole tray, or 100 g.
     private func publishedPer100(
         _ answer: EstimateAnswer.Item, grams: Double, research: Research?, own: Nutrients
     ) -> (values: Nutrients, source: NutritionSource)? {
+        func page(_ url: String) -> String { url.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "/ ")) }
         guard let kcal = answer.publishedKcal, let url = answer.publishedUrl, kcal >= 0, kcal / grams <= 9.2,
-              research?.facts.contains(where: { $0.url == url }) == true
+              let research, research.isConfirmed, let fact = research.facts.first(where: { page($0.url) == page(url) })
         else { return nil }
-        var values = own
-        let ownScale = own.kcal > 0 ? (kcal * 100 / grams) / own.kcal : 1
-        values = values.scaled(by: ownScale)
-        values.kcal = kcal * 100 / grams
-        if let protein = answer.publishedProtein { values.protein = protein * 100 / grams }
-        if let carbs = answer.publishedCarbs { values.carbs = carbs * 100 / grams }
-        if let fat = answer.publishedFat { values.fat = fat * 100 / grams }
-        return (values, .published(url: url))
+        let kcalPer100 = kcal * 100 / grams
+        let ownScale = own.kcal > 0 ? kcalPer100 / own.kcal : 1
+        // For black coffee and the like, a big ratio is still a small gap.
+        guard (ownScale > 0.5 && ownScale < 2) || abs(kcalPer100 - own.kcal) <= 25 else { return nil }
+        var values = own.scaled(by: ownScale)
+        values.kcal = kcalPer100
+        func replace(_ value: inout Double, with published: Double?) {
+            if let published, (0...100).contains(published * 100 / grams) { value = published * 100 / grams }
+        }
+        replace(&values.protein, with: answer.publishedProtein)
+        replace(&values.carbs, with: answer.publishedCarbs)
+        replace(&values.fat, with: answer.publishedFat)
+        return (values.limitedPer100, .published(url: fact.url))
     }
 
     /// 0 for the same make-up; above 1 means too far apart to be the same food.
@@ -191,6 +259,16 @@ public struct MealAnalyzer: Sendable {
         let macroGap = (4 * abs(row.protein - own.protein) + 4 * abs(row.carbs - own.carbs) + 9 * abs(row.fat - own.fat))
             / max(60, 0.7 * own.kcal)
         return max(energyGap, macroGap)
+    }
+}
+
+private extension Nutrients {
+    /// Holds each amount to what fits in 100 g. Pure salt has 38,758 mg of sodium.
+    var limitedPer100: Nutrients {
+        func limit(_ value: Double, to top: Double = 100) -> Double { min(top, max(0, value)) }
+        return Nutrients(
+            kcal: kcal, protein: limit(protein), carbs: limit(carbs), fat: limit(fat), fiber: fiber.map { limit($0) },
+            sugar: sugar.map { limit($0) }, saturatedFat: saturatedFat.map { limit($0) }, sodium: sodium.map { limit($0, to: 38_758) })
     }
 }
 
@@ -205,8 +283,8 @@ struct EstimateAnswer: Decodable {
 
         var nutrients: Nutrients {
             Nutrients(
-                kcal: min(902, max(0, kcal)), protein: min(100, max(0, protein)), carbs: min(100, max(0, carbs)),
-                fat: min(100, max(0, fat)), fiber: max(0, fiber), sugar: max(0, sugar), saturatedFat: max(0, saturatedFat), sodium: max(0, sodium))
+                kcal: min(902, max(0, kcal)), protein: protein, carbs: carbs, fat: fat, fiber: fiber, sugar: sugar,
+                saturatedFat: saturatedFat, sodium: sodium).limitedPer100
         }
     }
 

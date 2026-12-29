@@ -49,8 +49,10 @@ private func tracker(_ logged: Set<Day>, on date: String) -> StreakTracker {
     #expect(!once.hasFreezeThisMonth)
 
     let twice = tracker(days("2026-06-01", "2026-06-02", "2026-06-04", "2026-06-06"), on: "2026-06-06")
-    #expect(twice.current == 1)
+    // The later gap gets the freeze: 4 and 6 June. The longest streak is still 1, 2 and 4 June.
+    #expect(twice.current == 2)
     #expect(twice.longest == 3)
+    #expect(twice.frozenDays == days("2026-06-05"))
 
     let nextMonth = tracker(days("2026-06-28", "2026-06-30", "2026-07-02"), on: "2026-07-02")
     #expect(nextMonth.current == 3)
@@ -82,6 +84,37 @@ private func tracker(_ logged: Set<Day>, on date: String) -> StreakTracker {
     let full = tracker(gap.union(days("2026-06-07", "2026-06-08")), on: "2026-06-10")
     #expect(full.current == 6)
     #expect(full.hasFreezeThisMonth)
+}
+
+@Test func backfillingAnOldDayKeepsTheStreak() {
+    let june = { (range: ClosedRange<Int>) in Set(range.map { day("2026-06-01").adding($0 - 1) }) }
+    let before = tracker(june(5...28), on: "2026-06-30")
+    #expect(before.current == 24 && before.longest == 24)
+    // 3 and 5 to 28 June make 25 with the 4th frozen, but today's streak needs the freeze on the 29th.
+    let after = tracker(june(5...28).union(june(3...3)), on: "2026-06-30")
+    #expect(after.current == 24 && after.longest == 25)
+    #expect(after.frozenDays == days("2026-06-29"))
+
+    let gap = june(5...24).union(june(26...29))
+    #expect(tracker(gap, on: "2026-06-29").current == 24)
+    let filled = tracker(gap.union(june(3...3)), on: "2026-06-29")
+    #expect(filled.current == 24 && filled.longest == 24)
+}
+
+@Test func loggingOneMoreDayNeverLowersAStreak() {
+    // Every set of days from 26 June to 5 July, seen on 5 July, with each missing day added in turn.
+    let first = day("2026-06-26")
+    let streaks = (0..<1024).map { bits in
+        tracker(Set((0..<10).filter { bits >> $0 & 1 == 1 }.map(first.adding)), on: "2026-07-05")
+    }
+    let losses = (0..<1024).flatMap { bits in
+        (0..<10).filter { bits >> $0 & 1 == 0 }.filter {
+            let (old, new) = (streaks[bits], streaks[bits | 1 << $0])
+            return new.current < old.current || new.longest < old.longest
+        }
+    }
+    #expect(losses.isEmpty)
+    #expect(streaks.allSatisfy { $0.current <= $0.longest })
 }
 
 @Test func futureDaysDoNotCount() {

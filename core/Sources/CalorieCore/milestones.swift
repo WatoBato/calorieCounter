@@ -43,9 +43,10 @@ public struct MilestoneFacts: Equatable, Sendable {
 }
 
 public enum Milestones {
-    /// Within 10% of the goal either way, so eating far too little never counts.
-    public static func isOnTarget(kcal: Double, goal: Double) -> Bool {
-        goal > 0 && abs(kcal - goal) * 10 <= goal
+    /// Within 10% of the goal either way, and not below the plan's safe minimum.
+    public static func isOnTarget(_ budget: DayBudget) -> Bool {
+        let (kcal, goal) = (budget.calories.eaten, budget.calories.goal)
+        return goal > 0 && abs(kcal - goal) * 10 <= goal && !budget.isBelowMinimum
     }
 
     public static func all(for facts: MilestoneFacts) -> [Milestone] {
@@ -59,7 +60,7 @@ public enum Milestones {
         let meals = [(1, "Opening Crumb"), (5, "Handful"), (50, "Stocked Pantry"), (500, "Grand Banquet")]
             .map { counted("meals\($0)", $1, $0 == 1 ? "Log your first meal." : "Log \($0) meals.", facts.mealsLogged, of: $0) }
         let onTarget = [(7, "Level Spoon"), (30, "Good Measure")]
-            .map { counted("onTarget\($0)", $1, "Finish \($0) days within 10% of your calorie goal.", facts.daysOnTarget, of: $0) }
+            .map { counted("onTarget\($0)", $1, "Finish \($0) days within 10% of your calorie goal and not under your safe minimum.", facts.daysOnTarget, of: $0) }
         return streaks + meals + [
             counted("threeMeals", "Three Squares", "Log three meals in one day.", facts.mostMealsInADay, of: 3),
             counted("waterGoal", "Full Jug", "Meet your water goal for a day.", facts.daysWaterGoalMet, of: 1),

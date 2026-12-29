@@ -151,3 +151,39 @@ func euSaltRounds(sodium: Double, text: String) throws {
     let rows = NutritionLabel.eu(Nutrients(kcal: 60, protein: 1, carbs: 6, fat: 2, fiber: 1), grams: 0).rows
     #expect(rows.dropFirst(2).allSatisfy { !$0.isKnown })
 }
+
+/// 200 g of beans with no fiber figure, then 20 g of lettuce at 1.3 g fiber and 0 mg cholesterol per 100 g.
+@Test func aPartlyKnownSumIsAFloorNotATotal() throws {
+    let beans = Nutrients(kcal: 180, protein: 12, carbs: 40, fat: 1, sodium: 400)
+    let lettuce = Nutrients(kcal: 3, protein: 0.3, carbs: 0.6, fat: 0, fiber: 0.26, cholesterol: 0, sodium: 5.6, potassium: 39)
+    let meal = beans + lettuce
+    // 0.26 g rounds to 0 and "at least 0g" says nothing.
+    for name in ["Dietary Fiber", "Cholesterol"] {
+        let row = try usRow(name, meal)
+        #expect(!row.isKnown && row.amountText == nil && row.percentDailyValue == nil)
+    }
+    let potassium = try usRow("Potassium", meal)
+    #expect(potassium.amountText == "at least 40mg")
+    #expect(potassium.amount == 39)
+    #expect(potassium.isKnown && potassium.percentDailyValue == nil)
+    #expect(try usRow("Sodium", meal).amountText == "410mg")
+    #expect(try usRow("Sodium", meal).percentDailyValue == 18)
+    #expect(try usRow("Dietary Fiber", meal, .exact).amountText == "at least 0.26g")
+}
+
+@Test func aPartlyKnownSumNeverSaysAtLeastLessThan() throws {
+    let unknown = Nutrients(kcal: 100, protein: 1, carbs: 20, fat: 0)
+    let some = Nutrients(kcal: 10, protein: 0, carbs: 2, fat: 0, fiber: 0.7, cholesterol: 3)
+    #expect(try !usRow("Dietary Fiber", unknown + some).isKnown)
+    #expect(try !usRow("Cholesterol", unknown + some).isKnown)
+}
+
+@Test func euTableShowsAFloorToo() throws {
+    // 100 g in all: 460 mg of known sodium is 1.15 g salt. Fibre is partly known, so it stays in the carbohydrate.
+    let meal = Nutrients(kcal: 100, protein: 1, carbs: 20, fat: 0)
+        + Nutrients(kcal: 50, protein: 1, carbs: 10, fat: 0, fiber: 3, sugar: 0, sodium: 460)
+    #expect(try euText("Salt", meal) == "at least 1.2 g")
+    #expect(try euText("Fibre", meal) == "at least 3 g")
+    #expect(try euText("Carbohydrate, with any fibre", meal) == "30 g")
+    #expect(try euText("of which sugars", meal) == nil)
+}

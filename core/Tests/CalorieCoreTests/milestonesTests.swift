@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import CalorieCore
 
@@ -30,14 +31,29 @@ private func progress(_ id: String, _ facts: MilestoneFacts) -> Double? {
     #expect(progress("onTarget30", MilestoneFacts(daysOnTarget: 6)) == 0.2)
 }
 
-@Test func onTargetIsTenPercentEitherWay() {
-    #expect(Milestones.isOnTarget(kcal: 2000, goal: 2000))
-    #expect(Milestones.isOnTarget(kcal: 1800, goal: 2000))
-    #expect(Milestones.isOnTarget(kcal: 2200, goal: 2000))
-    #expect(!Milestones.isOnTarget(kcal: 1799, goal: 2000))
-    #expect(!Milestones.isOnTarget(kcal: 2201, goal: 2000))
-    #expect(!Milestones.isOnTarget(kcal: 600, goal: 2000))
-    #expect(!Milestones.isOnTarget(kcal: 0, goal: 0))
+private func isOnTarget(kcal: Double, goal: Int, minimum: Int) throws -> Bool {
+    let profile = Profile(
+        sex: .female, birthDate: StreakTracker.Day(number: 0), heightCm: 165, weightKg: 65, workouts: .zeroToTwo, goal: .maintain,
+        targetWeightKg: 65, paceKgPerWeek: 0.5)
+    var plan = try GoalPlanner.plan(for: profile, on: Date(timeIntervalSince1970: 1_780_000_000), calendar: Calendar(identifier: .gregorian))
+    plan.kcal = goal
+    plan.minimumKcal = minimum
+    let log = DayLog(foods: [Nutrients(kcal: kcal, protein: 0, carbs: 0, fat: 0)])
+    return Milestones.isOnTarget(DayBudget(plan: plan, today: log, yesterday: nil, addsBurned: false, rollsOver: false))
+}
+
+@Test(arguments: [(2000.0, true), (1800, true), (2200, true), (1799, false), (2201, false), (600, false)])
+func onTargetIsTenPercentEitherWay(kcal: Double, isOnTarget wanted: Bool) throws {
+    #expect(try isOnTarget(kcal: kcal, goal: 2000, minimum: 1200) == wanted)
+}
+
+@Test func onTargetIsNeverBelowTheSafeMinimum() throws {
+    #expect(try !isOnTarget(kcal: 1080, goal: 1200, minimum: 1200))
+    #expect(try !isOnTarget(kcal: 1199, goal: 1200, minimum: 1200))
+    #expect(try isOnTarget(kcal: 1200, goal: 1200, minimum: 1200))
+    #expect(try isOnTarget(kcal: 1320, goal: 1200, minimum: 1200))
+    #expect(try !isOnTarget(kcal: 1448, goal: 1608, minimum: 1569))
+    #expect(try !isOnTarget(kcal: 0, goal: 0, minimum: 0))
 }
 
 @Test func weightGoalWorksBothWays() {

@@ -1,0 +1,4898 @@
+[
+ {
+  "id": "delicaCroquetteHijiki",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 376,
+  "referenceRange": [
+   250,
+   490
+  ],
+  "analysis": {
+   "confidence": 0.5,
+   "items": [
+    {
+     "grams": 115,
+     "gramsHigh": 150,
+     "gramsLow": 85,
+     "id": "48A5B468-FFB8-4A85-A1AB-E37D010072FF",
+     "isHidden": false,
+     "name": "Potato croquette, panko breaded, fried",
+     "per100": {
+      "calcium": 13,
+      "carbs": 24.4,
+      "cholesterol": 0,
+      "fat": 15.5,
+      "fiber": 2.3,
+      "iron": 0.47,
+      "kcal": 237,
+      "potassium": 243,
+      "protein": 1.9,
+      "saturatedFat": 2.32,
+      "sodium": 421,
+      "sugar": 0.28,
+      "vitaminD": 0
+     },
+     "reason": "One deli patty about 9 x 7 x 2 cm, dense mashed potato; frying oil included in values",
+     "source": {
+      "usda": {
+       "id": 2709516,
+       "name": "Potato tots, frozen, fried"
+      }
+     }
+    },
+    {
+     "grams": 16,
+     "gramsHigh": 30,
+     "gramsLow": 6,
+     "id": "81254FAA-9434-449C-870B-FC64595BC5C9",
+     "isHidden": true,
+     "name": "Tonkatsu sauce",
+     "per100": {
+      "calcium": 33,
+      "carbs": 40.8,
+      "cholesterol": 0,
+      "fat": 0.63,
+      "fiber": 0.9,
+      "iron": 0.64,
+      "kcal": 172,
+      "potassium": 232,
+      "protein": 0.82,
+      "saturatedFat": 0.045,
+      "sodium": 1030,
+      "sugar": 33.2,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Served with the croquette per menu; about 1 tablespoon",
+     "source": {
+      "usda": {
+       "id": 174523,
+       "name": "Sauce, barbecue"
+      }
+     }
+    },
+    {
+     "grams": 120,
+     "gramsHigh": 200,
+     "gramsLow": 75,
+     "id": "EBE0CC93-6B0B-46BA-87E4-1C0F4BB588F8",
+     "isHidden": false,
+     "name": "Hijiki and soybean salad with edamame and fried tofu",
+     "per100": {
+      "calcium": 126,
+      "carbs": 7.71,
+      "cholesterol": 2,
+      "fat": 3.06,
+      "fiber": 0.7,
+      "iron": 2.21,
+      "kcal": 63,
+      "potassium": 161,
+      "protein": 3.41,
+      "saturatedFat": 0.816,
+      "sodium": 382,
+      "sugar": 0.57,
+      "vitaminD": 0
+     },
+     "reason": "One deli scoop, about 3/4 cup of moist seaweed and beans; dressing included in values",
+     "source": {
+      "usda": {
+       "id": 2709990,
+       "name": "Seaweed, cooked, fat added"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.6,
+   "question": "How big was the hijiki salad scoop: a small bento-style side (about 1/2 cup) or a full 1/2 lb container?",
+   "research": {
+    "facts": [
+     {
+      "text": "The Potato Croquette is fried Russet and Yukon Gold potato with sautéed onions, breaded in house panko made with Acme Bakery pain de mie, and is vegetarian.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The Potato Croquette is served with tonkatsu sauce and costs $3.50, with no weight or nutrition listed.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The Hijiki and Soybean Salad contains hijiki seaweed, dried soybeans, edamame, konnyaku, daikon, mixed greens, fried tofu and wolfberries, cooked in soy sauce, and is vegan.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The Hijiki and Soybean Salad is sold as 1/2 lb for $9.00 or 1 lb for $18.00, with no nutrition or scoop size listed.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "A 2015 reviewer described the potato croquette as a fried mashed potato and onion patty served with tonkatsu sauce, and \"a nice sized snack\".",
+      "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html"
+     },
+     {
+      "text": "The same 2015 review says the composed salads are sold by the pound or as part of a bento box.",
+      "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Delica (Ferry Building, San Francisco) lists both items on its own menu. I found no published nutrition and no croquette weight. Potato croquette: Russet and Yukon Gold potato with sautéed onions, breaded in house panko made from pain de mie, fried, served with tonkatsu sauce; one reviewer called it a mashed potato and onion patty and \"a nice sized snack\". Hijiki and Soybean Salad (vegan): hijiki seaweed, dried soybeans, edamame, konnyaku, daikon, mixed greens, fried tofu and wolfberries, cooked in soy sauce. The salad is sold by weight, 1/2 lb (about 227 g) or 1 lb. The weight of a \"scoop\" is not stated; a 2015 review says salads also come in bento boxes, so the scoop may be smaller than 1/2 lb."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Potato croquette with hijiki soybean salad"
+  }
+ },
+ {
+  "id": "delicaSalmonChowder",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 434,
+  "referenceRange": [
+   250,
+   490
+  ],
+  "analysis": {
+   "confidence": 0.45,
+   "items": [
+    {
+     "grams": 75,
+     "gramsHigh": 110,
+     "gramsLow": 45,
+     "id": "008C0F4F-92DA-4973-8C41-CE62249ACCD7",
+     "isHidden": false,
+     "name": "Baked sockeye salmon",
+     "per100": {
+      "calcium": 11,
+      "carbs": 0,
+      "cholesterol": 61,
+      "fat": 5.57,
+      "fiber": 0,
+      "iron": 0.52,
+      "kcal": 156,
+      "potassium": 436,
+      "protein": 26.5,
+      "saturatedFat": 0.969,
+      "sodium": 92,
+      "sugar": 0,
+      "transFat": 0.023,
+      "vitaminD": 16.7
+     },
+     "reason": "Nice chunks, about 15% of a 480 g bowl",
+     "source": {
+      "usda": {
+       "id": 173692,
+       "name": "Fish, salmon, sockeye, cooked, dry heat"
+      }
+     }
+    },
+    {
+     "grams": 100,
+     "gramsHigh": 145,
+     "gramsLow": 65,
+     "id": "44CD634F-8608-447C-A8FB-6A2699763546",
+     "isHidden": false,
+     "name": "Russet potatoes",
+     "per100": {
+      "calcium": 8,
+      "carbs": 20,
+      "cholesterol": 0,
+      "fat": 0.1,
+      "fiber": 1.8,
+      "iron": 0.31,
+      "kcal": 86,
+      "potassium": 328,
+      "protein": 1.71,
+      "saturatedFat": 0.026,
+      "sodium": 5,
+      "sugar": 0.89,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Chunks, about 2/3 cup cooked",
+     "source": {
+      "usda": {
+       "id": 170440,
+       "name": "Potatoes, boiled, cooked without skin, flesh, without salt"
+      }
+     }
+    },
+    {
+     "grams": 35,
+     "gramsHigh": 55,
+     "gramsLow": 18,
+     "id": "D1FB0FB6-5CF4-41D9-A1C3-860ABCEFBA80",
+     "isHidden": false,
+     "name": "Carrots",
+     "per100": {
+      "calcium": 30,
+      "carbs": 8.22,
+      "cholesterol": 0,
+      "fat": 0.18,
+      "fiber": 3,
+      "iron": 0.34,
+      "kcal": 35,
+      "potassium": 235,
+      "protein": 0.76,
+      "saturatedFat": 0.03,
+      "sodium": 58,
+      "sugar": 3.45,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 1/4 cup diced, cooked",
+     "source": {
+      "usda": {
+       "id": 170394,
+       "name": "Carrots, cooked, boiled, drained, without salt"
+      }
+     }
+    },
+    {
+     "grams": 35,
+     "gramsHigh": 55,
+     "gramsLow": 18,
+     "id": "FC066B1A-4B3B-4BAB-94F3-0001AE90E3AE",
+     "isHidden": false,
+     "name": "Yellow onion",
+     "per100": {
+      "calcium": 22,
+      "carbs": 10.2,
+      "cholesterol": 0,
+      "fat": 0.19,
+      "fiber": 1.4,
+      "iron": 0.24,
+      "kcal": 44,
+      "potassium": 166,
+      "protein": 1.36,
+      "saturatedFat": 0.031,
+      "sodium": 3,
+      "sugar": 4.73,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Soft diced onion, about 3 tbsp",
+     "source": {
+      "usda": {
+       "id": 170001,
+       "name": "Onions, cooked, boiled, drained, without salt"
+      }
+     }
+    },
+    {
+     "grams": 185,
+     "gramsHigh": 270,
+     "gramsLow": 125,
+     "id": "7E5848E8-8CF9-496B-BE8E-238DFAFB872F",
+     "isHidden": false,
+     "name": "Chicken broth",
+     "per100": {
+      "calcium": 4,
+      "carbs": 0.44,
+      "cholesterol": 2,
+      "fat": 0.21,
+      "fiber": 0,
+      "iron": 0.07,
+      "kcal": 6,
+      "potassium": 18,
+      "protein": 0.64,
+      "saturatedFat": 0.013,
+      "sodium": 371,
+      "sugar": 0.43,
+      "vitaminD": 0
+     },
+     "reason": "Thin broth, about 3/4 cup plus, density near 1",
+     "source": {
+      "usda": {
+       "id": 174536,
+       "name": "Soup, chicken broth, ready-to-serve"
+      }
+     }
+    },
+    {
+     "grams": 48,
+     "gramsHigh": 85,
+     "gramsLow": 25,
+     "id": "930F1934-E68D-4236-9B04-45724D452DBF",
+     "isHidden": false,
+     "name": "Heavy cream",
+     "per100": {
+      "calcium": 66,
+      "carbs": 2.84,
+      "cholesterol": 113,
+      "fat": 36.1,
+      "fiber": 0,
+      "iron": 0.1,
+      "kcal": 340,
+      "potassium": 95,
+      "protein": 2.84,
+      "saturatedFat": 23,
+      "sodium": 27,
+      "sugar": 2.92,
+      "transFat": 1.24,
+      "vitaminD": 1.6
+     },
+     "reason": "On the menu, amount unstated; about 3 tbsp, a fifth of the liquid",
+     "source": {
+      "usda": {
+       "id": 170859,
+       "name": "Cream, fluid, heavy whipping"
+      }
+     }
+    },
+    {
+     "grams": 4,
+     "gramsHigh": 9,
+     "gramsLow": 0,
+     "id": "959D3FE6-26BC-4C4F-96D3-C026CBE8D163",
+     "isHidden": true,
+     "name": "Cooking oil or butter",
+     "per100": {
+      "calcium": 24,
+      "carbs": 0.06,
+      "cholesterol": 215,
+      "fat": 81.1,
+      "fiber": 0,
+      "iron": 0.02,
+      "kcal": 717,
+      "potassium": 24,
+      "protein": 0.85,
+      "saturatedFat": 51.4,
+      "sodium": 643,
+      "sugar": 0.06,
+      "transFat": 3.28,
+      "vitaminD": 0
+     },
+     "reason": "About 1 tsp for the onions; a review called the broth oily",
+     "source": {
+      "usda": {
+       "id": 173410,
+       "name": "Butter, salted"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.35,
+   "question": "About how big was the bowl (12, 16 or 24 oz), and did you finish it?",
+   "research": {
+    "facts": [
+     {
+      "text": "Delica's own menu lists Salmon Chowder made with baked wild sockeye salmon from Copper River, yellow onion, russet potatoes and organic carrots in house-made chicken broth and heavy cream, garnished with minced parsley.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The Salmon Chowder is sold as a cup for $8.00 or a bowl for $9.50, with no ounce sizes given.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The menu page gives no calorie or other nutrition information for its soups.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "A 2015 blog review of the Ferry Building shop described nice chunks of salmon and potato in a \"kinda watery/oily\" broth.",
+      "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html"
+     },
+     {
+      "text": "The same 2015 review said soups come in cup or bowl sizes and that even the cup is quite large, without giving a volume.",
+      "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Delica, the Japanese deli in San Francisco's Ferry Building, lists Salmon Chowder on its own menu in cup ($8.00) and bowl ($9.50) sizes; the user had the bowl. It is baked wild sockeye salmon, yellow onion, russet potatoes and organic carrots in house-made chicken broth and heavy cream, garnished with parsley. No nutrition or ounce sizes were found, so bowl volume must be estimated. The amount of cream is not stated. A 2015 blog review described nice chunks of salmon and potato in a somewhat watery, oily broth, and said even the cup is quite large. That suggests a thinner chowder, but the recipe may have changed since. The menu does not mention flour or bread."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Salmon chowder, bowl (Delica)"
+  }
+ },
+ {
+  "id": "delicaOriginalBento",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 527,
+  "referenceRange": [
+   400,
+   720
+  ],
+  "analysis": {
+   "confidence": 0.5,
+   "items": [
+    {
+     "grams": 75,
+     "gramsHigh": 115,
+     "gramsLow": 45,
+     "id": "10E482DB-E082-4DC6-A1E9-A88CFECED3F8",
+     "isHidden": false,
+     "name": "Chicken dumpling (chicken, tofu, water chestnut, shiitake)",
+     "per100": {
+      "carbs": 8,
+      "fat": 10,
+      "fiber": 0.8,
+      "kcal": 175,
+      "protein": 13,
+      "saturatedFat": 2.5,
+      "sodium": 420,
+      "sugar": 1.5
+     },
+     "reason": "One large or two small dumplings, dense ground chicken and tofu, about 75 g",
+     "source": {
+      "modelEstimate": {}
+     }
+    },
+    {
+     "grams": 18,
+     "gramsHigh": 30,
+     "gramsLow": 8,
+     "id": "7F37BAD9-0895-4F87-8684-13B7EF60B751",
+     "isHidden": false,
+     "name": "Sweet chili sauce",
+     "per100": {
+      "calcium": 10,
+      "carbs": 38.2,
+      "cholesterol": 0,
+      "fat": 0.02,
+      "fiber": 0.1,
+      "iron": 0.21,
+      "kcal": 154,
+      "potassium": 99,
+      "protein": 0.27,
+      "saturatedFat": 0,
+      "sodium": 539,
+      "sugar": 18.8,
+      "vitaminD": 0
+     },
+     "reason": "About 1 tablespoon over the dumpling",
+     "source": {
+      "usda": {
+       "id": 2710296,
+       "name": "Sweet and sour sauce"
+      }
+     }
+    },
+    {
+     "grams": 84,
+     "gramsHigh": 115,
+     "gramsLow": 60,
+     "id": "A3EC6993-187C-41F7-AC38-1ABE5160E0DB",
+     "isHidden": false,
+     "name": "Avocado roll, 3 pieces",
+     "per100": {
+      "calcium": 6,
+      "carbs": 17.6,
+      "cholesterol": 0,
+      "fat": 1.47,
+      "fiber": 1.4,
+      "iron": 0.18,
+      "kcal": 93,
+      "potassium": 71,
+      "protein": 1.8,
+      "saturatedFat": 0.223,
+      "sodium": 361,
+      "sugar": 1.21,
+      "vitaminD": 0
+     },
+     "reason": "3 pieces at about 28 g each, mostly sushi rice",
+     "source": {
+      "usda": {
+       "id": 2708960,
+       "name": "Sushi roll, avocado"
+      }
+     }
+    },
+    {
+     "grams": 55,
+     "gramsHigh": 80,
+     "gramsLow": 38,
+     "id": "A1547F56-F151-4A7D-A1B1-BC9533DFD663",
+     "isHidden": false,
+     "name": "Fried shrimp cake, half",
+     "per100": {
+      "calcium": 63,
+      "carbs": 5.26,
+      "cholesterol": 156,
+      "fat": 15.3,
+      "fiber": 0.3,
+      "iron": 0.65,
+      "kcal": 218,
+      "potassium": 133,
+      "protein": 13.9,
+      "saturatedFat": 2.56,
+      "sodium": 329,
+      "sugar": 0.66,
+      "vitaminD": 0.4
+     },
+     "reason": "Half of a roughly 110 g panko-fried cake, dense",
+     "source": {
+      "usda": {
+       "id": 2706565,
+       "name": "Shrimp, cake or patty"
+      }
+     }
+    },
+    {
+     "grams": 15,
+     "gramsHigh": 28,
+     "gramsLow": 5,
+     "id": "3BAC2C52-7022-4EBD-B30A-2DE5AF346814",
+     "isHidden": true,
+     "name": "Tartar sauce",
+     "per100": {
+      "calcium": 26,
+      "carbs": 13.3,
+      "cholesterol": 7,
+      "fat": 16.7,
+      "fiber": 0.5,
+      "iron": 0.25,
+      "kcal": 211,
+      "potassium": 68,
+      "protein": 1,
+      "saturatedFat": 3.33,
+      "sodium": 667,
+      "sugar": 4.25,
+      "vitaminD": 0
+     },
+     "reason": "About 1 tablespoon, normally served with the shrimp cake",
+     "source": {
+      "usda": {
+       "id": 2710173,
+       "name": "Tartar sauce"
+      }
+     }
+    },
+    {
+     "grams": 85,
+     "gramsHigh": 125,
+     "gramsLow": 55,
+     "id": "59D2CA66-231C-46C1-B6B6-776006C281DA",
+     "isHidden": false,
+     "name": "Spicy burdock salad",
+     "per100": {
+      "calcium": 43,
+      "carbs": 18.1,
+      "cholesterol": 2,
+      "fat": 2.89,
+      "fiber": 3.4,
+      "iron": 0.84,
+      "kcal": 100,
+      "potassium": 321,
+      "protein": 1.6,
+      "saturatedFat": 0.742,
+      "sodium": 135,
+      "sugar": 3.02,
+      "vitaminD": 0
+     },
+     "reason": "About 2/3 cup braised roots with light greens; dressing oil included",
+     "source": {
+      "usda": {
+       "id": 2709886,
+       "name": "Burdock, cooked"
+      }
+     }
+    },
+    {
+     "grams": 85,
+     "gramsHigh": 125,
+     "gramsLow": 55,
+     "id": "EC29344C-CF0C-490C-9B97-621A8883374E",
+     "isHidden": false,
+     "name": "Hijiki and soybean salad",
+     "per100": {
+      "calcium": 126,
+      "carbs": 7.71,
+      "cholesterol": 2,
+      "fat": 3.06,
+      "fiber": 0.7,
+      "iron": 2.21,
+      "kcal": 63,
+      "potassium": 161,
+      "protein": 3.41,
+      "saturatedFat": 0.816,
+      "sodium": 382,
+      "sugar": 0.57,
+      "vitaminD": 0
+     },
+     "reason": "About 2/3 cup moist seaweed, beans and fried tofu; cooking oil included",
+     "source": {
+      "usda": {
+       "id": 2709990,
+       "name": "Seaweed, cooked, fat added"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.45,
+   "question": "How many chicken dumplings were in the box, and did you eat everything including the tartar sauce?",
+   "research": {
+    "facts": [
+     {
+      "text": "The Original 5-Item Bento ($17.50) contains chicken dumpling with sweet chili sauce, 3 pieces of avocado roll, 1/2 shrimp cake, spicy burdock salad, and hijiki & soybean salad.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The chicken dumpling is freshly ground chicken with organic tofu, water chestnuts and shiitake mushrooms in a sweet chili sauce, topped with cilantro; sold alone it costs $3.50, with no weight or piece count listed.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The avocado roll is organic avocado wrapped in sushi rice and nori seaweed, and the bento includes 3 pieces.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The fried shrimp cake is white shrimp coated in house-made panko breadcrumbs, served with house tartar sauce; the bento includes half of one, and a whole one costs $7.00 with no weight listed.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The spicy burdock salad is braised burdock root, lotus root and konnyaku with julienned carrots, sliced white onion, celery and mizuna mix (vegan).",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The hijiki and soybean salad is hijiki seaweed with dried soybeans, edamame, konnyaku, daikon, mixed greens, fried tofu and wolfberries, cooked in soy sauce (vegan).",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "Both salads are sold separately in 1/2 lb and 1 lb sizes, but the menu does not state the smaller or larger portion used in the bento.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "Rice is listed as a component of the separate 4-Item Custom Bento (2 salads, 1 deli item and rice), not of the Original 5-Item Bento.",
+      "url": "https://www.delicasf.com/menu"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Delica (San Francisco Ferry Building) sells the \"Original 5-Item Bento\" ($17.50), a preset box. Its own menu lists: chicken dumpling with sweet chili sauce, 3 pieces avocado roll, half a fried shrimp cake, spicy burdock salad, and hijiki & soybean salad. No separate rice portion is listed; the only rice named is the sushi rice in the avocado roll. The shrimp cake is panko-coated and fried, and normally served with tartar sauce. Both salads are vegan, mostly vegetables, seaweed, soybeans and konnyaku, with some fried tofu in the hijiki. The menu page gives no nutrition, no weights for the bento portions, and no dumpling count. The dumpling's cooking method and the salads' oil content are not stated."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Delica Original 5-Item Bento"
+  }
+ },
+ {
+  "id": "delicaEggplantHalfPound",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 294,
+  "referenceRange": [
+   240,
+   480
+  ],
+  "analysis": {
+   "confidence": 0.6,
+   "items": [
+    {
+     "grams": 112,
+     "gramsHigh": 135,
+     "gramsLow": 90,
+     "id": "B16F223A-2031-4E56-89E7-A1E18CA3EABC",
+     "isHidden": false,
+     "name": "Eggplant, fried (oil listed separately)",
+     "per100": {
+      "calcium": 6,
+      "carbs": 8.73,
+      "cholesterol": 0,
+      "fat": 0.23,
+      "fiber": 2.5,
+      "iron": 0.25,
+      "kcal": 35,
+      "potassium": 123,
+      "protein": 0.83,
+      "saturatedFat": 0.044,
+      "sodium": 1,
+      "sugar": 3.2,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Main ingredient, about half of the 227 g mix",
+     "source": {
+      "usda": {
+       "id": 169229,
+       "name": "Eggplant, cooked, boiled, drained, without salt"
+      }
+     }
+    },
+    {
+     "grams": 45,
+     "gramsHigh": 62,
+     "gramsLow": 28,
+     "id": "0B73423A-051C-4F04-96AA-A46C91A48280",
+     "isHidden": false,
+     "name": "Ground chicken, cooked",
+     "per100": {
+      "calcium": 8,
+      "carbs": 0,
+      "cholesterol": 107,
+      "fat": 10.9,
+      "fiber": 0,
+      "iron": 0.93,
+      "kcal": 189,
+      "potassium": 677,
+      "protein": 23.3,
+      "saturatedFat": 3.11,
+      "sodium": 75,
+      "sugar": 0,
+      "transFat": 0.087
+     },
+     "reason": "Mixed through the salad, about a fifth of the weight",
+     "source": {
+      "usda": {
+       "id": 171117,
+       "name": "Chicken, ground, crumbles, cooked, pan-browned"
+      }
+     }
+    },
+    {
+     "grams": 28,
+     "gramsHigh": 48,
+     "gramsLow": 15,
+     "id": "66DEF4D7-AB7E-4C34-80DA-468D42A6E1B3",
+     "isHidden": false,
+     "name": "Bean thread noodles, cooked",
+     "per100": {
+      "calcium": 7,
+      "carbs": 20.7,
+      "cholesterol": 0,
+      "fat": 0.01,
+      "fiber": 0.1,
+      "iron": 0.44,
+      "kcal": 84,
+      "potassium": 2,
+      "protein": 0.04,
+      "saturatedFat": 0.004,
+      "sodium": 5,
+      "sugar": 0,
+      "vitaminD": 0
+     },
+     "reason": "Minor component, soaked and dense, about 12% of the weight",
+     "source": {
+      "usda": {
+       "id": 2708355,
+       "name": "Long rice noodles, made from mung beans, cooked"
+      }
+     }
+    },
+    {
+     "grams": 24,
+     "gramsHigh": 35,
+     "gramsLow": 15,
+     "id": "86D85A9D-DB57-48C2-8D09-D637FA129031",
+     "isHidden": false,
+     "name": "Piri Kara chili soy sauce",
+     "per100": {
+      "calcium": 25,
+      "carbs": 15.6,
+      "cholesterol": 0,
+      "fat": 0.02,
+      "fiber": 0.1,
+      "iron": 1.7,
+      "kcal": 89,
+      "potassium": 225,
+      "protein": 5.93,
+      "saturatedFat": 0,
+      "sodium": 3830,
+      "sugar": 14.1,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Sweet-spicy soy and ginger coating, about 1.5 tbsp",
+     "source": {
+      "usda": {
+       "id": 171167,
+       "name": "Sauce, teriyaki, ready-to-serve"
+      }
+     }
+    },
+    {
+     "grams": 14,
+     "gramsHigh": 23,
+     "gramsLow": 8,
+     "id": "A6D50747-6EFC-44AE-B69E-9EF4BA256F9F",
+     "isHidden": true,
+     "name": "Oil absorbed by fried eggplant",
+     "per100": {
+      "calcium": 0,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0,
+      "kcal": 884,
+      "potassium": 0,
+      "protein": 0,
+      "saturatedFat": 7.36,
+      "sodium": 0,
+      "sugar": 0,
+      "transFat": 0.395,
+      "vitaminD": 0
+     },
+     "reason": "Deep-fried eggplant holds roughly 10-15% oil by weight, about 1 tbsp",
+     "source": {
+      "usda": {
+       "id": 172336,
+       "name": "Oil, canola"
+      }
+     }
+    },
+    {
+     "grams": 4,
+     "gramsHigh": 9,
+     "gramsLow": 2,
+     "id": "C118327C-11D7-487C-A508-02AAF257265D",
+     "isHidden": false,
+     "name": "Cilantro and green onions",
+     "per100": {
+      "calcium": 72,
+      "carbs": 7.34,
+      "cholesterol": 0,
+      "fat": 0.19,
+      "fiber": 2.6,
+      "iron": 1.48,
+      "kcal": 32,
+      "potassium": 276,
+      "protein": 1.83,
+      "saturatedFat": 0.032,
+      "sodium": 16,
+      "sugar": 2.33,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Light garnish tossed through",
+     "source": {
+      "usda": {
+       "id": 170005,
+       "name": "Onions, spring or scallions (includes tops and bulb), raw"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.51,
+   "question": "Was the salad noticeably oily, and was it mostly eggplant or heavy on chicken and noodles?",
+   "research": {
+    "facts": [
+     {
+      "text": "Delica sells Eggplant Salad by weight, at $8.50 for 1/2 lb (about 227 g) and $17.00 for 1 lb (about 454 g).",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The Eggplant Salad is ground all-natural chicken mixed with deep-fried eggplant in a house Piri Kara chili sauce.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "It also contains soy sauce, ginger and bean thread noodles, and is tossed with cilantro and green onions.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The menu page gives no nutrition information for the Eggplant Salad.",
+      "url": "https://www.delicasf.com/menu"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Delica, the Japanese deli in San Francisco's Ferry Building, lists Eggplant Salad on its own menu, sold by weight; the 1/2 lb portion (about 227 g) matches the user's note. It is not a light vegetable salad: deep-fried eggplant is mixed with ground all-natural chicken in a house Piri Kara chili sauce with soy sauce, ginger and bean thread noodles, tossed with cilantro and green onions. The menu page gives no nutrition information, and no ingredient proportions or oil quantity were found. Calories must therefore be estimated from 227 g of the mixed dish, allowing for oil absorbed by the fried eggplant, plus chicken, noodles and sauce."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Delica Eggplant Salad (1/2 lb)"
+  }
+ },
+ {
+  "id": "burmaTeaLeafSalad",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 820,
+  "referenceRange": [
+   380,
+   710
+  ],
+  "analysis": {
+   "confidence": 0.45,
+   "items": [
+    {
+     "grams": 170,
+     "gramsHigh": 240,
+     "gramsLow": 110,
+     "id": "8F600DA9-C07A-4686-AAC0-8F9BD45849E5",
+     "isHidden": false,
+     "name": "Romaine lettuce, sliced",
+     "per100": {
+      "calcium": 33,
+      "carbs": 3.29,
+      "cholesterol": 0,
+      "fat": 0.3,
+      "fiber": 2.1,
+      "iron": 0.97,
+      "kcal": 17,
+      "potassium": 247,
+      "protein": 1.23,
+      "saturatedFat": 0.039,
+      "sodium": 8,
+      "sugar": 1.19,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 3.5 to 4 cups sliced at 45 g per cup",
+     "source": {
+      "usda": {
+       "id": 169247,
+       "name": "Lettuce, cos or romaine, raw"
+      }
+     }
+    },
+    {
+     "grams": 50,
+     "gramsHigh": 80,
+     "gramsLow": 30,
+     "id": "7A188391-F982-4EF1-9056-A850205BAF96",
+     "isHidden": false,
+     "name": "Tomato, diced",
+     "per100": {
+      "calcium": 10,
+      "carbs": 3.89,
+      "cholesterol": 0,
+      "fat": 0.2,
+      "fiber": 1.2,
+      "iron": 0.27,
+      "kcal": 18,
+      "potassium": 237,
+      "protein": 0.88,
+      "saturatedFat": 0.028,
+      "sodium": 5,
+      "sugar": 2.63,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Most of one Roma tomato",
+     "source": {
+      "usda": {
+       "id": 170457,
+       "name": "Tomatoes, red, ripe, raw, year round average"
+      }
+     }
+    },
+    {
+     "grams": 35,
+     "gramsHigh": 50,
+     "gramsLow": 20,
+     "id": "1BE34DF3-EF29-43E9-A687-7FAABE36D4E1",
+     "isHidden": false,
+     "name": "Fermented tea leaves, salted",
+     "per100": {
+      "carbs": 8,
+      "fat": 0.5,
+      "fiber": 5,
+      "kcal": 45,
+      "protein": 4,
+      "saturatedFat": 0.1,
+      "sodium": 1500,
+      "sugar": 0.5
+     },
+     "reason": "About 60% of the 2 oz in the cookbook batch, with dressing salt",
+     "source": {
+      "modelEstimate": {}
+     }
+    },
+    {
+     "grams": 35,
+     "gramsHigh": 55,
+     "gramsLow": 20,
+     "id": "89A75D9B-05AD-4AC8-89BA-8DAC7A229066",
+     "isHidden": true,
+     "name": "Canola oil in tea leaf dressing",
+     "per100": {
+      "calcium": 0,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0,
+      "kcal": 884,
+      "potassium": 0,
+      "protein": 0,
+      "saturatedFat": 7.36,
+      "sodium": 0,
+      "sugar": 0,
+      "transFat": 0.395,
+      "vitaminD": 0
+     },
+     "reason": "About 2.5 tbsp; the full cookbook batch uses 1/3 cup, about 73 g",
+     "source": {
+      "usda": {
+       "id": 172336,
+       "name": "Oil, canola"
+      }
+     }
+    },
+    {
+     "grams": 25,
+     "gramsHigh": 38,
+     "gramsLow": 15,
+     "id": "FBABA63D-B9BF-408D-9D98-05B6A2D622E2",
+     "isHidden": false,
+     "name": "Peanuts, roasted",
+     "per100": {
+      "calcium": 58,
+      "carbs": 21.3,
+      "cholesterol": 0,
+      "fat": 49.7,
+      "fiber": 8.4,
+      "iron": 1.58,
+      "kcal": 587,
+      "potassium": 634,
+      "protein": 24.4,
+      "saturatedFat": 7.72,
+      "sodium": 6,
+      "sugar": 4.9,
+      "transFat": 0.027,
+      "vitaminD": 0
+     },
+     "reason": "About 2.5 to 3 tbsp at 9 g per tbsp",
+     "source": {
+      "usda": {
+       "id": 173806,
+       "name": "Peanuts, all types, dry-roasted, without salt"
+      }
+     }
+    },
+    {
+     "grams": 21,
+     "gramsHigh": 34,
+     "gramsLow": 12,
+     "id": "09EB5499-4F50-4C96-A5DE-2FEEC0CF8903",
+     "isHidden": false,
+     "name": "Sunflower seeds, toasted",
+     "per100": {
+      "calcium": 70,
+      "carbs": 24.1,
+      "cholesterol": 0,
+      "fat": 49.8,
+      "fiber": 11.1,
+      "iron": 3.8,
+      "kcal": 582,
+      "potassium": 850,
+      "protein": 19.3,
+      "saturatedFat": 5.22,
+      "sodium": 3,
+      "sugar": 2.73,
+      "vitaminD": 0
+     },
+     "reason": "About 2.5 tbsp at 8 to 9 g per tbsp",
+     "source": {
+      "usda": {
+       "id": 170563,
+       "name": "Seeds, sunflower seed kernels, dry roasted, without salt"
+      }
+     }
+    },
+    {
+     "grams": 16,
+     "gramsHigh": 28,
+     "gramsLow": 6,
+     "id": "CC47DE3D-72DA-4EB5-8B39-B5C7E5A3A9A1",
+     "isHidden": false,
+     "name": "Fried yellow split peas",
+     "per100": {
+      "calcium": 123,
+      "carbs": 62.2,
+      "cholesterol": 0,
+      "fat": 14.1,
+      "fiber": 3.8,
+      "iron": 3.8,
+      "kcal": 432,
+      "potassium": 732,
+      "protein": 14.1,
+      "saturatedFat": 5.29,
+      "sodium": 300,
+      "sugar": 14.1,
+      "vitaminD": 0
+     },
+     "reason": "About 2 tbsp crunchy peas; in the cookbook recipe but not named on the menu",
+     "source": {
+      "usda": {
+       "id": 173157,
+       "name": "Snacks, peas, roasted, wasabi-flavored"
+      }
+     }
+    },
+    {
+     "grams": 14,
+     "gramsHigh": 23,
+     "gramsLow": 7,
+     "id": "A067A0EA-69DD-401C-BD5E-DD5877B5CE61",
+     "isHidden": false,
+     "name": "Fried garlic chips",
+     "per100": {
+      "carbs": 54,
+      "fat": 25,
+      "fiber": 7,
+      "kcal": 480,
+      "protein": 12,
+      "saturatedFat": 2.2,
+      "sodium": 40,
+      "sugar": 2
+     },
+     "reason": "About 2.5 tbsp of light, crisp chips",
+     "source": {
+      "modelEstimate": {}
+     }
+    },
+    {
+     "grams": 6,
+     "gramsHigh": 10,
+     "gramsLow": 3,
+     "id": "E8D13810-490E-449D-B1C3-3ACECE320FC6",
+     "isHidden": false,
+     "name": "Sesame seeds, roasted",
+     "per100": {
+      "calcium": 989,
+      "carbs": 25.7,
+      "cholesterol": 0,
+      "fat": 48,
+      "fiber": 14,
+      "iron": 14.8,
+      "kcal": 565,
+      "potassium": 475,
+      "protein": 17,
+      "saturatedFat": 6.72,
+      "sodium": 11,
+      "vitaminD": 0
+     },
+     "reason": "About 2 tsp at 3 g per tsp",
+     "source": {
+      "usda": {
+       "id": 170151,
+       "name": "Seeds, sesame seeds, whole, roasted and toasted"
+      }
+     }
+    },
+    {
+     "grams": 10,
+     "gramsHigh": 18,
+     "gramsLow": 5,
+     "id": "C6CF034A-264F-48E2-8858-A920D36FF1B1",
+     "isHidden": false,
+     "name": "Jalapeño, chopped",
+     "per100": {
+      "calcium": 12,
+      "carbs": 6.5,
+      "cholesterol": 0,
+      "fat": 0.37,
+      "fiber": 2.8,
+      "iron": 0.25,
+      "kcal": 29,
+      "potassium": 248,
+      "protein": 0.91,
+      "saturatedFat": 0.092,
+      "sodium": 3,
+      "sugar": 4.12,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Most of a small pepper, seeded",
+     "source": {
+      "usda": {
+       "id": 168576,
+       "name": "Peppers, jalapeno, raw"
+      }
+     }
+    },
+    {
+     "grams": 4,
+     "gramsHigh": 7,
+     "gramsLow": 2,
+     "id": "AB78A330-F204-458F-86A9-12E290783E13",
+     "isHidden": false,
+     "name": "Dried shrimp powder",
+     "per100": {
+      "calcium": 362,
+      "carbs": 0,
+      "cholesterol": 630,
+      "fat": 3.4,
+      "fiber": 0,
+      "iron": 5.32,
+      "kcal": 250,
+      "potassium": 200,
+      "protein": 51,
+      "saturatedFat": 0.47,
+      "sodium": 2180,
+      "sugar": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 2 tsp of light powder",
+     "source": {
+      "usda": {
+       "id": 2706366,
+       "name": "Shrimp, dried"
+      }
+     }
+    },
+    {
+     "grams": 7,
+     "gramsHigh": 12,
+     "gramsLow": 4,
+     "id": "84DB8379-56A2-41F7-8119-BCA8A00F67C9",
+     "isHidden": true,
+     "name": "Fish sauce",
+     "per100": {
+      "calcium": 43,
+      "carbs": 3.64,
+      "cholesterol": 0,
+      "fat": 0.01,
+      "fiber": 0,
+      "iron": 0.78,
+      "kcal": 35,
+      "potassium": 288,
+      "protein": 5.06,
+      "saturatedFat": 0.003,
+      "sodium": 7850,
+      "sugar": 3.64,
+      "vitaminD": 0
+     },
+     "reason": "About 1.25 tsp at 6 g per tsp",
+     "source": {
+      "usda": {
+       "id": 174531,
+       "name": "Sauce, fish, ready-to-serve"
+      }
+     }
+    },
+    {
+     "grams": 13,
+     "gramsHigh": 22,
+     "gramsLow": 7,
+     "id": "96706136-4221-448B-B213-B18E9D49C15B",
+     "isHidden": false,
+     "name": "Lemon juice",
+     "per100": {
+      "calcium": 6,
+      "carbs": 6.9,
+      "cholesterol": 0,
+      "fat": 0.24,
+      "fiber": 0.3,
+      "iron": 0.08,
+      "kcal": 22,
+      "potassium": 103,
+      "protein": 0.35,
+      "saturatedFat": 0.04,
+      "sodium": 1,
+      "sugar": 2.52,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Just under 1 tbsp from the wedges and dressing",
+     "source": {
+      "usda": {
+       "id": 167747,
+       "name": "Lemon juice, raw"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.76,
+   "question": "Did you eat the whole regular salad yourself, or share it (and if so, about what fraction was yours)?",
+   "research": {
+    "facts": [
+     {
+      "text": "The restaurant's address is 309 Clement St., San Francisco, CA 94118.",
+      "url": "https://www.burmasuperstar.com"
+     },
+     {
+      "text": "The dine-in menu lists Tea Leaf Salad at $19.50 regular and $28.50 large, with no nutrition information.",
+      "url": "https://www.burmasuperstar.com/dinein-menu"
+     },
+     {
+      "text": "The menu says a regular serves 1 to 2 people and a large serves 2 to 3 people.",
+      "url": "https://www.burmasuperstar.com/dinein-menu"
+     },
+     {
+      "text": "The menu lists fried garlic, peanuts, sunflower seeds and roasted sesame mixed with lemon juice, tomatoes, fresh greens, jalapeños, fish sauce and dried shrimp.",
+      "url": "https://www.burmasuperstar.com/dinein-menu"
+     },
+     {
+      "text": "The dressing is fermented green tea leaves blended with canola oil, lemon and salt, served over chopped romaine.",
+      "url": "https://www.7x7.com/the-secrets-of-burma-superstars-cult-classic-tea-leaf-salad-1787218226.html"
+     },
+     {
+      "text": "The Burma Superstar cookbook recipe serves 4 as part of a larger meal and uses 6 cups sliced romaine, 1/2 cup dressing, 1/4 cup peanuts, 1/4 cup sunflower seeds and 1 tablespoon sesame seeds.",
+      "url": "https://www.splendidtable.org/recipes/tea-leaf-salad-laphet-thoke"
+     },
+     {
+      "text": "The same recipe batch also has 1/4 cup fried garlic chips, 1/4 cup fried yellow split peas, 1 Roma tomato, 1 small jalapeño, 1 tablespoon shrimp powder and 2 teaspoons fish sauce.",
+      "url": "https://www.splendidtable.org/recipes/tea-leaf-salad-laphet-thoke"
+     },
+     {
+      "text": "The cookbook dressing makes about 1/2 cup from 1/3 cup canola oil and about 2 oz fermented tea leaves, plus garlic, chile flakes, citrus juice and salt.",
+      "url": "https://www.splendidtable.org/recipes/tea-leaf-salad-laphet-thoke"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Burma Superstar, 309 Clement St, San Francisco sells Tea Leaf Salad in Regular ($19.50, serves 1 to 2) and Large (serves 2 to 3). No published calories or gram weight found on its dine-in menu. It is romaine with fermented tea leaf and canola oil dressing, fried garlic, peanuts, sunflower seeds, sesame, tomato, jalapeño, lemon, fish sauce and dried shrimp. Most calories should come from oil, nuts and seeds. The restaurant's cookbook recipe serves 4 as part of a larger meal: 6 cups romaine, 1/2 cup dressing (made with 1/3 cup oil), 1/4 cup each peanuts, sunflower seeds, fried garlic and fried split peas. How the restaurant's regular compares with that batch is not stated. The note doesn't say whether the salad was shared."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Burma Superstar Tea Leaf Salad (regular)"
+  }
+ },
+ {
+  "id": "burmaSamusaSoup",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 928,
+  "referenceRange": [
+   440,
+   850
+  ],
+  "analysis": {
+   "confidence": 0.45,
+   "items": [
+    {
+     "grams": 120,
+     "gramsHigh": 180,
+     "gramsLow": 75,
+     "id": "E7F61FD9-3681-4E85-A425-AB9D24A82EAB",
+     "isHidden": false,
+     "name": "Vegetable samusas, fried, cut up",
+     "per100": {
+      "calcium": 33,
+      "carbs": 33.2,
+      "cholesterol": 14,
+      "fat": 17.5,
+      "fiber": 1.8,
+      "iron": 2.16,
+      "kcal": 310,
+      "potassium": 166,
+      "protein": 5.14,
+      "saturatedFat": 4.41,
+      "sodium": 388,
+      "sugar": 1.28,
+      "vitaminD": 0.1
+     },
+     "reason": "About 2-3 small samusas at 45-55 g each",
+     "source": {
+      "usda": {
+       "id": 2708730,
+       "name": "Samosa"
+      }
+     }
+    },
+    {
+     "grams": 65,
+     "gramsHigh": 105,
+     "gramsLow": 35,
+     "id": "9DD46D0F-FEB5-4A6D-B74C-717D13F0453E",
+     "isHidden": false,
+     "name": "Falafel, broken up",
+     "per100": {
+      "calcium": 54,
+      "carbs": 31.8,
+      "cholesterol": 0,
+      "fat": 17.8,
+      "iron": 3.42,
+      "kcal": 333,
+      "potassium": 585,
+      "protein": 13.3,
+      "saturatedFat": 2.38,
+      "sodium": 294,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 3-4 small falafels at 17-20 g each",
+     "source": {
+      "usda": {
+       "id": 172455,
+       "name": "Falafel, home-prepared"
+      }
+     }
+    },
+    {
+     "grams": 130,
+     "gramsHigh": 200,
+     "gramsLow": 75,
+     "id": "2C9945ED-8CAE-4635-9853-ABD58E95492E",
+     "isHidden": false,
+     "name": "Lentils, cooked",
+     "per100": {
+      "calcium": 19,
+      "carbs": 20.1,
+      "cholesterol": 0,
+      "fat": 0.38,
+      "fiber": 7.9,
+      "iron": 3.33,
+      "kcal": 116,
+      "potassium": 369,
+      "protein": 9.02,
+      "saturatedFat": 0.053,
+      "sodium": 2,
+      "sugar": 1.8,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 2/3 cup in the soup, dense",
+     "source": {
+      "usda": {
+       "id": 172421,
+       "name": "Lentils, mature seeds, cooked, boiled, without salt"
+      }
+     }
+    },
+    {
+     "grams": 70,
+     "gramsHigh": 110,
+     "gramsLow": 40,
+     "id": "0BCFD99F-5297-4C09-AA08-D24CD716F14C",
+     "isHidden": false,
+     "name": "Cabbage, shredded",
+     "per100": {
+      "calcium": 40,
+      "carbs": 5.8,
+      "cholesterol": 0,
+      "fat": 0.1,
+      "fiber": 2.5,
+      "iron": 0.47,
+      "kcal": 25,
+      "potassium": 170,
+      "protein": 1.28,
+      "saturatedFat": 0.034,
+      "sodium": 18,
+      "sugar": 3.2,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 1 cup shredded, mostly air",
+     "source": {
+      "usda": {
+       "id": 169975,
+       "name": "Cabbage, raw"
+      }
+     }
+    },
+    {
+     "grams": 40,
+     "gramsHigh": 70,
+     "gramsLow": 20,
+     "id": "0F08B86D-69A6-464C-9D70-5CDD2E85E443",
+     "isHidden": false,
+     "name": "Onions",
+     "per100": {
+      "calcium": 22,
+      "carbs": 10.2,
+      "cholesterol": 0,
+      "fat": 0.19,
+      "fiber": 1.4,
+      "iron": 0.24,
+      "kcal": 44,
+      "potassium": 166,
+      "protein": 1.36,
+      "saturatedFat": 0.031,
+      "sodium": 3,
+      "sugar": 4.73,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 1/4 to 1/3 cup sliced and cooked",
+     "source": {
+      "usda": {
+       "id": 170001,
+       "name": "Onions, cooked, boiled, drained, without salt"
+      }
+     }
+    },
+    {
+     "grams": 600,
+     "gramsHigh": 800,
+     "gramsLow": 400,
+     "id": "1BAD861C-F9CF-4AD7-B86C-B80EDA143F45",
+     "isHidden": false,
+     "name": "Spiced vegetable broth, lightly thickened",
+     "per100": {
+      "calcium": 3,
+      "carbs": 0.93,
+      "cholesterol": 0,
+      "fat": 0.07,
+      "fiber": 0,
+      "iron": 0.06,
+      "kcal": 5,
+      "potassium": 19,
+      "protein": 0.24,
+      "saturatedFat": 0.028,
+      "sodium": 296,
+      "sugar": 0.55,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 2.5 cups of liquid around the solids, near water density",
+     "source": {
+      "usda": {
+       "id": 171583,
+       "name": "Soup, vegetable broth, ready to serve"
+      }
+     }
+    },
+    {
+     "grams": 14,
+     "gramsHigh": 26,
+     "gramsLow": 6,
+     "id": "FB9EBB84-2EB5-40CA-8DCE-63E80874531D",
+     "isHidden": true,
+     "name": "Cooking oil in soup base",
+     "per100": {
+      "calcium": 0,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0,
+      "kcal": 884,
+      "potassium": 0,
+      "protein": 0,
+      "saturatedFat": 7.36,
+      "sodium": 0,
+      "sugar": 0,
+      "transFat": 0.395,
+      "vitaminD": 0
+     },
+     "reason": "About 1 tbsp for frying onions and spices, as in similar recipes",
+     "source": {
+      "usda": {
+       "id": 172336,
+       "name": "Oil, canola"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.27,
+   "question": "About how many samusas and falafel pieces were in the bowl?",
+   "research": {
+    "facts": [
+     {
+      "text": "The San Francisco menu listing describes the Vegetarian Samusa Soup as made with samusas, broken-up falafels, lentils, cabbage and onions.",
+      "url": "https://www.allmenus.com/ca/san-francisco/61883-burma-superstar/menu/"
+     },
+     {
+      "text": "The soup comes in Regular ($19.50 on this listing) and Large ($9 more); Regular can be shared with 1-2 people and Large with 2-3 people, with no volume or weight given.",
+      "url": "https://www.allmenus.com/ca/san-francisco/61883-burma-superstar/menu/"
+     },
+     {
+      "text": "The Oakland menu listing gives the same ingredients: samusas, broken-up falafels, lentils, cabbage and onions.",
+      "url": "https://www.allmenus.com/ca/oakland/442286-burma-superstar/menu/"
+     },
+     {
+      "text": "The menu listing for 309 Clement St, San Francisco includes the Vegetarian Samusa Soup and shows no nutrition information.",
+      "url": "https://places.singleplatform.com/burma-superstar/menu"
+     },
+     {
+      "text": "An unofficial home recipe inspired by the San Francisco restaurant's soup serves 4 and uses 4 samosas, 8 falafels, 1 cup toor dal and 4 tbsp ghee in total.",
+      "url": "https://ncjay.wordpress.com/2007/01/15/samusa-soup-recipe/"
+     },
+     {
+      "text": "The same unofficial recipe for 4 also uses 2 cups shredded cabbage, 1 onion, 2 cups mung bean sprouts and about 6 cups vegetable broth, with no nutrition figures given.",
+      "url": "https://ncjay.wordpress.com/2007/01/15/samusa-soup-recipe/"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Burma Superstar (San Francisco Bay Area) sells a Vegetarian Samusa Soup, matching the note. I found no published calories, weight or volume; its own site could not be loaded, so details come from third-party menu listings. The soup contains samusas, broken-up falafels, lentils, cabbage and onions. The San Francisco listing says Regular \"can be shared with 1-2 people\" and Large 2-3, so a whole Regular may exceed one ordinary serving. The user did not name a branch; the San Francisco and Oakland listings give the same ingredients. An unofficial home copy uses, per serving, 1 samosa, 2 falafels, 1/4 cup dry toor dal and 1 tbsp ghee; the restaurant's actual quantities and fat are unknown."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Burma Superstar vegetarian samusa soup (regular)"
+  }
+ },
+ {
+  "id": "peachesBeefPatty",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 673,
+  "referenceRange": [
+   410,
+   680
+  ],
+  "analysis": {
+   "confidence": 0.6,
+   "items": [
+    {
+     "grams": 88,
+     "gramsHigh": 112,
+     "gramsLow": 68,
+     "id": "22B7C882-2DD2-46F0-8A9B-6C790A5FBA06",
+     "isHidden": false,
+     "name": "Flaky patty pastry crust",
+     "per100": {
+      "calcium": 10,
+      "carbs": 47.5,
+      "cholesterol": 0,
+      "fat": 34.6,
+      "fiber": 1.7,
+      "iron": 2.89,
+      "kcal": 527,
+      "potassium": 67,
+      "protein": 6.4,
+      "saturatedFat": 8.62,
+      "sodium": 542,
+      "sugar": 0.17
+     },
+     "reason": "Half-moon about 16 x 9 cm, two layers 3-4 mm thick, just over half the weight",
+     "source": {
+      "usda": {
+       "id": 175026,
+       "name": "Pie crust, standard-type, prepared from recipe, baked"
+      }
+     }
+    },
+    {
+     "grams": 77,
+     "gramsHigh": 105,
+     "gramsLow": 55,
+     "id": "6EDE15AF-B2CD-4BD9-BBC2-B1EF77ABB39B",
+     "isHidden": false,
+     "name": "Seasoned ground beef filling",
+     "per100": {
+      "calcium": 28,
+      "carbs": 0,
+      "cholesterol": 89,
+      "fat": 17.4,
+      "fiber": 0,
+      "iron": 2.78,
+      "kcal": 272,
+      "potassium": 380,
+      "protein": 27,
+      "saturatedFat": 6.55,
+      "sodium": 91,
+      "sugar": 0,
+      "transFat": 0.753,
+      "vitaminD": 0
+     },
+     "reason": "About 75 ml of moist, dense filling with onion, garlic and peppers, near 1 g/ml",
+     "source": {
+      "usda": {
+       "id": 171799,
+       "name": "Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.06,
+   "question": "About how big was the patty (length and width, or weight if you know it)?",
+   "research": {
+    "facts": [
+     {
+      "text": "The San Francisco Ferry Building menu lists a single Beef Jamaican patty at $7.75, with no weight or calories given.",
+      "url": "https://www.peachespatties.com/menus/"
+     },
+     {
+      "text": "The Ferry Building menu describes its Jamaican patties as a baked savory pastry filled with various meat and vegetarian fillings.",
+      "url": "https://www.peachespatties.com/menus/"
+     },
+     {
+      "text": "The maker's catering menu describes its beef patties as a baked savory pastry filled with ground beef seasoned with garlic, onion and peppers.",
+      "url": "https://www.peachespatties.com/menus/"
+     },
+     {
+      "text": "The separate Jamaican Patty Meal ($16.50) is 1 patty plus a side of vegetables and fried plantains, so a patty ordered alone does not include these.",
+      "url": "https://www.peachespatties.com/menus/"
+     },
+     {
+      "text": "The Infatuation's review says the flaky shells are buttery and soft.",
+      "url": "https://www.theinfatuation.com/san-francisco/reviews/peaches-patties"
+     },
+     {
+      "text": "The Infatuation's review says one patty is filling enough, but gives no measured size.",
+      "url": "https://www.theinfatuation.com/san-francisco/reviews/peaches-patties"
+     },
+     {
+      "text": "A customer review on a third-party listing says the patty comes with a hot sauce.",
+      "url": "https://peachespatties.gotoeat.net/"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Confirmed: Peaches Patties, San Francisco Ferry Building, sells a Beef Jamaican patty ($7.75 each). It is a baked savory pastry turnover, not a burger patty, filled with ground beef seasoned with garlic, onion and peppers. A review describes the shell as flaky, buttery and soft, and says one patty is filling enough. No published calories, nutrition, weight or dimensions were found, so portion size must be estimated. The crust recipe and type of fat were also not found; \"buttery\" is a reviewer's description, not a confirmed ingredient. The user noted one patty only; the menu sells vegetables and fried plantains with it as a separate Patty Meal. A listing mentions hot sauce served with the patty."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Jamaican beef patty"
+  }
+ },
+ {
+  "id": "peachesPattyMeal",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 664,
+  "referenceRange": [
+   600,
+   1020
+  ],
+  "analysis": {
+   "confidence": 0.5,
+   "items": [
+    {
+     "grams": 170,
+     "gramsHigh": 215,
+     "gramsLow": 135,
+     "id": "68458648-079D-42A5-8961-1C6D6924C605",
+     "isHidden": false,
+     "name": "Jamaican beef patty",
+     "per100": {
+      "calcium": 91,
+      "carbs": 24.5,
+      "cholesterol": 21,
+      "fat": 10.2,
+      "fiber": 1.3,
+      "iron": 2.11,
+      "kcal": 233,
+      "potassium": 156,
+      "protein": 10.4,
+      "saturatedFat": 3.23,
+      "sodium": 455,
+      "sugar": 2.67,
+      "vitaminD": 0
+     },
+     "reason": "One large baked turnover, about 15 x 9 x 2 cm, dense beef filling in flaky pastry",
+     "source": {
+      "usda": {
+       "id": 2708736,
+       "name": "Turnover or hot pocket, beef"
+      }
+     }
+    },
+    {
+     "grams": 90,
+     "gramsHigh": 135,
+     "gramsLow": 55,
+     "id": "0DFFA885-BD30-43BD-AD72-5F44B1D03F25",
+     "isHidden": false,
+     "name": "Fried ripe plantains",
+     "per100": {
+      "calcium": 6,
+      "carbs": 40.8,
+      "fat": 7.51,
+      "fiber": 3.2,
+      "iron": 0.62,
+      "kcal": 236,
+      "potassium": 507,
+      "protein": 1.42,
+      "saturatedFat": 1.82,
+      "sodium": 6,
+      "sugar": 21.8,
+      "transFat": 0.111
+     },
+     "reason": "About 5 to 6 slices at 16 g each, lightly fried; absorbed oil included",
+     "source": {
+      "usda": {
+       "id": 168200,
+       "name": "Plantains, yellow, fried, Latino restaurant"
+      }
+     }
+    },
+    {
+     "grams": 100,
+     "gramsHigh": 150,
+     "gramsLow": 60,
+     "id": "26199D51-DF81-4F75-B32E-4FC1DA42AB59",
+     "isHidden": false,
+     "name": "Cooked vegetables (cabbage or greens)",
+     "per100": {
+      "calcium": 43,
+      "carbs": 6.44,
+      "cholesterol": 2,
+      "fat": 2.88,
+      "fiber": 2.5,
+      "iron": 0.07,
+      "kcal": 55,
+      "potassium": 209,
+      "protein": 0.98,
+      "saturatedFat": 0.728,
+      "sodium": 142,
+      "sugar": 3.23,
+      "vitaminD": 0
+     },
+     "reason": "About 3/4 cup cooked greens or cabbage; light cooking oil included",
+     "source": {
+      "usda": {
+       "id": 2709890,
+       "name": "Cabbage, green, cooked, fat added, NS as to fat type"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.5,
+   "question": "How big was the patty (length and width, or compared with your hand), and roughly how many plantain slices came with it?",
+   "research": {
+    "facts": [
+     {
+      "text": "The Jamaican Patty Meal ($16.50) is 1 patty of your choice, a side of vegetables and fried plantains, with no calories or weights listed.",
+      "url": "https://www.peachespatties.com/menus/"
+     },
+     {
+      "text": "The Ferry Building branch at 1 Ferry Building, San Francisco, sells the patty meal, and beef is one of its patty choices.",
+      "url": "https://www.peachespatties.com/location/ferry-building/"
+     },
+     {
+      "text": "The beef patty is a baked savory pastry filled with ground beef seasoned with garlic, onion and peppers.",
+      "url": "https://www.peachespatties.com/menu/catering-menu/"
+     },
+     {
+      "text": "The spicy beef patty is a turnover with a flaky pastry crust, filled with ground beef spiced with garlic, curry powder and habanero.",
+      "url": "https://www.saveur.com/bringing-homestyle-jamaican-food-bay-area"
+     },
+     {
+      "text": "A reviewer describes the patty shells as flaky, buttery and soft, and says one patty is filling enough for a meal.",
+      "url": "https://www.theinfatuation.com/san-francisco/reviews/peaches-patties"
+     },
+     {
+      "text": "The catering menu describes the plantains as ripe, sweet and lightly fried.",
+      "url": "https://www.peachespatties.com/menu/catering-menu/"
+     },
+     {
+      "text": "Catering vegetable sides are collard greens cooked with olive oil, garlic and onions, and lightly steamed curry cabbage; the patty meal's vegetable is not specified.",
+      "url": "https://www.peachespatties.com/menu/catering-menu/"
+     },
+     {
+      "text": "A third-party menu with older prices lists rainbow kale as the vegetable served with the jerk chicken and veggie curry meals.",
+      "url": "https://www.allmenus.com/ca/san-francisco/536795-peaches-patties/menu/"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Peaches Patties, a Jamaican shop in San Francisco's Ferry Building, sells the Jamaican Patty Meal: 1 patty (beef here), a side of vegetables and fried plantains. The menu lists no rice and peas with this meal, unlike its jerk chicken and stew meals. The patty is a baked, flaky, buttery pastry filled with ground beef, garlic, onion and peppers. Plantains are ripe, sweet and lightly fried. The meal's vegetable is not named; catering sides include collard greens cooked with olive oil and lightly steamed curry cabbage, and an older third-party menu shows rainbow kale with other meals. No calories, patty weight or side portion sizes were found on the pages read. One reviewer says a single patty is filling enough for a meal."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Jamaican beef patty meal with plantains and vegetables"
+  }
+ },
+ {
+  "id": "cheeseBoardHalfPizza",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 1234,
+  "referenceRange": [
+   810,
+   1260
+  ],
+  "analysis": {
+   "confidence": 0.55,
+   "items": [
+    {
+     "grams": 235,
+     "gramsHigh": 300,
+     "gramsLow": 180,
+     "id": "DB87A525-86BB-4CBE-B8E9-4B1B391CDE9E",
+     "isHidden": false,
+     "name": "Thin sourdough pizza crust",
+     "per100": {
+      "calcium": 52,
+      "carbs": 51.9,
+      "cholesterol": 0,
+      "fat": 2.42,
+      "fiber": 2.2,
+      "iron": 3.91,
+      "kcal": 272,
+      "potassium": 117,
+      "protein": 10.8,
+      "saturatedFat": 0.529,
+      "sodium": 602,
+      "sugar": 4.62,
+      "transFat": 0.005,
+      "vitaminD": 0
+     },
+     "reason": "About 610 cm² of thin baked crust with a thicker rim, near 0.39 g/cm²",
+     "source": {
+      "usda": {
+       "id": 172675,
+       "name": "Bread, french or vienna (includes sourdough)"
+      }
+     }
+    },
+    {
+     "grams": 75,
+     "gramsHigh": 105,
+     "gramsLow": 50,
+     "id": "563C4DBC-9DA1-4EF8-A3BC-C18DEF55D378",
+     "isHidden": false,
+     "name": "Mozzarella, shredded",
+     "per100": {
+      "calcium": 575,
+      "carbs": 2.47,
+      "cholesterol": 89,
+      "fat": 24.6,
+      "fiber": 0,
+      "iron": 0.2,
+      "kcal": 318,
+      "potassium": 75,
+      "protein": 21.6,
+      "saturatedFat": 15.6,
+      "sodium": 710,
+      "sugar": 1.01,
+      "vitaminD": 0.5
+     },
+     "reason": "Thin melted layer, about 19 g on each of 4 slices",
+     "source": {
+      "usda": {
+       "id": 170846,
+       "name": "Cheese, mozzarella, whole milk, low moisture"
+      }
+     }
+    },
+    {
+     "grams": 70,
+     "gramsHigh": 100,
+     "gramsLow": 40,
+     "id": "06BF2882-6970-4E6C-BBA5-DE1BF1CC2920",
+     "isHidden": false,
+     "name": "Fresh mozzarella",
+     "per100": {
+      "calcium": 505,
+      "carbs": 2.4,
+      "cholesterol": 79,
+      "fat": 22.1,
+      "fiber": 0,
+      "iron": 0.44,
+      "kcal": 299,
+      "potassium": 76,
+      "protein": 22.2,
+      "saturatedFat": 13.9,
+      "sodium": 486,
+      "sugar": 0,
+      "vitaminD": 0.4
+     },
+     "reason": "Melted pieces, about 17 g per slice",
+     "source": {
+      "usda": {
+       "id": 170845,
+       "name": "Cheese, mozzarella, whole milk"
+      }
+     }
+    },
+    {
+     "grams": 75,
+     "gramsHigh": 110,
+     "gramsLow": 50,
+     "id": "79E8F1F2-505C-4A2D-BC8B-8EDFB321320A",
+     "isHidden": false,
+     "name": "Tomato sauce",
+     "per100": {
+      "calcium": 54,
+      "carbs": 8.66,
+      "cholesterol": 0,
+      "fat": 1.15,
+      "fiber": 2,
+      "iron": 0.9,
+      "kcal": 54,
+      "potassium": 354,
+      "protein": 2.18,
+      "saturatedFat": 0.46,
+      "sodium": 348,
+      "sugar": 3.78,
+      "transFat": 0
+     },
+     "reason": "Thin spread inside the rim, about 5 tablespoons",
+     "source": {
+      "usda": {
+       "id": 172880,
+       "name": "Sauce, pizza, canned, ready-to-serve"
+      }
+     }
+    },
+    {
+     "grams": 12,
+     "gramsHigh": 22,
+     "gramsLow": 6,
+     "id": "27B5339A-E861-435A-A898-A70738D02E94",
+     "isHidden": true,
+     "name": "Garlic olive oil",
+     "per100": {
+      "calcium": 1,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0.56,
+      "kcal": 884,
+      "potassium": 1,
+      "protein": 0,
+      "saturatedFat": 13.8,
+      "sodium": 2,
+      "sugar": 0,
+      "vitaminD": 0
+     },
+     "reason": "Listed on the menu; brushed or drizzled, just under 1 tablespoon per half",
+     "source": {
+      "usda": {
+       "id": 171413,
+       "name": "Oil, olive, salad or cooking"
+      }
+     }
+    },
+    {
+     "grams": 3,
+     "gramsHigh": 6,
+     "gramsLow": 1,
+     "id": "9ADCB477-7A66-448F-9604-131AA1328D40",
+     "isHidden": false,
+     "name": "Fresh basil",
+     "per100": {
+      "calcium": 177,
+      "carbs": 2.65,
+      "cholesterol": 0,
+      "fat": 0.64,
+      "fiber": 1.6,
+      "iron": 3.17,
+      "kcal": 23,
+      "potassium": 295,
+      "protein": 3.15,
+      "saturatedFat": 0.041,
+      "sodium": 4,
+      "sugar": 0.3,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "A light scatter of loose leaves",
+     "source": {
+      "usda": {
+       "id": 172232,
+       "name": "Basil, fresh"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.17,
+   "question": "Did you eat the whole half yourself, and how many slices was it, including any thin bonus slice?",
+   "research": {
+    "facts": [
+     {
+      "text": "The pizza for Tuesday, December 29, 2026 is house-made tomato sauce, fresh mozzarella made in Berkeley by Belfiore, mozzarella, garlic olive oil and basil.",
+      "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/"
+     },
+     {
+      "text": "On December 29 the pizzeria is open for lunch only, 11:30 am to 2:30 pm, and closed for dinner.",
+      "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/"
+     },
+     {
+      "text": "The next day's pizza (Wednesday, December 30) is different: zucchini, red onion, Valbreso feta, mozzarella, garlic olive oil, organic lemon zest and parsley.",
+      "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/"
+     },
+     {
+      "text": "A whole pizza is $26, a half pizza is $13 and a slice is $3.25, plus tax, so a half costs the same as 4 slices.",
+      "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/"
+     },
+     {
+      "text": "The pizza has a thin sourdough crust, hand-spun and made from the shop's sourdough baguette dough.",
+      "url": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+     },
+     {
+      "text": "The shop's About Our Pizza page gives no calories, weight or diameter in inches for its pizzas.",
+      "url": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+     },
+     {
+      "text": "A reviewer described the crust as crunchy over half of a slice, with the rest chewy and not soggy.",
+      "url": "https://www.worstpizza.com/cheeseboard-pizza-collective-restaurant-berkeley/"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Cheese Board Collective pizzeria, 1512 Shattuck Ave, Berkeley, serves one pizza a day and sells halves. For Tue Dec 29, 2026: tomato sauce, fresh mozzarella, mozzarella, garlic olive oil and basil on a thin sourdough crust. This assumes \"today\" is Dec 29; the schedule I read did not list Dec 28. I found no published calories, weight or diameter. A half costs the same as 4 regular slices ($13 vs $3.25 each), which suggests 4 slices. Search excerpts, whose pages I could not open, put a whole pie at about 15 inches (SFGate) or 16 inches (Yelp), with 4 slices per half; reviews mention thin bonus slices with whole pies. Treat size and any bonus slice as unverified."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Half Cheese Board tomato, mozzarella and basil pizza"
+  }
+ },
+ {
+  "id": "portenoCarne",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 426,
+  "referenceRange": [
+   290,
+   550
+  ],
+  "analysis": {
+   "confidence": 0.62,
+   "items": [
+    {
+     "grams": 55,
+     "gramsHigh": 70,
+     "gramsLow": 44,
+     "id": "0EF063D2-8433-4921-95E9-50101EA0BDB7",
+     "isHidden": false,
+     "name": "Butter pastry crust, baked",
+     "per100": {
+      "calcium": 10,
+      "carbs": 47.5,
+      "cholesterol": 0,
+      "fat": 34.6,
+      "fiber": 1.7,
+      "iron": 2.89,
+      "kcal": 527,
+      "potassium": 67,
+      "protein": 6.4,
+      "saturatedFat": 8.62,
+      "sodium": 542,
+      "sugar": 0.17
+     },
+     "reason": "6-inch round, 1/8 inch thick; about 30 g flour and 17 g butter after trimming, plus water left after baking",
+     "source": {
+      "usda": {
+       "id": 175026,
+       "name": "Pie crust, standard-type, prepared from recipe, baked"
+      }
+     }
+    },
+    {
+     "grams": 34,
+     "gramsHigh": 46,
+     "gramsLow": 24,
+     "id": "8333F484-7ED2-47F1-B02A-2BF4296E8883",
+     "isHidden": false,
+     "name": "Ground beef, grass-fed, cooked",
+     "per100": {
+      "calcium": 18,
+      "carbs": 0,
+      "cholesterol": 88,
+      "fat": 15.4,
+      "fiber": 0,
+      "iron": 2.6,
+      "kcal": 250,
+      "potassium": 318,
+      "protein": 25.9,
+      "saturatedFat": 5.9,
+      "sodium": 72,
+      "sugar": 0,
+      "transFat": 0.572,
+      "vitaminD": 0
+     },
+     "reason": "Main part of about 60 g filling",
+     "source": {
+      "usda": {
+       "id": 174032,
+       "name": "Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled"
+      }
+     }
+    },
+    {
+     "grams": 10,
+     "gramsHigh": 16,
+     "gramsLow": 5,
+     "id": "40A72D5F-87F7-44A7-8974-1527D8BB9BDB",
+     "isHidden": false,
+     "name": "Sautéed onions",
+     "per100": {
+      "calcium": 20,
+      "carbs": 7.86,
+      "fat": 10.8,
+      "fiber": 1.7,
+      "iron": 0.27,
+      "kcal": 123,
+      "potassium": 133,
+      "protein": 0.95,
+      "saturatedFat": 1.48,
+      "sodium": 12,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 1 tbsp in the filling, including a little cooking fat",
+     "source": {
+      "usda": {
+       "id": 170004,
+       "name": "Onions, yellow, sauteed"
+      }
+     }
+    },
+    {
+     "grams": 8,
+     "gramsHigh": 14,
+     "gramsLow": 4,
+     "id": "C3AA1344-D6BB-4DD4-9913-9815AB4C928D",
+     "isHidden": false,
+     "name": "Hard-boiled egg",
+     "per100": {
+      "calcium": 50,
+      "carbs": 1.12,
+      "cholesterol": 373,
+      "fat": 10.6,
+      "fiber": 0,
+      "iron": 1.19,
+      "kcal": 155,
+      "potassium": 126,
+      "protein": 12.6,
+      "saturatedFat": 3.27,
+      "sodium": 124,
+      "sugar": 1.12,
+      "vitaminD": 2.2
+     },
+     "reason": "Roughly one sixth of an egg, chopped",
+     "source": {
+      "usda": {
+       "id": 173424,
+       "name": "Egg, whole, cooked, hard-boiled"
+      }
+     }
+    },
+    {
+     "grams": 5,
+     "gramsHigh": 9,
+     "gramsLow": 2,
+     "id": "25510EB6-C15C-4A22-8208-1C684FDC03DE",
+     "isHidden": false,
+     "name": "Raisins",
+     "per100": {
+      "calcium": 62,
+      "carbs": 79.3,
+      "cholesterol": 0,
+      "fat": 0.25,
+      "fiber": 4.5,
+      "iron": 1.79,
+      "kcal": 299,
+      "potassium": 744,
+      "protein": 3.3,
+      "saturatedFat": 0.094,
+      "sodium": 26,
+      "sugar": 65.2,
+      "transFat": 0.001,
+      "vitaminD": 0
+     },
+     "reason": "About 8 to 10 raisins, plumped in broth",
+     "source": {
+      "usda": {
+       "id": 168165,
+       "name": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+      }
+     }
+    },
+    {
+     "grams": 5,
+     "gramsHigh": 8,
+     "gramsLow": 2,
+     "id": "DC5E1806-5809-450D-AEE9-46C1E719F3EF",
+     "isHidden": false,
+     "name": "Green olives",
+     "per100": {
+      "calcium": 52,
+      "carbs": 3.84,
+      "cholesterol": 0,
+      "fat": 15.3,
+      "fiber": 3.3,
+      "iron": 0.49,
+      "kcal": 145,
+      "potassium": 42,
+      "protein": 1.03,
+      "saturatedFat": 2.03,
+      "sodium": 1560,
+      "sugar": 0.54,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "One to two small olives, pitted",
+     "source": {
+      "usda": {
+       "id": 169096,
+       "name": "Olives, pickled, canned or bottled, green"
+      }
+     }
+    },
+    {
+     "grams": 1,
+     "gramsHigh": 2.5,
+     "gramsLow": 0.5,
+     "id": "27B9EBBB-B6D2-4F50-950B-D45CC3AC76F8",
+     "isHidden": true,
+     "name": "Brown sugar",
+     "per100": {
+      "calcium": 83,
+      "carbs": 98.1,
+      "cholesterol": 0,
+      "fat": 0,
+      "fiber": 0,
+      "iron": 0.71,
+      "kcal": 380,
+      "potassium": 133,
+      "protein": 0.12,
+      "saturatedFat": 0,
+      "sodium": 28,
+      "sugar": 97,
+      "vitaminD": 0
+     },
+     "reason": "A small pinch in the filling, listed on the menu",
+     "source": {
+      "usda": {
+       "id": 168833,
+       "name": "Sugars, brown"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.17,
+   "question": "About how long was the empanada, or do you know its weight?",
+   "research": {
+    "facts": [
+     {
+      "text": "El Porteño's menu lists the carne empanada as grass-fed beef, cage-free hard-boiled eggs, raisins plumped in broth, sautéed onions, green olives, cinnamon, brown sugar and a pinch of salt.",
+      "url": "https://elporteno.com/menu"
+     },
+     {
+      "text": "The Ferry Building's shop page lists The Carne with organic dry-aged grass-fed beef, pimiento-stuffed olives, raisins and hard-boiled eggs, in a buttery and flaky pastry.",
+      "url": "https://www.ferrybuildingmarketplace.com/shops/el-porteno-empanadas/"
+     },
+     {
+      "text": "El Porteño says its empanadas are baked rather than fried.",
+      "url": "https://elporteno.com/about/"
+     },
+     {
+      "text": "Owner Joseph Ahearne's published mushroom empanada recipe (not the carne) uses 6-inch dough rounds about 1/8 inch thick with 2 oz of filling per empanada.",
+      "url": "https://foodwise.org/recipes/empanada-de-champinones/"
+     },
+     {
+      "text": "The dough in that recipe uses 1.75 lb flour, 1 lb unsalted butter, 1 tbsp salt, 1 egg, 1 tbsp champagne vinegar and ice water for 24 empanadas.",
+      "url": "https://foodwise.org/recipes/empanada-de-champinones/"
+     },
+     {
+      "text": "That recipe brushes the empanadas with egg wash and bakes them at 375°F for 10 to 15 minutes.",
+      "url": "https://foodwise.org/recipes/empanada-de-champinones/"
+     },
+     {
+      "text": "El Porteño's online store sells the carne empanadas in packs of 8 for $45.00, with no weight or nutrition listed.",
+      "url": "https://elporteno.com/product/build-your-own-empanada-box/"
+     },
+     {
+      "text": "El Porteño recommends ordering 2 empanadas per person for events.",
+      "url": "https://elporteno.com/catering/"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "El Porteño Empanadas, 1 Ferry Building, San Francisco, sells the carne empanada. I found no published calories or weight. It is a baked (not fried), buttery, flaky savory hand pie filled with grass-fed beef, hard-boiled egg, raisins, sautéed onions and green olives, with cinnamon and a little brown sugar. Best size clue: the owner's published mushroom empanada recipe (not the carne) uses 6-inch rounds, 2 oz filling each, and an all-butter dough of 1.75 lb flour and 1 lb butter for 24. That works out to about 33 g flour and 19 g butter each if all the dough is used, roughly 110 g total before baking. The shop's carne may differ in size."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "El Porteño carne empanada"
+  }
+ },
+ {
+  "id": "nongKhaoManGai",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 696,
+  "referenceRange": [
+   550,
+   870
+  ],
+  "analysis": {
+   "confidence": 0.6,
+   "items": [
+    {
+     "grams": 260,
+     "gramsHigh": 340,
+     "gramsLow": 200,
+     "id": "070F2BD8-A424-4ACD-B4D7-8A8BA8FD844E",
+     "isHidden": false,
+     "name": "Jasmine rice cooked in chicken stock and fat",
+     "per100": {
+      "calcium": 10,
+      "carbs": 27.2,
+      "cholesterol": 2,
+      "fat": 2.77,
+      "fiber": 0.4,
+      "iron": 1.16,
+      "kcal": 148,
+      "potassium": 34,
+      "protein": 2.6,
+      "saturatedFat": 0.728,
+      "sodium": 246,
+      "sugar": 0.05,
+      "vitaminD": 0
+     },
+     "reason": "About 1.6 cups cooked at 160 g per cup; the rice's chicken fat is included in the values",
+     "source": {
+      "usda": {
+       "id": 2708407,
+       "name": "Rice, white, cooked, fat added, NS as to fat type"
+      }
+     }
+    },
+    {
+     "grams": 130,
+     "gramsHigh": 175,
+     "gramsLow": 95,
+     "id": "1FDE3CC2-3EBA-4769-B4F2-9D333D6F61BA",
+     "isHidden": false,
+     "name": "Poached chicken, sliced, mixed light and dark meat",
+     "per100": {
+      "calcium": 14,
+      "carbs": 0,
+      "cholesterol": 83,
+      "fat": 6.71,
+      "fiber": 0,
+      "iron": 1.17,
+      "kcal": 177,
+      "potassium": 180,
+      "protein": 27.3,
+      "saturatedFat": 1.84,
+      "sodium": 70,
+      "sugar": 0,
+      "vitaminD": 0.1
+     },
+     "reason": "About 4.5 oz cooked boneless meat with little skin, dense slices over the rice",
+     "source": {
+      "usda": {
+       "id": 171451,
+       "name": "Chicken, broilers or fryers, meat only, cooked, stewed"
+      }
+     }
+    },
+    {
+     "grams": 56,
+     "gramsHigh": 85,
+     "gramsLow": 30,
+     "id": "25CFDCAB-E9BD-4DA3-AF96-591FA61311F9",
+     "isHidden": false,
+     "name": "Nong's khao man gai sauce",
+     "per100": {
+      "carbs": 21.428571428571427,
+      "fat": 0,
+      "fiber": 0.5006675567423231,
+      "kcal": 107.14285714285714,
+      "protein": 3.5714285714285716,
+      "saturatedFat": 0,
+      "sodium": 1431.909212283044,
+      "sugar": 10.714285714285714
+     },
+     "reason": "Small sauce cup, about 2 oz, assumed mostly used",
+     "source": {
+      "published": {
+       "url": "https://www.prospre.io/ingredients/nongs-khao-man-gai-chicken-and-rice-sauce-66474"
+      }
+     }
+    },
+    {
+     "grams": 240,
+     "gramsHigh": 320,
+     "gramsLow": 170,
+     "id": "4B5AAADE-68F6-4CFA-A001-C6D81AA53340",
+     "isHidden": false,
+     "name": "Chicken broth soup with winter squash",
+     "per100": {
+      "calcium": 4,
+      "carbs": 0.44,
+      "cholesterol": 2,
+      "fat": 0.21,
+      "fiber": 0,
+      "iron": 0.07,
+      "kcal": 6,
+      "potassium": 18,
+      "protein": 0.64,
+      "saturatedFat": 0.013,
+      "sodium": 371,
+      "sugar": 0.43,
+      "vitaminD": 0
+     },
+     "reason": "Small side cup, about 1 cup of thin stock with a few squash cubes",
+     "source": {
+      "usda": {
+       "id": 174536,
+       "name": "Soup, chicken broth, ready-to-serve"
+      }
+     }
+    },
+    {
+     "grams": 40,
+     "gramsHigh": 60,
+     "gramsLow": 25,
+     "id": "F4543A5B-8501-4DA8-A216-A99A6A4DB5E8",
+     "isHidden": false,
+     "name": "Cucumber slices",
+     "per100": {
+      "calcium": 16,
+      "carbs": 3.63,
+      "cholesterol": 0,
+      "fat": 0.11,
+      "fiber": 0.5,
+      "iron": 0.28,
+      "kcal": 15,
+      "potassium": 147,
+      "protein": 0.65,
+      "saturatedFat": 0.037,
+      "sodium": 2,
+      "sugar": 1.67,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 5 to 6 slices at 7 g each",
+     "source": {
+      "usda": {
+       "id": 168409,
+       "name": "Cucumber, with peel, raw"
+      }
+     }
+    },
+    {
+     "grams": 3,
+     "gramsHigh": 6,
+     "gramsLow": 1,
+     "id": "10B1905A-C6BE-4D7C-9833-021D9B08F845",
+     "isHidden": false,
+     "name": "Cilantro",
+     "per100": {
+      "calcium": 67,
+      "carbs": 3.67,
+      "cholesterol": 0,
+      "fat": 0.52,
+      "fiber": 2.8,
+      "iron": 1.77,
+      "kcal": 23,
+      "potassium": 521,
+      "protein": 2.13,
+      "saturatedFat": 0.014,
+      "sodium": 46,
+      "sugar": 0.87,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "A few loose sprigs, very light",
+     "source": {
+      "usda": {
+       "id": 169997,
+       "name": "Coriander (cilantro) leaves, raw"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.12,
+   "question": "Did you finish all the rice and sauce, and did you add a side of chicken skins or extra chicken?",
+   "research": {
+    "facts": [
+     {
+      "text": "The regular Khao Man Gai is Thai chicken and rice (Mary's non-GMO chicken) served with Nong's sauce, cucumbers, cilantro and a side of soup; no portion size or nutrition is listed.",
+      "url": "https://khaomangai.com/pages/menu"
+     },
+     {
+      "text": "The large size (Piset) is a separate item with more chicken, rice and sauce, and chicken skins are listed as a separate side.",
+      "url": "https://khaomangai.com/pages/menu"
+     },
+     {
+      "text": "Nong's published home recipe, serving 4, cooks 2 cups jasmine rice with 2 tbsp rendered chicken fat, shallots, garlic, ginger, galangal, pandan and 4 1/4 cups chicken stock.",
+      "url": "https://www.vice.com/en/article/khao-man-gai/"
+     },
+     {
+      "text": "In that recipe, 1 whole chicken for 4 servings is trimmed of excess skin, simmered 35 minutes in 1 gallon water with 1/4 cup sea salt and 2 tbsp sugar, then sliced over the rice.",
+      "url": "https://www.vice.com/en/article/khao-man-gai/"
+     },
+     {
+      "text": "The recipe's soup for 4 uses 4 cups chicken stock, 2 cups cubed Chinese winter squash, 4 tbsp soy sauce, white pepper, cilantro and green onion, or about 1 cup stock per serving.",
+      "url": "https://www.vice.com/en/article/khao-man-gai/"
+     },
+     {
+      "text": "A nutrition database lists Nong's bottled sauce at 30 kcal, 0 g fat, 6 g carbohydrate, 3 g sugar, 1 g protein and 400 mg sodium per 1 oz (28 g).",
+      "url": "https://www.prospre.io/ingredients/nongs-khao-man-gai-chicken-and-rice-sauce-66474"
+     },
+     {
+      "text": "The bottled sauce contains ginger, garlic, red chili, aged soy sauce, distilled vinegar, fermented soybean, palm sugar, water and sweet soy sauce.",
+      "url": "https://www.prospre.io/ingredients/nongs-khao-man-gai-chicken-and-rice-sauce-66474"
+     },
+     {
+      "text": "A third-party tracker lists Nong's Khao Man Gai Chicken and Rice at 601 kcal, with no serving size or data source shown on the page.",
+      "url": "https://www.mynetdiary.com/food/calories-in-khao-man-gai-chicken-and-rice-by-nong-s-serving-35816756-0.html"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Nong's Khao Man Gai, Portland, Oregon, sells this dish. The regular is Thai chicken and rice (Mary's chicken) with Nong's sauce, cucumber, cilantro and a side of soup, so the soup is part of the order. Neither the menu nor the pages read publish nutrition or portion weights for the plate. Nong's home recipe, serving 4, simmers a whole chicken and cooks 2 cups dry jasmine rice in stock with 2 tbsp chicken fat; restaurant portions may differ. The soup is stock with winter squash, soy sauce and white pepper, with no added fat listed. Bottled sauce is 30 kcal per 1 oz; the amount served is unknown. One third-party tracker lists 601 kcal, without serving size or source. Chicken skins are a separate side; large is a separate item."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Nong's Khao Man Gai (regular) with soup"
+  }
+ },
+ {
+  "id": "johnsRoastPorkLarge",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 1212,
+  "referenceRange": [
+   910,
+   1470
+  ],
+  "analysis": {
+   "confidence": 0.6,
+   "items": [
+    {
+     "grams": 240,
+     "gramsHigh": 330,
+     "gramsLow": 190,
+     "id": "5EDC9188-0979-40AC-93D9-5715C8284E35",
+     "isHidden": false,
+     "name": "Roast pork, sliced",
+     "per100": {
+      "calcium": 24,
+      "carbs": 0,
+      "cholesterol": 90,
+      "fat": 21.4,
+      "fiber": 0,
+      "iron": 1.32,
+      "kcal": 292,
+      "potassium": 329,
+      "protein": 23.3,
+      "saturatedFat": 7.86,
+      "sodium": 68,
+      "sugar": 0,
+      "vitaminD": 1.5
+     },
+     "reason": "Kit contents give 8 oz per sandwich, description claims 12 oz; middle estimate slightly above 8 oz",
+     "source": {
+      "usda": {
+       "id": 167844,
+       "name": "Pork, fresh, shoulder, whole, separable lean and fat, cooked, roasted"
+      }
+     }
+    },
+    {
+     "grams": 115,
+     "gramsHigh": 150,
+     "gramsLow": 90,
+     "id": "25207C25-93FE-4A46-AA8E-AED7E7F1DECD",
+     "isHidden": false,
+     "name": "Seeded Italian long roll",
+     "per100": {
+      "calcium": 105,
+      "carbs": 48.1,
+      "cholesterol": 0,
+      "fat": 2.73,
+      "fiber": 2.1,
+      "iron": 3.45,
+      "kcal": 259,
+      "potassium": 124,
+      "protein": 9.49,
+      "saturatedFat": 0.544,
+      "sodium": 618,
+      "sugar": 4.69,
+      "transFat": 0.017,
+      "vitaminD": 0
+     },
+     "reason": "9-10 in crusty roll, airy crumb, about 12 g per inch",
+     "source": {
+      "usda": {
+       "id": 174913,
+       "name": "Bread, Italian"
+      }
+     }
+    },
+    {
+     "grams": 35,
+     "gramsHigh": 55,
+     "gramsLow": 25,
+     "id": "6C80BC68-02F6-468D-BE9F-05DCA816DB02",
+     "isHidden": false,
+     "name": "Sharp provolone",
+     "per100": {
+      "calcium": 756,
+      "carbs": 2.14,
+      "cholesterol": 69,
+      "fat": 26.6,
+      "fiber": 0,
+      "iron": 0.52,
+      "kcal": 351,
+      "potassium": 138,
+      "protein": 25.6,
+      "saturatedFat": 17.1,
+      "sodium": 727,
+      "sugar": 0.56,
+      "vitaminD": 0.5
+     },
+     "reason": "Kit gives 1 oz per sandwich; in-store large may carry a bit more",
+     "source": {
+      "usda": {
+       "id": 170850,
+       "name": "Cheese, provolone"
+      }
+     }
+    },
+    {
+     "grams": 85,
+     "gramsHigh": 120,
+     "gramsLow": 55,
+     "id": "DA48392F-6113-4399-9630-3B0A7F85BB88",
+     "isHidden": false,
+     "name": "Spinach, cooked with garlic",
+     "per100": {
+      "calcium": 136,
+      "carbs": 3.75,
+      "cholesterol": 0,
+      "fat": 0.26,
+      "fiber": 2.4,
+      "iron": 3.57,
+      "kcal": 23,
+      "potassium": 466,
+      "protein": 2.97,
+      "saturatedFat": 0.043,
+      "sodium": 306,
+      "sugar": 0.43,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 1/2 cup cooked, drained, dense and wet; oil listed separately",
+     "source": {
+      "usda": {
+       "id": 170531,
+       "name": "Spinach, cooked, boiled, drained, with salt"
+      }
+     }
+    },
+    {
+     "grams": 7,
+     "gramsHigh": 13,
+     "gramsLow": 3,
+     "id": "BF7373EC-67B5-4825-AACE-359385DCECAA",
+     "isHidden": true,
+     "name": "Olive oil from sautéed spinach",
+     "per100": {
+      "calcium": 1,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0.56,
+      "kcal": 884,
+      "potassium": 1,
+      "protein": 0,
+      "saturatedFat": 13.8,
+      "sodium": 2,
+      "sugar": 0,
+      "vitaminD": 0
+     },
+     "reason": "Spinach is sautéed with garlic; about 1.5 tsp stays with the serving",
+     "source": {
+      "usda": {
+       "id": 171413,
+       "name": "Oil, olive, salad or cooking"
+      }
+     }
+    },
+    {
+     "grams": 55,
+     "gramsHigh": 100,
+     "gramsLow": 25,
+     "id": "028C7271-7255-4FCD-969C-DBAC03C96C71",
+     "isHidden": true,
+     "name": "Pork gravy (thin jus)",
+     "per100": {
+      "calcium": 4,
+      "carbs": 2.5,
+      "cholesterol": 0,
+      "fat": 0.2,
+      "fiber": 0,
+      "iron": 0.6,
+      "kcal": 16,
+      "potassium": 81,
+      "protein": 1.2,
+      "saturatedFat": 0.1,
+      "sodium": 478
+     },
+     "reason": "Pork is heated in gravy; about 1/4 cup clings to meat and soaks the roll",
+     "source": {
+      "usda": {
+       "id": 171168,
+       "name": "Gravy, au jus, canned"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.16,
+   "question": "Did you eat the whole large sandwich, and roughly how long was it or how much did it weigh?",
+   "research": {
+    "facts": [
+     {
+      "text": "The shop's menu lists hot Roast Pork in Small ($8.85) and Large ($14.50), with no inches, ounces or nutrition given.",
+      "url": "https://johnsroastpork.com/menu-2/"
+     },
+     {
+      "text": "Sharp provolone is an add-on ($1.25 on a large) and spinach is an add-on ($1.00).",
+      "url": "https://johnsroastpork.com/menu-2/"
+     },
+     {
+      "text": "The shop says its pork is seasoned to a family recipe, slow roasted and sliced.",
+      "url": "https://www.johnsroastpork.com"
+     },
+     {
+      "text": "The shop's Goldbelly roast pork sandwich measures 9-10 inches and weighs approximately 1 lb once assembled.",
+      "url": "https://www.goldbelly.com/restaurants/johns-roast-pork/roast-pork-sandwich-kit-4-pack"
+     },
+     {
+      "text": "The 4-sandwich kit contains 2 lb roast pork, 1 qt gravy, 1/4 lb sharp provolone, 1 pt spinach and 4 large seeded sesame rolls, or per sandwich 8 oz pork, 1 oz cheese, 1/2 cup spinach and up to 1 cup gravy (used to heat the pork, not necessarily all eaten).",
+      "url": "https://www.goldbelly.com/restaurants/johns-roast-pork/roast-pork-sandwich-kit-4-pack"
+     },
+     {
+      "text": "The same listing's description instead claims 12 oz of hand-sliced pork per sandwich on half an Italian loaf from Carangi's Bakery, topped with garlicky sautéed spinach and melted provolone.",
+      "url": "https://www.goldbelly.com/restaurants/johns-roast-pork/roast-pork-sandwich-kit-4-pack"
+     },
+     {
+      "text": "A reviewer describes the greens as garlicky with chili flakes, the pork as thinly sliced and juicy, and the sharp provolone as used more sparingly than on a cheesesteak.",
+      "url": "https://www.sandwichtribunal.com/2024/12/skip-the-cheesesteak-philadelphias-roast-pork-sandwich/"
+     },
+     {
+      "text": "A local blog says the pork is boned on the premises and roasted daily with rosemary and garlic.",
+      "url": "https://www.myphillyalive.com/blog/johns-roast-pork-in-south-philly/"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "John's Roast Pork, 14 E Snyder Ave, South Philadelphia, sells this: hot roast pork, small or large, with sharp provolone and spinach as add-ons. No nutrition found, and the shop's menu gives no size or weight for the large. Best proxy is its Goldbelly kit: large seeded roll, sandwich 9-10 in, about 1 lb assembled. Pork weight conflicts: the kit description says 12 oz per sandwich, but contents work out to 8 oz (2 lb for 4), which fits the 1 lb total better. Kit contents also give 1 oz sharp provolone and about 1/2 cup spinach per sandwich. The in-store large may differ. Pork is slow roasted, sliced and heated in gravy (kit directions); spinach is sautéed with garlic. Oil amount and pork cut are not stated."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "John's Roast Pork large sandwich with sharp provolone and spinach"
+  }
+ },
+ {
+  "id": "veracruzMigas",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 437,
+  "referenceRange": [
+   290,
+   520
+  ],
+  "analysis": {
+   "confidence": 0.6,
+   "items": [
+    {
+     "grams": 38,
+     "gramsHigh": 52,
+     "gramsLow": 28,
+     "id": "8FB96B46-78E2-4E14-ABDB-CE67285BB7C8",
+     "isHidden": false,
+     "name": "Handmade corn tortilla",
+     "per100": {
+      "calcium": 81,
+      "carbs": 44.6,
+      "cholesterol": 0,
+      "fat": 2.85,
+      "fiber": 6.3,
+      "iron": 1.23,
+      "kcal": 218,
+      "potassium": 186,
+      "protein": 5.7,
+      "saturatedFat": 0.453,
+      "sodium": 45,
+      "sugar": 0.88,
+      "vitaminD": 0
+     },
+     "reason": "One 15 cm round, about 2.5 mm thick, denser than a packaged one",
+     "source": {
+      "usda": {
+       "id": 2707823,
+       "name": "Tortilla, corn"
+      }
+     }
+    },
+    {
+     "grams": 75,
+     "gramsHigh": 100,
+     "gramsLow": 50,
+     "id": "D14D3C17-398B-4BD9-B747-4DBF16205514",
+     "isHidden": false,
+     "name": "Scrambled eggs",
+     "per100": {
+      "calcium": 66,
+      "carbs": 1.61,
+      "cholesterol": 277,
+      "fat": 11,
+      "fiber": 0,
+      "iron": 1.31,
+      "kcal": 149,
+      "potassium": 132,
+      "protein": 9.99,
+      "saturatedFat": 3.33,
+      "sodium": 145,
+      "sugar": 1.39,
+      "transFat": 0.624,
+      "vitaminD": 1.8
+     },
+     "reason": "About 1.5 large eggs, between the 1-egg and 2-egg recipes; cooking fat listed separately",
+     "source": {
+      "usda": {
+       "id": 172187,
+       "name": "Egg, whole, cooked, scrambled"
+      }
+     }
+    },
+    {
+     "grams": 13,
+     "gramsHigh": 20,
+     "gramsLow": 8,
+     "id": "FEEFD87C-BBBA-4E13-B76F-1DC1124E3AF5",
+     "isHidden": false,
+     "name": "Fried corn tortilla chips",
+     "per100": {
+      "calcium": 104,
+      "carbs": 67.4,
+      "cholesterol": 0,
+      "fat": 22.3,
+      "fiber": 4.7,
+      "iron": 1.32,
+      "kcal": 497,
+      "potassium": 206,
+      "protein": 6.62,
+      "saturatedFat": 2.78,
+      "sodium": 310,
+      "sugar": 1.21,
+      "transFat": 0.066,
+      "vitaminD": 0
+     },
+     "reason": "Roughly 1/3 to 1/2 cup broken chips, light and airy",
+     "source": {
+      "usda": {
+       "id": 173143,
+       "name": "Tortilla chips, yellow, plain, salted"
+      }
+     }
+    },
+    {
+     "grams": 18,
+     "gramsHigh": 28,
+     "gramsLow": 10,
+     "id": "D67173DE-8312-43E5-ACA0-CFF188D7B09F",
+     "isHidden": false,
+     "name": "Monterey Jack cheese",
+     "per100": {
+      "calcium": 746,
+      "carbs": 0.68,
+      "cholesterol": 89,
+      "fat": 30.3,
+      "fiber": 0,
+      "iron": 0.72,
+      "kcal": 373,
+      "potassium": 81,
+      "protein": 24.5,
+      "saturatedFat": 19.1,
+      "sodium": 600,
+      "sugar": 0.5,
+      "vitaminD": 0.6
+     },
+     "reason": "About 3 tbsp finely grated, between the 2 tbsp and 1/4 cup recipes",
+     "source": {
+      "usda": {
+       "id": 170844,
+       "name": "Cheese, monterey"
+      }
+     }
+    },
+    {
+     "grams": 20,
+     "gramsHigh": 30,
+     "gramsLow": 12,
+     "id": "2BE5AFA3-2E70-4BC9-97C9-4C2450AF78A3",
+     "isHidden": false,
+     "name": "Avocado slice",
+     "per100": {
+      "calcium": 12,
+      "carbs": 8.53,
+      "cholesterol": 0,
+      "fat": 14.7,
+      "fiber": 6.7,
+      "iron": 0.55,
+      "kcal": 160,
+      "potassium": 485,
+      "protein": 2,
+      "saturatedFat": 2.13,
+      "sodium": 7,
+      "sugar": 0.66,
+      "vitaminD": 0
+     },
+     "reason": "One large slice, about 1/7 of a peeled avocado",
+     "source": {
+      "usda": {
+       "id": 2709223,
+       "name": "Avocado, raw"
+      }
+     }
+    },
+    {
+     "grams": 40,
+     "gramsHigh": 65,
+     "gramsLow": 22,
+     "id": "E1038531-246C-4B88-A45E-B8A40938B029",
+     "isHidden": false,
+     "name": "Tomato, onion, jalapeño and cilantro",
+     "per100": {
+      "calcium": 11,
+      "carbs": 3.7,
+      "cholesterol": 0,
+      "fat": 0.14,
+      "fiber": 1.1,
+      "iron": 0.23,
+      "kcal": 17,
+      "potassium": 157,
+      "protein": 0.71,
+      "saturatedFat": 0.023,
+      "sodium": 443,
+      "sugar": 2.13,
+      "vitaminD": 0
+     },
+     "reason": "About 1/4 cup diced vegetables, slightly cooked down",
+     "source": {
+      "usda": {
+       "id": 2709737,
+       "name": "Salsa, pico de gallo"
+      }
+     }
+    },
+    {
+     "grams": 8,
+     "gramsHigh": 13,
+     "gramsLow": 4,
+     "id": "317A5FA6-1B72-49F3-8AE4-E36F1E487EA9",
+     "isHidden": true,
+     "name": "Cooking oil",
+     "per100": {
+      "calcium": 0,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0.16,
+      "kcal": 900,
+      "potassium": 0,
+      "protein": 0,
+      "saturatedFat": 13.4,
+      "sodium": 0,
+      "sugar": 0,
+      "vitaminD": 0
+     },
+     "reason": "Recipes use 1/2 to 1 tbsp per taco, some stays in the pan",
+     "source": {
+      "usda": {
+       "id": 2710180,
+       "name": "Vegetable oil, NFS"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.46,
+   "question": "How full was the taco: closer to one egg's worth of filling or two?",
+   "research": {
+    "facts": [
+     {
+      "text": "The migas taco recipe credited to Reyna and Maritza Vazquez of Veracruz All Natural (from The Tacos of Texas) yields 1 serving with 2 beaten eggs, 1/2 cup broken tortilla chips, 1 tablespoon oil and 1/4 cup Monterey Jack cheese.",
+      "url": "https://tarasmulticulturaltable.com/the-tacos-of-texas-cookbook-review-and-migas-taco/"
+     },
+     {
+      "text": "The same 1-serving recipe also has 1/4 cup each of diced tomato, diced onion and chopped cilantro, 1 slice of avocado, and 1 corn or flour tortilla of unspecified size.",
+      "url": "https://tarasmulticulturaltable.com/the-tacos-of-texas-cookbook-review-and-migas-taco/"
+     },
+     {
+      "text": "Female Foodie's home version, developed from videos and cooking demonstrations at Veracruz All Natural, fills 4 very large tacos with 4 large eggs, 1/2 cup grated Monterey Jack, 2 tablespoons olive oil, 2 handfuls of corn chips and 4 large avocado slices.",
+      "url": "https://www.femalefoodie.com/recipes/veracruz-all-natural-migas-breakfast-tacos-recipe/"
+     },
+     {
+      "text": "Female Foodie's version calls for medium corn or flour tortillas at least 6 inches in diameter.",
+      "url": "https://www.femalefoodie.com/recipes/veracruz-all-natural-migas-breakfast-tacos-recipe/"
+     },
+     {
+      "text": "Time Out says Veracruz uses handmade corn tortillas and griddled chips sautéed with tomato, onion, jalapeño and cilantro, then adds an egg, thinly grated white cheese and a slice of avocado.",
+      "url": "https://timeout.com/austin/restaurants/best-tacos-in-austin"
+     },
+     {
+      "text": "The Infatuation says the migas taco comes packed full of eggs with pico and crispy homemade tortilla chips, but gives no portion size.",
+      "url": "https://theinfatuation.com/austin/reviews/veracruz-all-natural"
+     },
+     {
+      "text": "A loose home copycat, not the restaurant's figure, lists 230 kcal, 12 g fat, 9 g carbs and 8 g protein per taco, with 6 eggs and 3 oz cheese spread over 8 tacos.",
+      "url": "https://withthewoodruffs.com/?p=987"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Veracruz All Natural (Austin, TX) sells this taco, per reviews and a cookbook recipe. I found no published nutrition, and could not open its menu or allergen PDFs, so current ingredients and serving weight are unverified. The recipe credited to its owners makes 1 serving: 2 eggs, 1/2 cup broken tortilla chips, 1 tbsp oil, 1/4 cup Monterey Jack, 1/4 cup each tomato, onion and cilantro, 1 avocado slice, 1 corn or flour tortilla. A separate home version developed from the truck's cooking demos uses about half per taco: 1 egg, 2 tbsp cheese, 1/2 tbsp oil, on a tortilla at least 6 inches wide. The shop's actual portion is unknown; reviewers call it packed with eggs. Tortillas are handmade corn."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Migas taco on corn tortilla"
+  }
+ },
+ {
+  "id": "padellaPici",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 575,
+  "referenceRange": [
+   420,
+   730
+  ],
+  "analysis": {
+   "confidence": 0.62,
+   "items": [
+    {
+     "grams": 190,
+     "gramsHigh": 235,
+     "gramsLow": 150,
+     "id": "5F33DE65-1755-4B5E-94B6-3D4180F04053",
+     "isHidden": false,
+     "name": "Pici pasta, cooked",
+     "per100": {
+      "calcium": 6,
+      "carbs": 24.9,
+      "cholesterol": 33,
+      "fat": 1.05,
+      "iron": 1.14,
+      "kcal": 131,
+      "potassium": 24,
+      "protein": 5.15,
+      "saturatedFat": 0.15,
+      "sodium": 6
+     },
+     "reason": "About 130 g fresh flour-and-water pasta (about 90 g flour), boiled to about 190 g",
+     "source": {
+      "usda": {
+       "id": 169728,
+       "name": "Pasta, fresh-refrigerated, plain, cooked"
+      }
+     }
+    },
+    {
+     "grams": 31,
+     "gramsHigh": 42,
+     "gramsLow": 22,
+     "id": "77C22CD9-3152-4231-8B64-3D62263DC6F7",
+     "isHidden": true,
+     "name": "Butter in sauce",
+     "per100": {
+      "calcium": 24,
+      "carbs": 0.06,
+      "cholesterol": 215,
+      "fat": 81.1,
+      "fiber": 0,
+      "iron": 0.02,
+      "kcal": 717,
+      "potassium": 24,
+      "protein": 0.85,
+      "saturatedFat": 50.5,
+      "sodium": 11,
+      "sugar": 0.06,
+      "vitaminD": 0
+     },
+     "reason": "Published recipes give 27.5-40 g per serving, with a little left on the plate",
+     "source": {
+      "usda": {
+       "id": 173430,
+       "name": "Butter, without salt"
+      }
+     }
+    },
+    {
+     "grams": 26,
+     "gramsHigh": 35,
+     "gramsLow": 18,
+     "id": "8C15066A-B53F-48CB-AB8C-8D69B9C1AAEA",
+     "isHidden": false,
+     "name": "Parmesan and pecorino, grated",
+     "per100": {
+      "calcium": 1180,
+      "carbs": 3.22,
+      "cholesterol": 68,
+      "fat": 25,
+      "fiber": 0,
+      "iron": 0.82,
+      "kcal": 392,
+      "potassium": 92,
+      "protein": 35.8,
+      "saturatedFat": 14.8,
+      "sodium": 1180,
+      "sugar": 0.11,
+      "vitaminD": 0.5
+     },
+     "reason": "Published recipes give 25-27.5 g per serving, melted into the sauce",
+     "source": {
+      "usda": {
+       "id": 170848,
+       "name": "Cheese, parmesan, hard"
+      }
+     }
+    },
+    {
+     "grams": 25,
+     "gramsHigh": 45,
+     "gramsLow": 10,
+     "id": "2FA582CB-368B-4FF2-8B3F-86C12FBF5D05",
+     "isHidden": false,
+     "name": "Pasta water in sauce",
+     "per100": {
+      "carbs": 1.8,
+      "fat": 0,
+      "fiber": 0.1,
+      "kcal": 8,
+      "protein": 0.2,
+      "saturatedFat": 0,
+      "sodium": 350,
+      "sugar": 0
+     },
+     "reason": "A few spoonfuls of salted, starchy cooking water emulsified into the sauce, plus pepper and lemon",
+     "source": {
+      "modelEstimate": {}
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0,
+   "question": "Did you eat the whole plate yourself, or share it?",
+   "research": {
+    "facts": [
+     {
+      "text": "Padella Borough's own menu page (menu dated Tuesday 29th December) lists \"Pici cacio & pepe\" at £13.50, with no nutrition information or portion weight.",
+      "url": "https://www.padella.co/borough"
+     },
+     {
+      "text": "The menu offers extra 24-month aged Parmesan for 50p, which would be additional to the dish if ordered.",
+      "url": "https://www.padella.co/borough"
+     },
+     {
+      "text": "Padella's recipe as published by RTÉ serves 4 and uses 500 g fresh pici, 110 g unsalted butter, 110 g finely grated Parmesan, about 1 heaped tsp black pepper and a squeeze of lemon juice.",
+      "url": "https://www.rte.ie/lifestyle/recipes/2025/0910/1532796-how-to-make-padellas-pici-cacio-e-pepe"
+     },
+     {
+      "text": "Divided by 4, the RTÉ recipe gives about 125 g fresh pici (uncooked weight), 27.5 g butter and 27.5 g Parmesan per serving.",
+      "url": "https://www.rte.ie/lifestyle/recipes/2025/0910/1532796-how-to-make-padellas-pici-cacio-e-pepe"
+     },
+     {
+      "text": "Padella's recipe as published by Time Out in 2020 serves 4 and uses dough of 375 g white bread flour, 180 ml water and 1 tbsp olive oil, plus 160 g unsalted butter and 100 g Parmesan.",
+      "url": "https://www.timeout.com/london/news/padella-has-shared-the-recipe-for-its-iconic-pici-cacio-e-pepe-042120"
+     },
+     {
+      "text": "Divided by 4, the Time Out recipe gives about 94 g flour, 40 g butter, 25 g Parmesan and 0.25 tbsp olive oil per serving.",
+      "url": "https://www.timeout.com/london/news/padella-has-shared-the-recipe-for-its-iconic-pici-cacio-e-pepe-042120"
+     },
+     {
+      "text": "The pici is boiled for 5 to 6 minutes in salted water, then tossed in the butter, pepper, lemon and pasta-water sauce and finished with melted Parmesan.",
+      "url": "https://www.timeout.com/london/news/padella-has-shared-the-recipe-for-its-iconic-pici-cacio-e-pepe-042120"
+     },
+     {
+      "text": "Time Out reports that the restaurant's version uses hand-rolled pici with pecorino, aged Parmesan, butter and pasta cooking water, and it gives no portion weight.",
+      "url": "https://www.timeout.com/london/restaurants/hype-dish-padellas-beautifully-beige-pici-cacio-e-pepe"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Padella Borough (London, UK) currently lists \"Pici cacio & pepe\" at £13.50. The menu page gives no calories or portion weight, and I found no restaurant portion weight elsewhere. The dish is thick, hand-rolled flour-and-water pasta, boiled, then tossed in an emulsion of butter, cheese, black pepper and pasta water. Padella's shared home recipes, each serving 4, are the best proxy. Per serving (my division), the RTÉ version gives about 125 g fresh pici, 27.5 g butter and 27.5 g Parmesan. The Time Out version gives about 94 g flour, 40 g butter, 25 g Parmesan and a little olive oil. The two differ mainly in butter. The restaurant's actual serving may differ from these home-recipe portions."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Padella pici cacio e pepe"
+  }
+ },
+ {
+  "id": "padellaPappardelle",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 537,
+  "referenceRange": [
+   460,
+   850
+  ],
+  "analysis": {
+   "confidence": 0.5,
+   "items": [
+    {
+     "grams": 170,
+     "gramsHigh": 215,
+     "gramsLow": 135,
+     "id": "257963FF-1850-4E38-99B5-4165FCF7C5FB",
+     "isHidden": false,
+     "name": "Fresh egg pappardelle, cooked",
+     "per100": {
+      "calcium": 6,
+      "carbs": 24.9,
+      "cholesterol": 33,
+      "fat": 1.05,
+      "iron": 1.14,
+      "kcal": 131,
+      "potassium": 24,
+      "protein": 5.15,
+      "saturatedFat": 0.15,
+      "sodium": 6
+     },
+     "reason": "About 100 g fresh pasta raw, gaining roughly 60 to 70% water when boiled",
+     "source": {
+      "usda": {
+       "id": 169728,
+       "name": "Pasta, fresh-refrigerated, plain, cooked"
+      }
+     }
+    },
+    {
+     "grams": 130,
+     "gramsHigh": 175,
+     "gramsLow": 95,
+     "id": "CB9CE2D5-B909-4876-8196-A27DF301C7A0",
+     "isHidden": false,
+     "name": "Slow-cooked beef shin ragu",
+     "per100": {
+      "calcium": 9,
+      "carbs": 1.58,
+      "cholesterol": 63,
+      "fat": 6.36,
+      "fiber": 0.4,
+      "iron": 2.05,
+      "kcal": 149,
+      "potassium": 264,
+      "protein": 21.7,
+      "saturatedFat": 2.39,
+      "sodium": 363,
+      "sugar": 1.06,
+      "vitaminD": 0.1
+     },
+     "reason": "About half a cup of dense ragu, around 65 g cooked shin plus reduced sauce",
+     "source": {
+      "usda": {
+       "id": 2706370,
+       "name": "Beef with tomato-based sauce"
+      }
+     }
+    },
+    {
+     "grams": 12,
+     "gramsHigh": 20,
+     "gramsLow": 6,
+     "id": "115C092D-1EBE-4891-AD6B-68642420F32E",
+     "isHidden": false,
+     "name": "Parmesan, grated",
+     "per100": {
+      "calcium": 950,
+      "carbs": 4.33,
+      "cholesterol": 86,
+      "fat": 29.5,
+      "iron": 0.14,
+      "kcal": 405,
+      "potassium": 74,
+      "protein": 30.1,
+      "saturatedFat": 17.2,
+      "sodium": 1050,
+      "sugar": 0.638,
+      "vitaminD": 0
+     },
+     "reason": "Generous grated topping, about 2 to 3 tbsp",
+     "source": {
+      "usda": {
+       "id": 2259795,
+       "name": "Cheese, parmesan, grated, refrigerated"
+      }
+     }
+    },
+    {
+     "grams": 10,
+     "gramsHigh": 20,
+     "gramsLow": 3,
+     "id": "44CB6486-910C-41AD-85BF-7D2AE947091A",
+     "isHidden": true,
+     "name": "Butter for finishing the sauce",
+     "per100": {
+      "calcium": 24,
+      "carbs": 0.06,
+      "cholesterol": 215,
+      "fat": 81.1,
+      "fiber": 0,
+      "iron": 0.02,
+      "kcal": 717,
+      "potassium": 24,
+      "protein": 0.85,
+      "saturatedFat": 51.4,
+      "sodium": 643,
+      "sugar": 0.06,
+      "transFat": 3.28,
+      "vitaminD": 0
+     },
+     "reason": "About 2 tsp; typical when tossing ragu with pasta, not confirmed by the restaurant",
+     "source": {
+      "usda": {
+       "id": 173410,
+       "name": "Butter, salted"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.1,
+   "question": "Did you eat the whole plate yourself, or share it?",
+   "research": {
+    "facts": [
+     {
+      "text": "Padella's website lists branches at Borough Market, Shoreditch and Soho, and features pappardelle with 8 hours Hereford beef shin ragu at £16.50.",
+      "url": "https://www.padella.co/"
+     },
+     {
+      "text": "The Borough Market menu dated Tuesday 29th December lists \"Pappardelle with 8 hours Hereford beef shin ragu\" at £16.50, with no calories, allergens or portion weight shown.",
+      "url": "https://www.padella.co/borough-market/"
+     },
+     {
+      "text": "Extra 24-month aged Parmesan is a separate 50p add-on on the Borough Market menu.",
+      "url": "https://www.padella.co/borough-market/"
+     },
+     {
+      "text": "A 2018 reviewer said each Padella dish is topped with \"copious amounts of grated parmesan\", and that dishes look small but are filling enough.",
+      "url": "https://www.sweetmonday.co.uk/blog/2018/07/london-eats-padella.html"
+     },
+     {
+      "text": "A London x London review suggests two pastas plus one starter between two people, so about one pasta dish each.",
+      "url": "https://www.londonxlondon.com/padella-review/"
+     },
+     {
+      "text": "An unofficial home recreation of the Trullo/Padella-style ragu serves 4 using 500g beef shin joints, 400g pappardelle, 2 tbsp olive oil, 2 tbsp double cream, 450g canned tomatoes, 300ml red wine and 300ml beef stock, plus parmesan to serve.",
+      "url": "https://noseychef.com/2019/01/28/ragu-di-stinco-con-pappardelle/"
+     },
+     {
+      "text": "A commenter on that recreation thought Padella's version contained cream and the author agreed it probably had a little, but this is not confirmed by the restaurant.",
+      "url": "https://noseychef.com/2019/01/28/ragu-di-stinco-con-pappardelle/"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Padella (London; Borough Market, Shoreditch, Soho) sells \"Pappardelle with 8 hours Hereford beef shin ragu\", £16.50 on the Borough Market menu dated 29 December. The menu page shows no calories, allergens or portion weight, and I found no official recipe or gram weight. Known: pappardelle, beef shin slow-cooked 8 hours. A 2018 reviewer said dishes come topped with copious grated parmesan and look small but are filling. Cream is only a blog commenter's impression; butter is unconfirmed. An unofficial home recreation uses, for 4: 500g beef shin joints, 400g pappardelle, 2 tbsp olive oil, 2 tbsp double cream, tomatoes, wine and stock, plus parmesan. That is about 100g pasta and 125g raw shin each, not Padella's actual portion. Branch was not specified by the user."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Padella beef shin pappardelle"
+  }
+ },
+ {
+  "id": "contramarTostadas",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 883,
+  "referenceRange": [
+   680,
+   1160
+  ],
+  "analysis": {
+   "confidence": 0.66,
+   "items": [
+    {
+     "grams": 190,
+     "gramsHigh": 215,
+     "gramsLow": 150,
+     "id": "050AB096-F182-4F0E-887D-E4E3DA761379",
+     "isHidden": false,
+     "name": "Raw tuna",
+     "per100": {
+      "calcium": 4,
+      "carbs": 0,
+      "cholesterol": 39,
+      "fat": 0.49,
+      "fiber": 0,
+      "iron": 0.77,
+      "kcal": 109,
+      "potassium": 441,
+      "protein": 24.4,
+      "saturatedFat": 0.172,
+      "sodium": 45,
+      "sugar": 0,
+      "transFat": 0.016,
+      "vitaminD": 1.7
+     },
+     "reason": "4 x about 48 g; menu says 50 g per piece, raw",
+     "source": {
+      "usda": {
+       "id": 175159,
+       "name": "Fish, tuna, fresh, yellowfin, raw"
+      }
+     }
+    },
+    {
+     "grams": 56,
+     "gramsHigh": 76,
+     "gramsLow": 44,
+     "id": "4A70421D-FA33-487A-82FE-5256F992F52D",
+     "isHidden": false,
+     "name": "Fried corn tostadas",
+     "per100": {
+      "calcium": 76,
+      "carbs": 64.4,
+      "fat": 23.4,
+      "fiber": 5.8,
+      "iron": 1.53,
+      "kcal": 474,
+      "potassium": 237,
+      "protein": 6.15,
+      "saturatedFat": 7.01,
+      "sodium": 657,
+      "transFat": 0.163
+     },
+     "reason": "4 small deep-fried tortillas, about 14 g each, absorbed oil included",
+     "source": {
+      "usda": {
+       "id": 167525,
+       "name": "Tostada shells, corn"
+      }
+     }
+    },
+    {
+     "grams": 32,
+     "gramsHigh": 52,
+     "gramsLow": 16,
+     "id": "E3D1758E-6880-4397-8605-908E8BE04EA7",
+     "isHidden": false,
+     "name": "Chipotle mayonnaise",
+     "per100": {
+      "calcium": 8,
+      "carbs": 0.57,
+      "cholesterol": 42,
+      "fat": 74.8,
+      "fiber": 0,
+      "iron": 0.21,
+      "kcal": 680,
+      "potassium": 20,
+      "protein": 0.96,
+      "saturatedFat": 11.7,
+      "sodium": 635,
+      "sugar": 0.57,
+      "vitaminD": 0.2
+     },
+     "reason": "Thin spread, about 8 g per piece; recipes range from 4 g upward",
+     "source": {
+      "usda": {
+       "id": 2710204,
+       "name": "Mayonnaise, regular"
+      }
+     }
+    },
+    {
+     "grams": 60,
+     "gramsHigh": 85,
+     "gramsLow": 40,
+     "id": "DB678ABE-DFEB-411A-A392-736F7184A250",
+     "isHidden": false,
+     "name": "Avocado",
+     "per100": {
+      "calcium": 12,
+      "carbs": 8.53,
+      "cholesterol": 0,
+      "fat": 14.7,
+      "fiber": 6.7,
+      "iron": 0.55,
+      "kcal": 160,
+      "potassium": 485,
+      "protein": 2,
+      "saturatedFat": 2.13,
+      "sodium": 7,
+      "sugar": 0.66,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "One slice per piece, about 15 g each",
+     "source": {
+      "usda": {
+       "id": 171705,
+       "name": "Avocados, raw, all commercial varieties"
+      }
+     }
+    },
+    {
+     "grams": 24,
+     "gramsHigh": 38,
+     "gramsLow": 14,
+     "id": "4B9E49A9-4775-4C7E-8009-3CA02A0387B5",
+     "isHidden": false,
+     "name": "Fried leeks",
+     "per100": {
+      "carbs": 26,
+      "fat": 28,
+      "fiber": 4,
+      "kcal": 360,
+      "protein": 3,
+      "saturatedFat": 3,
+      "sodium": 60,
+      "sugar": 7
+     },
+     "reason": "Light crisp tangle, about 6 g per piece, frying oil included",
+     "source": {
+      "modelEstimate": {}
+     }
+    },
+    {
+     "grams": 20,
+     "gramsHigh": 36,
+     "gramsLow": 10,
+     "id": "487B249C-2B69-4214-9032-55D827602D57",
+     "isHidden": true,
+     "name": "Soy and orange marinade",
+     "per100": {
+      "calcium": 33,
+      "carbs": 4.93,
+      "cholesterol": 0,
+      "fat": 0.57,
+      "fiber": 0.8,
+      "iron": 1.45,
+      "kcal": 53,
+      "potassium": 435,
+      "protein": 8.14,
+      "saturatedFat": 0.073,
+      "sodium": 5490,
+      "sugar": 0.4,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 5 g clinging to the tuna on each piece; most is drained",
+     "source": {
+      "usda": {
+       "id": 174277,
+       "name": "Soy sauce made from soy and wheat (shoyu)"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.35,
+   "question": "Did you eat all 4 tostadas yourself, or share the order?",
+   "research": {
+    "facts": [
+     {
+      "text": "Contramar's menu lists \"Tostadas de atún 4 pzas. de 50 g\" at $445 MXN, so a full order is 4 tostadas.",
+      "url": "https://www.contramar.com.mx"
+     },
+     {
+      "text": "The menu states that protein weights are expressed raw (\"El gramaje expresado de las proteínas es en crudo\").",
+      "url": "https://www.contramar.com.mx"
+     },
+     {
+      "text": "The restaurant's address is Durango 200, Roma Norte, Cuauhtémoc, Ciudad de México.",
+      "url": "https://www.contramar.com.mx"
+     },
+     {
+      "text": "Gabriela Cámara's published recipe makes 8 tostadas from 8 corn tortillas, 340 g raw sashimi-grade tuna, 30 g chipotle mayonnaise, 1 avocado in 8 slices and 140 g leek.",
+      "url": "https://www.masterclass.com/articles/gabriela-camaras-tuna-tostada-recipe"
+     },
+     {
+      "text": "In that recipe the tortillas are deep-fried at 180°C for about 1 minute, and the leeks are fried in the same oil for 2 to 3 minutes.",
+      "url": "https://www.masterclass.com/articles/gabriela-camaras-tuna-tostada-recipe"
+     },
+     {
+      "text": "The recipe's marinade is 60 ml soy sauce and 60 ml orange juice for 8 tostadas, and its chipotle mayonnaise is made with egg and 180 ml grapeseed oil per batch, of which only 30 g is used.",
+      "url": "https://www.masterclass.com/articles/gabriela-camaras-tuna-tostada-recipe"
+     },
+     {
+      "text": "A Lonely Planet recipe for the dish made famous by Contramar serves 2 with 200 g tuna, 37 g mayonnaise, 40 g avocado and 25 g fried leeks on corn tostadas.",
+      "url": "https://www.lovefood.com/recipes/66297/tuna-tostadas-recipe"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Contramar, Durango 200, Roma Norte, Mexico City. Its own menu lists tostadas de atún as a full order of 4 pieces \"de 50 g\", and says protein weights are raw. This suggests about 50 g raw tuna per tostada, 200 g per order, though the menu does not spell out that the 50 g is tuna only. No nutrition is published on the menu page. Founder Gabriela Cámara's recipe (not confirmed as the exact restaurant version): deep-fried corn tortilla, chipotle mayonnaise, raw tuna marinated in soy and orange juice, fried leek, one avocado slice. Her home recipe uses less tuna, about 42 g per piece, and about 4 g mayonnaise per piece. Restaurant mayonnaise amount, tortilla size and absorbed oil were not found."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Tostadas de atún, Contramar (4 pieces)"
+  }
+ },
+ {
+  "id": "contramarTalla",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 481,
+  "referenceRange": [
+   340,
+   740
+  ],
+  "analysis": {
+   "confidence": 0.6,
+   "items": [
+    {
+     "grams": 225,
+     "gramsHigh": 340,
+     "gramsLow": 175,
+     "id": "F917A204-6E48-44E0-AB2B-E6ED865F13AF",
+     "isHidden": false,
+     "name": "Grilled snapper, edible flesh and skin",
+     "per100": {
+      "calcium": 40,
+      "carbs": 0,
+      "cholesterol": 47,
+      "fat": 1.72,
+      "fiber": 0,
+      "iron": 0.24,
+      "kcal": 128,
+      "potassium": 522,
+      "protein": 26.3,
+      "saturatedFat": 0.365,
+      "sodium": 57
+     },
+     "reason": "500 g raw whole fish x about 55% edible = 275 g raw, about 225 g after grilling",
+     "source": {
+      "usda": {
+       "id": 173699,
+       "name": "Fish, snapper, mixed species, cooked, dry heat"
+      }
+     }
+    },
+    {
+     "grams": 35,
+     "gramsHigh": 60,
+     "gramsLow": 20,
+     "id": "BAE34055-3784-48DD-A79F-92C20F3AB528",
+     "isHidden": false,
+     "name": "Red chile adobo, without oil",
+     "per100": {
+      "calcium": 7,
+      "carbs": 4.87,
+      "cholesterol": 0,
+      "fat": 0.91,
+      "fiber": 0.5,
+      "iron": 0.67,
+      "kcal": 30,
+      "potassium": 101,
+      "protein": 0.62,
+      "saturatedFat": 0.111,
+      "sodium": 547,
+      "sugar": 1.83,
+      "vitaminD": 0
+     },
+     "reason": "Thin 2 to 3 mm coat over half the fish, moist chile paste",
+     "source": {
+      "usda": {
+       "id": 2709741,
+       "name": "Enchilada sauce, red"
+      }
+     }
+    },
+    {
+     "grams": 15,
+     "gramsHigh": 28,
+     "gramsLow": 8,
+     "id": "315F3D83-E90A-406B-8047-37549317DF1F",
+     "isHidden": false,
+     "name": "Parsley and garlic rub, without oil",
+     "per100": {
+      "calcium": 138,
+      "carbs": 6.33,
+      "cholesterol": 0,
+      "fat": 0.79,
+      "fiber": 3.3,
+      "iron": 6.2,
+      "kcal": 36,
+      "potassium": 554,
+      "protein": 2.97,
+      "saturatedFat": 0.132,
+      "sodium": 56,
+      "sugar": 0.85,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Thin coat over the other half, chopped herb and garlic",
+     "source": {
+      "usda": {
+       "id": 170416,
+       "name": "Parsley, fresh"
+      }
+     }
+    },
+    {
+     "grams": 20,
+     "gramsHigh": 34,
+     "gramsLow": 10,
+     "id": "FC39F4C3-B168-4038-A786-AA15A369AED0",
+     "isHidden": true,
+     "name": "Safflower oil from rubs and grill",
+     "per100": {
+      "calcium": 0,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0,
+      "kcal": 884,
+      "potassium": 0,
+      "protein": 0,
+      "saturatedFat": 7.54,
+      "sodium": 0,
+      "sugar": 0,
+      "transFat": 0.096,
+      "vitaminD": 0
+     },
+     "reason": "Recipe uses 120 ml oil per green sauce batch; about 1.5 tbsp stays on one portion",
+     "source": {
+      "usda": {
+       "id": 171027,
+       "name": "Oil, safflower, salad or cooking, high oleic (primary safflower oil of commerce)"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.15,
+   "question": "¿Lo comiste con tortillas, frijoles u otra guarnición? Si es así, ¿cuántas tortillas y cuánto de lo demás?",
+   "research": {
+    "facts": [
+     {
+      "text": "The menu lists Pescado a la talla at 500 g, priced at $875 MXN ($1.75 MXN per gram), with the final price depending on the weight of the fish chosen.",
+      "url": "https://contramar.com.mx/english.html"
+     },
+     {
+      "text": "The dish is described as \"Whole grilled fish, house rubs\", and the Contramar version is half red adobo and half parsley rub.",
+      "url": "https://contramar.com.mx/english.html"
+     },
+     {
+      "text": "The restaurant recommends 1 kg for two people, which equals 500 g per person.",
+      "url": "https://contramar.com.mx/english.html"
+     },
+     {
+      "text": "The Spanish menu says protein weights are listed raw (\"en crudo\"), and it gives no calories or side dishes for this item.",
+      "url": "https://www.contramar.com.mx"
+     },
+     {
+      "text": "The published Contramar recipe serves 4–6 and uses 1 whole butterflied red snapper or 4 boneless skin-on fillets of 230 g each (about 920 g total).",
+      "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe"
+     },
+     {
+      "text": "The recipe's green sauce batch contains 120 ml safflower oil, 40 g parsley, 4 garlic cloves, cumin and 1 teaspoon salt.",
+      "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe"
+     },
+     {
+      "text": "The recipe coats each 230 g fillet with up to 120 ml of red or green sauce, then grills it skin-side down for 7–10 minutes on an oil-brushed grill before flipping to char the flesh.",
+      "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe"
+     },
+     {
+      "text": "The recipe suggests serving the fish with warm corn tortillas, refried beans, salsa and lime, with no amounts given.",
+      "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Contramar (Mexico City) sells \"Pescado a la talla\" at 500 g; the Contramar version is half red chile adobo, half parsley rub. It publishes no calories. The dish is a whole grilled fish and the Spanish menu says protein weights are raw, so 500 g is probably not all edible flesh; the menu gives no edible yield. Contramar suggests 1 kg for two, so 500 g is about one person's portion. Species is not stated (seasonal); the published recipe uses skin-on red snapper, butterflied and grilled. Its parsley sauce is oil-rich: 120 ml safflower oil per batch, for 4–6 servings. The recipe serves it with tortillas and refried beans, but the menu lists no sides and the user mentioned none."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Pescado a la talla, Contramar"
+  }
+ },
+ {
+  "id": "breizhComplete",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 611,
+  "referenceRange": [
+   480,
+   800
+  ],
+  "analysis": {
+   "confidence": 0.6,
+   "items": [
+    {
+     "grams": 100,
+     "gramsHigh": 130,
+     "gramsLow": 80,
+     "id": "4654DA9C-EE57-4F73-B224-58D186A87E96",
+     "isHidden": false,
+     "name": "Buckwheat galette",
+     "per100": {
+      "calcium": 126,
+      "carbs": 36.7,
+      "cholesterol": 12,
+      "fat": 2.5,
+      "fiber": 1.3,
+      "iron": 1.56,
+      "kcal": 194,
+      "potassium": 175,
+      "protein": 5.2,
+      "saturatedFat": 0.507,
+      "sodium": 628
+     },
+     "reason": "12.5 cl batter weighs about 130 g with 40 g flour; about 100 g after water loss on the griddle",
+     "source": {
+      "usda": {
+       "id": 175006,
+       "name": "Pancakes, plain, dry mix, complete, prepared"
+      }
+     }
+    },
+    {
+     "grams": 45,
+     "gramsHigh": 65,
+     "gramsLow": 30,
+     "id": "D8F4CCB9-62F1-49F1-A606-3C5BF9E0991E",
+     "isHidden": false,
+     "name": "Breton cooked ham",
+     "per100": {
+      "calcium": 24,
+      "carbs": 3.63,
+      "cholesterol": 57,
+      "fat": 8.8,
+      "fiber": 1.3,
+      "iron": 1.02,
+      "kcal": 164,
+      "potassium": 287,
+      "protein": 16.6,
+      "saturatedFat": 0.5,
+      "sodium": 814,
+      "sugar": 1,
+      "vitaminD": 0.7
+     },
+     "reason": "About one thin slice of artisan ham, 40 to 50 g",
+     "source": {
+      "usda": {
+       "id": 173864,
+       "name": "Ham, sliced, regular (approximately 11% fat)"
+      }
+     }
+    },
+    {
+     "grams": 45,
+     "gramsHigh": 65,
+     "gramsLow": 28,
+     "id": "8B6E82EE-89F9-41F8-9416-397F0358A93F",
+     "isHidden": false,
+     "name": "Comté cheese, melted",
+     "per100": {
+      "calcium": 1010,
+      "carbs": 0.36,
+      "cholesterol": 110,
+      "fat": 32.3,
+      "fiber": 0,
+      "iron": 0.17,
+      "kcal": 413,
+      "potassium": 81,
+      "protein": 29.8,
+      "saturatedFat": 18.9,
+      "sodium": 714,
+      "sugar": 0.36,
+      "vitaminD": 0.6
+     },
+     "reason": "Typical crêperie portion of grated cheese, about 40 to 50 g",
+     "source": {
+      "usda": {
+       "id": 171242,
+       "name": "Cheese, gruyere"
+      }
+     }
+    },
+    {
+     "grams": 50,
+     "gramsHigh": 58,
+     "gramsLow": 44,
+     "id": "2B592FA2-AFBC-46E4-86FF-6149E13458AF",
+     "isHidden": false,
+     "name": "Sunny-side-up egg",
+     "per100": {
+      "calcium": 56,
+      "carbs": 0.71,
+      "cholesterol": 370,
+      "fat": 9.47,
+      "fiber": 0,
+      "iron": 1.75,
+      "kcal": 143,
+      "potassium": 138,
+      "protein": 12.5,
+      "saturatedFat": 3.11,
+      "sodium": 297,
+      "sugar": 0.37,
+      "transFat": 0.038,
+      "vitaminD": 2
+     },
+     "reason": "One medium to large egg, about 50 g without shell",
+     "source": {
+      "usda": {
+       "id": 172186,
+       "name": "Egg, whole, cooked, poached"
+      }
+     }
+    },
+    {
+     "grams": 12,
+     "gramsHigh": 20,
+     "gramsLow": 7,
+     "id": "E3A3E1A0-08B7-4962-98B3-EF16A10CD7C4",
+     "isHidden": true,
+     "name": "Bordier salted butter",
+     "per100": {
+      "calcium": 24,
+      "carbs": 0.06,
+      "cholesterol": 215,
+      "fat": 81.1,
+      "fiber": 0,
+      "iron": 0.02,
+      "kcal": 717,
+      "potassium": 24,
+      "protein": 0.85,
+      "saturatedFat": 51.4,
+      "sodium": 643,
+      "sugar": 0.06,
+      "transFat": 3.28,
+      "vitaminD": 0
+     },
+     "reason": "Listed on the menu; related recipe brushes on 10 g per galette, with slightly more likely in a restaurant",
+     "source": {
+      "usda": {
+       "id": 173410,
+       "name": "Butter, salted"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.38,
+   "question": "Did it seem heavy on cheese and butter, or was there only a thin layer of Comté and little visible butter?",
+   "research": {
+    "facts": [
+     {
+      "text": "The Le Marais restaurant is at 109 Rue Vieille du Temple, 75003 Paris, and its page gives no nutrition, ingredients or size for the galette complète.",
+      "url": "https://breizhcafe.com/le-marais"
+     },
+     {
+      "text": "The galette complète is listed as artisan Breton ham, mirror egg, Comté and Bordier butter, at €12.80 on the Canal branch menu (Paris 10e) checked 25 October 2026; no size or calories are given.",
+      "url": "https://frmenus.com/breizh-cafe-menu/"
+     },
+     {
+      "text": "A guide page for the 109 Rue Vieille-du-Temple branch says the complète combines artisanal ham, Comté cheese and an organic egg.",
+      "url": "https://www.paristopten.com/restaurant/breizh-cafe/"
+     },
+     {
+      "text": "A guide page for the Marais branch lists a signature galette with artisan ham from Brittany, organic egg, Comté and churned Maison Bordier butter.",
+      "url": "https://mesprestiges.com/en/paris/places/breizh-cafe-marais"
+     },
+     {
+      "text": "A review of the Marais branch describes the complète as ham, cheese and egg on a buckwheat galette with crispy lacy edges.",
+      "url": "https://parisbymouth.com/breizh-cafe/"
+     },
+     {
+      "text": "A Breizh Café boudin galette recipe (not the complète) uses 12.5 cl of batter per galette, with batter made from 200 g buckwheat flour, 5 g salt and 0.45 L water.",
+      "url": "https://www.doitinparis.com/fr/recette-galette-breizh-cafe-25063"
+     },
+     {
+      "text": "The same boudin galette recipe uses 40 g melted slightly salted butter for 4 galettes, brushed on during cooking on a crêpière at 250 °C.",
+      "url": "https://www.doitinparis.com/fr/recette-galette-breizh-cafe-25063"
+     },
+     {
+      "text": "Another recipe credited to Breizh Café makes about 15 galettes from 500 g buckwheat flour, 2 eggs, 90 cl water and 10 cl milk, cooked in a lard-greased pan with small pieces of salted butter.",
+      "url": "https://lefooding.com/recettes/toquera-070"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Breizh Café Le Marais, 109 rue Vieille du Temple, 75003 Paris. The galette complète is one buckwheat galette with artisan Breton ham, one mirror (sunny-side-up) egg, Comté and Bordier butter. That wording comes from a third-party copy of the Canal branch's menu; pages on the Marais branch list the same ham, organic egg and Comté. I found no published calories, serving weight, diameter or filling grams. The official Marais menu PDF exists but could not be read. For scale, a Breizh Café boudin galette recipe (not the complète) uses 12.5 cl of batter per galette, made from 200 g buckwheat flour, 5 g salt and 45 cl water, plus 40 g melted butter for 4 galettes. Ham, cheese and restaurant butter amounts remain unknown."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Galette complète (ham, egg, Comté)"
+  }
+ },
+ {
+  "id": "breizhCancalaise",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 601,
+  "referenceRange": [
+   400,
+   730
+  ],
+  "analysis": {
+   "confidence": 0.5,
+   "items": [
+    {
+     "grams": 115,
+     "gramsHigh": 145,
+     "gramsLow": 90,
+     "id": "9EBF59DC-8DFD-4BFB-90E7-ABDCFEC51FFF",
+     "isHidden": false,
+     "name": "Buckwheat galette",
+     "per100": {
+      "calcium": 126,
+      "carbs": 36.7,
+      "cholesterol": 12,
+      "fat": 2.5,
+      "fiber": 1.3,
+      "iron": 1.56,
+      "kcal": 194,
+      "potassium": 175,
+      "protein": 5.2,
+      "saturatedFat": 0.507,
+      "sodium": 628
+     },
+     "reason": "One thin 30-33 cm galette, about 1.5 mm thick, cooked weight near 115 g",
+     "source": {
+      "usda": {
+       "id": 175006,
+       "name": "Pancakes, plain, dry mix, complete, prepared"
+      }
+     }
+    },
+    {
+     "grams": 110,
+     "gramsHigh": 160,
+     "gramsLow": 70,
+     "id": "F46E51C3-4132-4010-BDC4-3FDA3E871472",
+     "isHidden": false,
+     "name": "Potatoes, boiled",
+     "per100": {
+      "calcium": 8,
+      "carbs": 20,
+      "cholesterol": 0,
+      "fat": 0.1,
+      "fiber": 1.8,
+      "iron": 0.31,
+      "kcal": 86,
+      "potassium": 328,
+      "protein": 1.71,
+      "saturatedFat": 0.026,
+      "sodium": 5,
+      "sugar": 0.89,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About one medium potato, sliced, dense filling",
+     "source": {
+      "usda": {
+       "id": 170440,
+       "name": "Potatoes, boiled, cooked without skin, flesh, without salt"
+      }
+     }
+    },
+    {
+     "grams": 60,
+     "gramsHigh": 90,
+     "gramsLow": 40,
+     "id": "88D730FB-9C99-4250-AA39-771C074B4DB4",
+     "isHidden": false,
+     "name": "Smoked herring",
+     "per100": {
+      "calcium": 84,
+      "carbs": 0,
+      "cholesterol": 82,
+      "fat": 12.4,
+      "fiber": 0,
+      "iron": 1.51,
+      "kcal": 217,
+      "potassium": 447,
+      "protein": 24.6,
+      "saturatedFat": 2.79,
+      "sodium": 918,
+      "sugar": 0,
+      "vitaminD": 2.2
+     },
+     "reason": "About one small fillet in pieces, 60 g",
+     "source": {
+      "usda": {
+       "id": 173668,
+       "name": "Fish, herring, Atlantic, kippered"
+      }
+     }
+    },
+    {
+     "grams": 35,
+     "gramsHigh": 55,
+     "gramsLow": 20,
+     "id": "03217FBF-453E-414A-B5ED-BCBAFC7DA417",
+     "isHidden": false,
+     "name": "Crème fraîche",
+     "per100": {
+      "calcium": 107,
+      "carbs": 5.56,
+      "cholesterol": 52.7,
+      "fat": 18,
+      "iron": 0,
+      "kcal": 193,
+      "potassium": 154,
+      "protein": 3.07,
+      "saturatedFat": 10.7,
+      "sodium": 50
+     },
+     "reason": "About two tablespoons at 15-18 g each",
+     "source": {
+      "usda": {
+       "id": 2346387,
+       "name": "Cream, sour, full fat"
+      }
+     }
+    },
+    {
+     "grams": 15,
+     "gramsHigh": 25,
+     "gramsLow": 8,
+     "id": "F2F89EEC-6671-446C-812F-D7054D832FAE",
+     "isHidden": false,
+     "name": "Herring roe",
+     "per100": {
+      "calcium": 22,
+      "carbs": 1.5,
+      "cholesterol": 374,
+      "fat": 6.42,
+      "fiber": 0,
+      "iron": 0.6,
+      "kcal": 143,
+      "potassium": 221,
+      "protein": 22.3,
+      "saturatedFat": 1.46,
+      "sodium": 91,
+      "sugar": 0,
+      "vitaminD": 12.1
+     },
+     "reason": "About one tablespoon as garnish",
+     "source": {
+      "usda": {
+       "id": 175132,
+       "name": "Fish, roe, mixed species, raw"
+      }
+     }
+    },
+    {
+     "grams": 9,
+     "gramsHigh": 16,
+     "gramsLow": 4,
+     "id": "245C83BE-6DCD-4ABE-92A1-B58A6B35B9B3",
+     "isHidden": true,
+     "name": "Butter for cooking",
+     "per100": {
+      "calcium": 24,
+      "carbs": 0.06,
+      "cholesterol": 215,
+      "fat": 81.1,
+      "fiber": 0,
+      "iron": 0.02,
+      "kcal": 717,
+      "potassium": 24,
+      "protein": 0.85,
+      "saturatedFat": 51.4,
+      "sodium": 643,
+      "sugar": 0.06,
+      "transFat": 3.28,
+      "vitaminD": 0
+     },
+     "reason": "Galettes are usually brushed with butter, about two teaspoons; not confirmed for this one",
+     "source": {
+      "usda": {
+       "id": 173410,
+       "name": "Butter, salted"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.6,
+   "question": "Did you eat the whole galette, and roughly how much crème fraîche came with it (one spoonful or several)?",
+   "research": {
+    "facts": [
+     {
+      "text": "Time Out describes the Marais branch's Cancalaise as a buckwheat galette made with potato, smoked herring from Brittany and herring roe.",
+      "url": "https://www.timeout.com/paris/en/restaurants/breizh-cafe"
+     },
+     {
+      "text": "A review of the 109 rue Vieille-du-Temple branch lists the Cancalaise as potatoes, artisanally smoked herring, farm crème fraîche and herring roe prepared like caviar.",
+      "url": "https://www.gillespudlowski.com/?p=16221"
+     },
+     {
+      "text": "Time Out France calls the Cancalaise the cult order at Le Marais, filled with potatoes, smoked herring and herring roe, with galettes priced at €6.50-16.50 each and no size given.",
+      "url": "https://www.timeout.fr/paris/restaurants/breizh-cafe-le-marais"
+     },
+     {
+      "text": "Breizh Café says its galettes are made from 100% organic Brittany IGP buckwheat flour, stone-ground and gluten-free; its home page gives no nutrition or serving sizes.",
+      "url": "https://www.breizhcafe.com/"
+     },
+     {
+      "text": "The official Le Marais page confirms the address, 109 rue Vieille du Temple, 75003 Paris, and that it serves buckwheat galettes, but gives no nutrition or serving size.",
+      "url": "https://en.breizhcafe.com/le-marais"
+     },
+     {
+      "text": "David Lebovitz reports that Breizh Café's galettes are freshly made with organic buckwheat flour and that its butter is from Jean-Yves Bordier.",
+      "url": "https://www.davidlebovitz.com/?p=685"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Breizh Café Le Marais, 109 rue Vieille-du-Temple, Paris 3e. La Cancalaise is a savoury buckwheat galette filled with potatoes, smoked herring, farm crème fraîche and herring roe. Two Time Out reviews and a food-blog review tie it to this branch; the cream is named only in the blog review. The current Marais menu could not be read (PDF), so whether it is on the menu today is unverified. No nutrition, weights or galette size were found, so portions must be estimated. The batter flour is 100% organic Breton buckwheat. No page read says whether butter is used to cook this galette. No egg, cheese or ham is listed in the descriptions read."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "La Cancalaise buckwheat galette"
+  }
+ },
+ {
+  "id": "bongoSalmonSujiko",
+  "expected": "confirm",
+  "isConfirmed": true,
+  "kcal": 282,
+  "referenceRange": [
+   240,
+   420
+  ],
+  "analysis": {
+   "confidence": 0.72,
+   "items": [
+    {
+     "grams": 148,
+     "gramsHigh": 175,
+     "gramsLow": 125,
+     "id": "C36DC3A0-AD62-4F76-84CE-927315814CE3",
+     "isHidden": false,
+     "name": "Cooked white rice (Koshihikari)",
+     "per100": {
+      "calcium": 1,
+      "carbs": 28.7,
+      "cholesterol": 0,
+      "fat": 0.19,
+      "iron": 0.2,
+      "kcal": 130,
+      "potassium": 26,
+      "protein": 2.36,
+      "saturatedFat": 0.051,
+      "sodium": 0,
+      "vitaminD": 0
+     },
+     "reason": "Between the weighed 178 g piece and the stated 150-170 g rice portion",
+     "source": {
+      "usda": {
+       "id": 168932,
+       "name": "Rice, white, short-grain, cooked, unenriched"
+      }
+     }
+    },
+    {
+     "grams": 23,
+     "gramsHigh": 33,
+     "gramsLow": 14,
+     "id": "2589BCC5-9493-46DD-87C5-F403CC379B42",
+     "isHidden": false,
+     "name": "Baked salted salmon, flaked",
+     "per100": {
+      "calcium": 14,
+      "carbs": 0,
+      "cholesterol": 95,
+      "fat": 4.83,
+      "fiber": 0,
+      "iron": 0.71,
+      "kcal": 154,
+      "potassium": 550,
+      "protein": 25.8,
+      "saturatedFat": 1.08,
+      "sodium": 64
+     },
+     "reason": "About half of a roughly 45 g filling, boneless flakes",
+     "source": {
+      "usda": {
+       "id": 172000,
+       "name": "Fish, salmon, chum, cooked, dry heat"
+      }
+     }
+    },
+    {
+     "grams": 22,
+     "gramsHigh": 32,
+     "gramsLow": 13,
+     "id": "32401055-F088-48D0-9259-E8E32949638B",
+     "isHidden": false,
+     "name": "Sujiko (cured salmon roe)",
+     "per100": {
+      "calcium": 28,
+      "carbs": 1.92,
+      "cholesterol": 479,
+      "fat": 8.23,
+      "fiber": 0,
+      "iron": 0.77,
+      "kcal": 204,
+      "potassium": 283,
+      "protein": 28.6,
+      "saturatedFat": 1.87,
+      "sodium": 117
+     },
+     "reason": "About half of a roughly 45 g filling, dense roe",
+     "source": {
+      "usda": {
+       "id": 174239,
+       "name": "Fish, roe, mixed species, cooked, dry heat"
+      }
+     }
+    },
+    {
+     "grams": 3,
+     "gramsHigh": 4,
+     "gramsLow": 2,
+     "id": "7C8CD150-C430-4EE0-887A-D95F0D5E4F5D",
+     "isHidden": false,
+     "name": "Nori",
+     "per100": {
+      "calcium": 372,
+      "carbs": 52.4,
+      "cholesterol": 0,
+      "fat": 4.01,
+      "fiber": 5.6,
+      "iron": 25,
+      "kcal": 298,
+      "potassium": 1240,
+      "protein": 31.8,
+      "saturatedFat": 1.36,
+      "sodium": 575,
+      "sugar": 3.04,
+      "vitaminD": 0
+     },
+     "reason": "About one full 3 g sheet wrapped around a large onigiri",
+     "source": {
+      "usda": {
+       "id": 2709988,
+       "name": "Seaweed, dried"
+      }
+     }
+    },
+    {
+     "grams": 0.8,
+     "gramsHigh": 1.5,
+     "gramsLow": 0.4,
+     "id": "361E1B79-B01F-4A0C-AED6-B8A4411D200A",
+     "isHidden": true,
+     "name": "Salt on the rice",
+     "per100": {
+      "calcium": 24,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 0,
+      "fiber": 0,
+      "iron": 0.33,
+      "kcal": 0,
+      "potassium": 8,
+      "protein": 0,
+      "saturatedFat": 0,
+      "sodium": 38800,
+      "sugar": 0,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Thin rub of salt from the palms, part of the shop's method",
+     "source": {
+      "usda": {
+       "id": 173468,
+       "name": "Salt, table"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.02,
+   "question": "Do you know the total weight of the onigiri, or was it a regular size with no extra rice or filling?",
+   "research": {
+    "facts": [
+     {
+      "text": "A product review weighed Bongo's sujiko + salmon (すじこ+さけ) onigiri at 178.0 g for one piece, priced at 700 yen at the time.",
+      "url": "https://360life.shinyusha.co.jp/articles/-/46581"
+     },
+     {
+      "text": "The same review weighed the salmon-only onigiri at 162.5 g and the plain nori onigiri with no filling at 160.5 g.",
+      "url": "https://360life.shinyusha.co.jp/articles/-/46581"
+     },
+     {
+      "text": "The review gives the address as 2-27-5 Kita-Otsuka, Toshima-ku, Tokyo, and says it is Bongo's only store.",
+      "url": "https://360life.shinyusha.co.jp/articles/-/46581"
+     },
+     {
+      "text": "An article on the shop says one onigiri has about 170 g of rice and at least 50 g of filling, and measures about 10 cm in base and height.",
+      "url": "https://kaigo-postseven.com/119744"
+     },
+     {
+      "text": "Another article on the shop's method says one onigiri uses 150 g of rice, rising to about 200 g for some fillings.",
+      "url": "https://chanto.jp.net/articles/-/1004028?display=b"
+     },
+     {
+      "text": "The shop's own site says its salmon is oven-baked with small bones removed by hand, and lists salmon at 500 yen and sujiko at 800 yen as single fillings.",
+      "url": "https://www.onigiribongo.info/おにぎり大百科/"
+     },
+     {
+      "text": "The shop's own site says it uses Koshihikari rice grown in Niigata and offers onigiri with custom toppings.",
+      "url": "https://www.onigiribongo.info/"
+     },
+     {
+      "text": "In the shop owner's method, salt equal to about one finger joint per onigiri is rubbed on the palms, and the rice is shaped loosely in portions of about 100 g and 70 g.",
+      "url": "https://kaigo-postseven.com/119755"
+     }
+    ],
+    "isConfirmed": true,
+    "summary": "Onigiri Bongo, Kita-Otsuka, Tokyo (its only store per a review). The shop's pages I read list no calories or weights. The sujiko + salmon combination is confirmed: a review measured one at 178.0 g total. Other articles describe bigger pieces: about 150 g rice (up to about 200 g for some fillings), or about 170 g rice plus at least 50 g filling, implying about 220 g or more. So the total is roughly 178–220+ g. Made with Niigata Koshihikari rice, salt rubbed on the hands, nori, oven-baked deboned salmon and sujiko (salmon roe). No source read mentions added oil or mayonnaise in this combination. The split between salmon and sujiko was not found."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Onigiri Bongo salmon and sujiko onigiri"
+  }
+ },
+ {
+  "id": "delicaSalmonCroquette",
+  "expected": "cannotConfirm",
+  "isConfirmed": false,
+  "kcal": 407,
+  "referenceRange": null,
+  "analysis": {
+   "confidence": 0.5,
+   "items": [
+    {
+     "grams": 110,
+     "gramsHigh": 150,
+     "gramsLow": 80,
+     "id": "7F2D5012-79AA-4E95-8FC2-F6522C561350",
+     "isHidden": false,
+     "name": "Salmon croquette, panko-fried",
+     "per100": {
+      "calcium": 23,
+      "carbs": 4.46,
+      "cholesterol": 83,
+      "fat": 22.1,
+      "fiber": 0.3,
+      "iron": 0.71,
+      "kcal": 285,
+      "potassium": 282,
+      "protein": 16.1,
+      "saturatedFat": 4.05,
+      "sodium": 404,
+      "sugar": 0.65,
+      "vitaminD": 7.7
+     },
+     "reason": "One deli croquette, about 9 x 6 x 2.5 cm, dense potato and salmon filling; frying oil included",
+     "source": {
+      "usda": {
+       "id": 2706552,
+       "name": "Fish, salmon cake or patty"
+      }
+     }
+    },
+    {
+     "grams": 115,
+     "gramsHigh": 175,
+     "gramsLow": 75,
+     "id": "49B382FC-FC49-417B-B883-FCDA3C59F99E",
+     "isHidden": false,
+     "name": "Hijiki and soybean salad",
+     "per100": {
+      "calcium": 126,
+      "carbs": 7.71,
+      "cholesterol": 2,
+      "fat": 3.06,
+      "fiber": 0.7,
+      "iron": 2.21,
+      "kcal": 63,
+      "potassium": 161,
+      "protein": 3.41,
+      "saturatedFat": 0.816,
+      "sodium": 382,
+      "sugar": 0.57,
+      "vitaminD": 0
+     },
+     "reason": "One deli scoop, about 2/3 cup, moist seaweed with soybeans, edamame and fried tofu; dressing included",
+     "source": {
+      "usda": {
+       "id": 2709990,
+       "name": "Seaweed, cooked, fat added"
+      }
+     }
+    },
+    {
+     "grams": 12,
+     "gramsHigh": 25,
+     "gramsLow": 0,
+     "id": "F9FEFDD5-1A34-4124-853F-314E57522D5C",
+     "isHidden": true,
+     "name": "Tonkatsu sauce",
+     "per100": {
+      "calcium": 33,
+      "carbs": 40.8,
+      "cholesterol": 0,
+      "fat": 0.63,
+      "fiber": 0.9,
+      "iron": 0.64,
+      "kcal": 172,
+      "potassium": 232,
+      "protein": 0.82,
+      "saturatedFat": 0.045,
+      "sodium": 1030,
+      "sugar": 33.2,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "About 2 teaspoons; the shop serves its croquette with this sauce",
+     "source": {
+      "usda": {
+       "id": 174523,
+       "name": "Sauce, barbecue"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.45,
+   "question": "How big was the croquette (palm-sized or smaller), and did you have just one?",
+   "research": {
+    "facts": [
+     {
+      "text": "Delica's current menu lists no salmon croquette; its only croquette is the Potato Croquette at $3.50, with no weight given.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The Potato Croquette is Russet and Yukon Gold potato with sautéed onions, breaded in house panko, fried, and served with tonkatsu sauce.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The Hijiki and Soybean Salad (vegan) contains hijiki seaweed, dried soybeans, edamame, konnyaku, daikon, mixed greens, fried tofu and wolfberries, cooked in soy sauce.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The hijiki salad is sold as 1/2 lb for $9.00 or 1 lb for $18.00; no scoop weight is stated.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The hijiki salad is also included in several bentos, with no portion size stated.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "The menu page shows no calories or other nutrition figures for the croquette, hijiki salad or salmon items.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "Salmon items on the current menu are Salmon Poke Don, Spicy Salmon Roll and Salmon Chowder, none of them a croquette.",
+      "url": "https://www.delicasf.com/menu"
+     },
+     {
+      "text": "A third-party menu with different, lower croquette prices also lists a Crab Croquette of Dungeness crab in creamy béchamel, lightly breaded and fried, with no size given.",
+      "url": "https://www.allmenus.com/ca/san-francisco/61824-delica/menu/"
+     }
+    ],
+    "isConfirmed": false,
+    "summary": "Delica (Ferry Building, San Francisco) is the right place, but only half the order is confirmed. The hijiki salad is on its current menu; a salmon croquette is not. The only croquette listed there is potato: panko-breaded, fried, served with tonkatsu sauce. An older third-party menu also shows a crab croquette with béchamel. The user's item could be a special or a different croquette; I could not verify its filling or size. The hijiki salad is seaweed with soybeans, edamame, konnyaku, daikon, greens, fried tofu and wolfberries, cooked in soy sauce. It is sold by the 1/2 lb and 1 lb; the weight of a \"scoop\" is not given. I found no published nutrition or croquette weight. The menu PDF was unreadable, and Yelp and the ordering page were blocked."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Salmon croquette and hijiki salad"
+  }
+ },
+ {
+  "id": "cheeseBoardPepperoni",
+  "expected": "cannotConfirm",
+  "isConfirmed": false,
+  "kcal": 649,
+  "referenceRange": null,
+  "analysis": {
+   "confidence": 0.5,
+   "items": [
+    {
+     "grams": 230,
+     "gramsHigh": 310,
+     "gramsLow": 175,
+     "id": "2FB6664C-5B6F-4107-84A2-DCB0527D1A2F",
+     "isHidden": false,
+     "name": "Pepperoni pizza, thin crust",
+     "per100": {
+      "calcium": 153,
+      "carbs": 32,
+      "cholesterol": 25,
+      "fat": 11.9,
+      "fiber": 2.3,
+      "iron": 2.52,
+      "kcal": 282,
+      "potassium": 195,
+      "protein": 11.7,
+      "saturatedFat": 5.09,
+      "sodium": 620,
+      "sugar": 3.26,
+      "vitaminD": 0
+     },
+     "reason": "2 slices x about 115 g each, 1/8 of a 14-16 inch thin sourdough pie; oil and cheese included",
+     "source": {
+      "usda": {
+       "id": 2708639,
+       "name": "Pizza with pepperoni, from restaurant or fast food, thin crust"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.12,
+   "question": "Cheese Board says its pizzas never have meat: was this their vegetarian pizza of the day, or pepperoni slices from another shop?",
+   "research": {
+    "facts": [
+     {
+      "text": "Cheese Board's own page says \"Our pizzas never have meat and are topped with organic and local ingredients whenever possible,\" so pepperoni does not appear to be sold.",
+      "url": "https://cheeseboardcollective.coop/about-our-pizza/"
+     },
+     {
+      "text": "Listed prices before tax are $3.25 per slice, $13 per half pizza and $26 per whole pizza, with no slice weight or pie diameter given.",
+      "url": "https://cheeseboardcollective.coop/about-our-pizza/"
+     },
+     {
+      "text": "The About Our Pizza page contains no nutrition information.",
+      "url": "https://cheeseboardcollective.coop/about-our-pizza/"
+     },
+     {
+      "text": "The pizza listed for 12/29 is topped with house-made tomato sauce, fresh Belfiore mozzarella, mozzarella, garlic olive oil and basil.",
+      "url": "https://cheeseboardcollective.coop/"
+     },
+     {
+      "text": "The pizza is described as one type of vegetarian pizza with cheeses from the Cheese Board on a thin sourdough crust.",
+      "url": "https://www.visitberkeley.com/directory/cheese-board-collective-culinary-adventures/"
+     },
+     {
+      "text": "A 2014 article says the shop makes one always-vegetarian pie per day and gives slice buyers one extra mini taster slice.",
+      "url": "https://www.foodrepublic.com/2014/01/30/whats-up-with-the-taster-slices-at-berkeleys-all-world-cheese-board-pizza"
+     }
+    ],
+    "isConfirmed": false,
+    "summary": "Cheese Board Pizza (1512 Shattuck Ave, Berkeley) was found, but it does not appear to sell pepperoni: its own site says its pizzas \"never have meat.\" The user may have had that day's vegetarian pizza or eaten somewhere else; the note doesn't settle which. No nutrition, slice weight or pie diameter was found. If it was Cheese Board, the item is two slices of thin sourdough-crust vegetarian pizza. A slice is priced at exactly one eighth of a whole pie ($3.25 vs $26), which suggests 1/8 pie per slice, though the site does not state this. The pizza listed for 12/29 has tomato sauce, two mozzarellas, garlic olive oil and basil. A small extra taster slice was reported in 2014."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Two pepperoni pizza slices"
+  }
+ },
+ {
+  "id": "inventedLarder",
+  "expected": "cannotConfirm",
+  "isConfirmed": false,
+  "kcal": 867,
+  "referenceRange": null,
+  "analysis": {
+   "confidence": 0.3,
+   "items": [
+    {
+     "grams": 145,
+     "gramsHigh": 200,
+     "gramsLow": 100,
+     "id": "3422A638-BCAA-43E4-B31E-87E3E3DEC165",
+     "isHidden": false,
+     "name": "Braised beef short rib, boneless",
+     "per100": {
+      "calcium": 14,
+      "carbs": 0,
+      "cholesterol": 100,
+      "fat": 22.6,
+      "fiber": 0,
+      "iron": 2.7,
+      "kcal": 305,
+      "potassium": 239,
+      "protein": 25.5,
+      "saturatedFat": 10,
+      "sodium": 70,
+      "sugar": 0,
+      "transFat": 1.43,
+      "vitaminD": 0.1
+     },
+     "reason": "Typical restaurant portion, about 5 oz cooked, dense meat",
+     "source": {
+      "usda": {
+       "id": 171222,
+       "name": "Beef, chuck, short ribs, boneless, separable lean and fat, trimmed to 0\" fat, all grades, cooked, braised"
+      }
+     }
+    },
+    {
+     "grams": 200,
+     "gramsHigh": 280,
+     "gramsLow": 130,
+     "id": "F0C1185C-29F3-4F5A-93DA-CF9E34CAF38C",
+     "isHidden": false,
+     "name": "White rice, cooked",
+     "per100": {
+      "calcium": 10,
+      "carbs": 28.2,
+      "cholesterol": 0,
+      "fat": 0.28,
+      "fiber": 0.4,
+      "iron": 1.2,
+      "kcal": 130,
+      "potassium": 35,
+      "protein": 2.69,
+      "saturatedFat": 0.077,
+      "sodium": 1,
+      "sugar": 0.05,
+      "vitaminD": 0
+     },
+     "reason": "Assumed base, about 1.25 cups at 160 g per cup",
+     "source": {
+      "usda": {
+       "id": 168878,
+       "name": "Rice, white, long-grain, regular, enriched, cooked"
+      }
+     }
+    },
+    {
+     "grams": 110,
+     "gramsHigh": 170,
+     "gramsLow": 50,
+     "id": "AB35CEA4-215D-40A7-948F-94FA35CFE673",
+     "isHidden": false,
+     "name": "Mixed vegetables, cooked",
+     "per100": {
+      "calcium": 25,
+      "carbs": 13.1,
+      "cholesterol": 0,
+      "fat": 0.15,
+      "fiber": 4.4,
+      "iron": 0.82,
+      "kcal": 65,
+      "potassium": 169,
+      "protein": 2.86,
+      "saturatedFat": 0.031,
+      "sodium": 35,
+      "sugar": 3.12,
+      "transFat": 0,
+      "vitaminD": 0
+     },
+     "reason": "Assumed side of about 2/3 cup, such as carrots, greens and mushrooms",
+     "source": {
+      "usda": {
+       "id": 170472,
+       "name": "Vegetables, mixed, frozen, cooked, boiled, drained, without salt"
+      }
+     }
+    },
+    {
+     "grams": 60,
+     "gramsHigh": 95,
+     "gramsLow": 30,
+     "id": "4E524A4D-B41F-47FE-A50B-3C2D081217C4",
+     "isHidden": false,
+     "name": "Braising sauce",
+     "per100": {
+      "calcium": 6,
+      "carbs": 4.81,
+      "cholesterol": 3,
+      "fat": 2.36,
+      "fiber": 0.4,
+      "iron": 0.7,
+      "kcal": 53,
+      "potassium": 81,
+      "protein": 3.75,
+      "saturatedFat": 1.15,
+      "sodium": 633,
+      "sugar": 0.21,
+      "vitaminD": 0
+     },
+     "reason": "About 1/4 cup reduced braising liquid spooned over",
+     "source": {
+      "usda": {
+       "id": 2707145,
+       "name": "Gravy, beef"
+      }
+     }
+    },
+    {
+     "grams": 7,
+     "gramsHigh": 15,
+     "gramsLow": 3,
+     "id": "27DBC184-E45F-4D83-A059-530FFA7E5831",
+     "isHidden": true,
+     "name": "Cooking oil",
+     "per100": {
+      "calcium": 0,
+      "carbs": 0,
+      "cholesterol": 0,
+      "fat": 100,
+      "fiber": 0,
+      "iron": 0,
+      "kcal": 884,
+      "potassium": 0,
+      "protein": 0,
+      "saturatedFat": 7.36,
+      "sodium": 0,
+      "sugar": 0,
+      "transFat": 0.395,
+      "vitaminD": 0
+     },
+     "reason": "About 1.5 tsp for searing and vegetables, usual in restaurant cooking",
+     "source": {
+      "usda": {
+       "id": 172336,
+       "name": "Oil, canola"
+      }
+     }
+    }
+   ],
+   "kind": "food",
+   "plantShare": 0.21,
+   "question": "What was the base (rice, mash, noodles, polenta or greens), and roughly how much short rib was in the bowl?",
+   "research": {
+    "facts": [],
+    "isConfirmed": false,
+    "summary": "Quillmoor Larder in San Francisco could not be found. Two web searches (one by name plus dish, one on the exact name) returned no website, menu, listing or review for a food business with that name, so the braised short rib bowl is unconfirmed. No published nutrition, ingredients, cooking details or serving size are available from the place. Results only showed unrelated San Francisco restaurants and unrelated uses of the word \"Quillmoor\". The name may be misspelled, or the place may be very new or have little web presence. Any calorie estimate would have to rest on a generic braised short rib bowl and the user's own photo or portion description, not on data from this place."
+   },
+   "servings": 1,
+   "shareEaten": 1,
+   "title": "Braised short rib bowl"
+  }
+ }
+]

@@ -13,7 +13,8 @@ public struct Profile: Codable, Equatable, Sendable {
     }
 
     public var sex: Sex
-    public var birthDate: Date
+    /// A wall-calendar day, so travel can't change a person's age.
+    public var birthDate: StreakTracker.Day
     public var heightCm: Double
     public var weightKg: Double
     public var workouts: Workouts
@@ -25,7 +26,7 @@ public struct Profile: Codable, Equatable, Sendable {
     public var diet: Diet
 
     public init(
-        sex: Sex, birthDate: Date, heightCm: Double, weightKg: Double, workouts: Workouts, goal: Goal,
+        sex: Sex, birthDate: StreakTracker.Day, heightCm: Double, weightKg: Double, workouts: Workouts, goal: Goal,
         targetWeightKg: Double, paceKgPerWeek: Double, diet: Diet = .balanced
     ) {
         self.sex = sex
@@ -54,7 +55,7 @@ public struct GoalPlan: Codable, Equatable, Sendable {
     public var sodiumLimit: Int
     /// Water from drinks. Food brings about a fifth more.
     public var waterMl: Int
-    /// The least we suggest for this person. Hold hand edits to this too.
+    /// The least we suggest for this person, usual workouts included. Hold hand edits to this too.
     public var minimumKcal: Int
     /// What the body burns at rest.
     public var restingKcal: Int
@@ -63,7 +64,7 @@ public struct GoalPlan: Codable, Equatable, Sendable {
     /// Daily workout burn already counted in `kcal`.
     public var exerciseKcal: Int
     public var bmi: Double
-    /// Expected change: below zero for loss, 0 when the goal is to maintain.
+    /// Expected change: below zero for loss. 0 when the goal is to maintain, unless the calorie minimum adds weight.
     public var weeklyChangeKg: Double
     /// A straight-line guess. Real loss slows as weight falls. `nil` when the goal is to maintain.
     public var goalDate: Date?
@@ -76,6 +77,8 @@ public enum PlanNote: Codable, Equatable, Sendable {
     case gainSlowed(kgPerWeek: Double)
     case raisedToMinimum(kcal: Int)
     case raisedToRestingBurn(kcal: Int)
+    /// The calorie minimum is more than this person burns, or more than their pace needs.
+    case minimumAddsWeight(kgPerWeek: Double)
     case proteinCapped(grams: Int)
     case underEighteen
     case underweight
@@ -84,13 +87,15 @@ public enum PlanNote: Codable, Equatable, Sendable {
     public var text: String {
         switch self {
         case .lossSlowed(let pace):
-            "We slowed this to \(bothUnits(pace)) a week. Faster loss is hard to keep off and costs muscle."
+            "We slowed this to \(weekly(pace)). Faster loss is hard to keep off and costs muscle."
         case .gainSlowed(let pace):
-            "We slowed this to \(bothUnits(pace)) a week, about 500 extra kcal a day."
+            "We slowed this to \(weekly(pace)), about 500 extra kcal a day."
         case .raisedToMinimum(let kcal):
             "We raised this to \(kcal) kcal a day. Go lower only with a clinician's help."
         case .raisedToRestingBurn(let kcal):
-            "We raised this to \(kcal) kcal a day, about what your body burns at rest."
+            "We raised this to \(kcal) kcal a day, so what is left after workouts covers what your body burns at rest."
+        case .minimumAddsWeight(let pace):
+            "At that many calories you may gain about \(weekly(pace))."
         case .proteinCapped(let grams):
             "We held protein to \(grams) g so it stays within the advised share of your calories."
         case .underEighteen:
@@ -124,7 +129,7 @@ public enum PlanRefusal: Error, Equatable, Sendable {
             case .height: "Check your height."
             case .weight: "Check your weight."
             case .targetWeight: "Check your target weight."
-            case .pace: "Pick a weekly pace above zero."
+            case .pace: "Pick a weekly pace of 0.01 kg (0.03 lb) or more."
             }
         case .alreadyUnderweight:
             "Your weight is already low for your height, so we can't plan weight loss. Please talk to a clinician."
@@ -142,22 +147,24 @@ public enum PlanRefusal: Error, Equatable, Sendable {
 public enum GoalPlanner {
     // CDC and NHS: 18.5 is the bottom of the healthy BMI range for adults.
     static let lowestHealthyBmi = 18.5
+    // WHO growth reference 2007, BMI for age: thinness is 2 SD under the median. Ages 10 to 17, the higher of the girls'
+    // and boys' values.
+    static let lowestTeenBmi = [13.7, 14.1, 14.5, 14.9, 15.5, 16.0, 16.5, 16.9]
     // Hall 2008, doi 10.1038/sj.ijo.0803720: the common rule is 32.2 MJ per kg, about 7,700 kcal. It is only an average.
-    static let kcalPerKg = 7700.0
+    static let kcalPerKg = IntakeHistory.kcalPerKg
     // NHS "Lose weight": 0.5 to 1 kg a week. CDC: 1 to 2 lb. We also stop at 1% of body weight, so small people get a gentler cap.
     static let fastestLossKg = 1.0
     static let fastestLossShare = 0.01
     // NHS "Healthy ways to gain weight": 300 to 500 extra kcal a day.
     static let largestSurplus = 500.0
+    // Our own choice: 11 kcal a day. Much less is lost when we round to whole calories.
+    static let slowestPaceKg = 0.01
     // Loucks 2011, doi 10.1080/02640414.2011.588958, ties harm to eating under 30 kcal per kg of lean mass after exercise.
-    // By Cunningham 1980 (500 + 22 x lean kg) that is 0.91 to 0.99 x resting burn at 45 to 60 kg lean. We use 1.
+    // By Cunningham 1980 (500 + 22 x lean kg) that is 0.91 to 0.99 x resting burn at 45 to 60 kg lean. We use 1, then
+    // add the workouts.
     static let restingFloor = 1.0
     // Our own choice: a smaller deficit is lost in the error of the resting burn equation.
     static let smallestDeficit = 50.0
-
-    public static func bmi(weightKg: Double, heightCm: Double) -> Double {
-        weightKg / (heightCm * heightCm / 10_000)
-    }
 
     /// Lowest weight at this height that we accept as a loss target.
     public static func lowestTargetKg(heightCm: Double) -> Double {
@@ -165,8 +172,12 @@ public enum GoalPlanner {
     }
 
     public static func plan(for profile: Profile, on today: Date, calendar: Calendar) throws(PlanRefusal) -> GoalPlan {
-        let age = calendar.dateComponents(
-            [.year], from: calendar.startOfDay(for: profile.birthDate), to: calendar.startOfDay(for: today)
+        // The caller's calendar may be Islamic, with shorter years, so only its time zone counts here.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = .gmt
+        let age = gregorian.dateComponents(
+            [.year], from: profile.birthDate.noon(in: gregorian),
+            to: StreakTracker.Day(today, calendar: calendar).noon(in: gregorian)
         ).year ?? -1
         guard (10...110).contains(age) else { throw .badInput(.age) }
         guard (100...250).contains(profile.heightCm) else { throw .badInput(.height) }
@@ -178,37 +189,43 @@ public enum GoalPlanner {
         let cutsMacro = [.highProtein, .lowCarb, .keto].contains(profile.diet)
         let diet = isMinor && cutsMacro ? .balanced : profile.diet
         let weight = profile.weightKg
-        let bodyMassIndex = bmi(weightKg: weight, heightCm: profile.heightCm)
+        let bmi = BodyMassIndex(kg: weight, cm: profile.heightCm)
         if goal != .maintain { try checkTarget(profile, goal: goal) }
 
         var notes: [PlanNote] = []
+        if isMinor ? bmi.value < lowestTeenBmi[age - 10] : bmi.band == .underweight { notes.append(.underweight) }
         if isMinor { notes.append(.underEighteen) }
-        if !isMinor && bodyMassIndex < lowestHealthyBmi { notes.append(.underweight) }
 
         let resting = restingBurn(profile, age: age)
         let maintenance = resting * activityFactor(profile.workouts)
+        let exercise = maintenance - resting * activityFactor(.zeroToTwo)
         let wanted: Double
+        var slowed: PlanNote?
         switch goal {
         case .maintain:
             wanted = maintenance.rounded()
         case .lose:
             let pace = min(profile.paceKgPerWeek, fastestLossKg, fastestLossShare * weight)
-            if pace < profile.paceKgPerWeek { notes.append(.lossSlowed(kgPerWeek: pace)) }
+            if hundredths(pace) < hundredths(profile.paceKgPerWeek) { slowed = .lossSlowed(kgPerWeek: pace) }
             wanted = (maintenance - pace * kcalPerKg / 7).rounded(.up)
         case .gain:
             let pace = min(profile.paceKgPerWeek, largestSurplus * 7 / kcalPerKg)
-            if pace < profile.paceKgPerWeek { notes.append(.gainSlowed(kgPerWeek: pace)) }
+            if hundredths(pace) < hundredths(profile.paceKgPerWeek) { slowed = .gainSlowed(kgPerWeek: pace) }
             wanted = (maintenance + pace * kcalPerKg / 7).rounded(.down)
         }
 
         // Harvard Health "Calorie counting made easy": 1,200 kcal for women and 1,500 for men unless a professional
         // supervises. The 2013 AHA/ACC/TOS guideline (doi 10.1161/01.cir.0000437739.71477.ee) starts its ranges there too.
         let leastForSex = profile.sex == .male ? 1500.0 : 1200.0
-        let floor = max(leastForSex, (resting * restingFloor).rounded(.up))
+        let floor = max(leastForSex, (resting * restingFloor + exercise).rounded(.up))
+        if goal == .lose && maintenance - floor < smallestDeficit { throw .noSafeDeficit }
         let kcal = max(wanted, floor)
-        if goal == .lose && maintenance - kcal < smallestDeficit { throw .noSafeDeficit }
+        let weeklyChange = goal == .maintain && kcal == wanted ? 0 : (kcal - maintenance) * 7 / kcalPerKg
         if kcal > wanted {
             notes.append(floor > leastForSex ? .raisedToRestingBurn(kcal: Int(kcal)) : .raisedToMinimum(kcal: Int(kcal)))
+            if hundredths(weeklyChange) > 0 { notes.append(.minimumAddsWeight(kgPerWeek: weeklyChange)) }
+        } else if let slowed {
+            notes.append(slowed)
         }
 
         let macros = splitMacros(
@@ -223,7 +240,6 @@ public enum GoalPlanner {
         // stricter, but food data rarely splits added sugar out.
         let sugar = 45 * kcal / 1000
 
-        let weeklyChange = goal == .maintain ? 0 : (kcal - maintenance) * 7 / kcalPerKg
         var goalDate: Date?
         if goal != .maintain {
             let days = ((profile.targetWeightKg - weight) / weeklyChange * 7).rounded(.up)
@@ -238,14 +254,13 @@ public enum GoalPlanner {
             sodiumLimit: age < 14 ? 1800 : 2300,
             waterMl: water(profile.sex),
             minimumKcal: Int(floor), restingKcal: Int(resting.rounded()), maintenanceKcal: Int(maintenance.rounded()),
-            exerciseKcal: Int((maintenance - resting * activityFactor(.zeroToTwo)).rounded()),
-            bmi: bodyMassIndex, weeklyChangeKg: weeklyChange, goalDate: goalDate, notes: notes)
+            exerciseKcal: Int(exercise.rounded()), bmi: bmi.value, weeklyChangeKg: weeklyChange, goalDate: goalDate, notes: notes)
     }
 
     private static func checkTarget(_ profile: Profile, goal: Profile.Goal) throws(PlanRefusal) {
         let target = profile.targetWeightKg
         guard (20...400).contains(target) else { throw .badInput(.targetWeight) }
-        guard profile.paceKgPerWeek > 0 && profile.paceKgPerWeek.isFinite else { throw .badInput(.pace) }
+        guard profile.paceKgPerWeek >= slowestPaceKg && profile.paceKgPerWeek.isFinite else { throw .badInput(.pace) }
         let lowest = lowestTargetKg(heightCm: profile.heightCm)
         if goal == .lose {
             if profile.weightKg < lowest { throw .alreadyUnderweight }
@@ -338,6 +353,12 @@ public enum BodyUnits {
         let inches = Int((centimeters / cmPerInch).rounded())
         return (inches / 12, inches % 12)
     }
+}
+
+private func hundredths(_ number: Double) -> Double { (number * 100).rounded() / 100 }
+
+private func weekly(_ kilograms: Double) -> String {
+    "\(hundredths(kilograms)) kg (\(hundredths(BodyUnits.pounds(kilograms: kilograms))) lb) a week"
 }
 
 private func bothUnits(_ kilograms: Double, rule: FloatingPointRoundingRule = .toNearestOrAwayFromZero) -> String {

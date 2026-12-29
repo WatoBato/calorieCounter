@@ -116,7 +116,7 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
     }
 
     public var healthScore: HealthScore? {
-        HealthScore.meal(total, grams: totalGrams, plantShare: plantShare, kind: kind)
+        HealthScore.meal(items, plantShare: plantShare, kind: kind)
     }
 
     /// What the user ate.
@@ -141,6 +141,8 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
             return Self.rangeWidening * (linked + unrelated) / 2 * servings * shareEaten
         }
         let middle = total.kcal
-        return max(0, middle - spread { $0.grams - $0.gramsLow })...(middle + spread { $0.gramsHigh - $0.grams })
+        let low = max(0, middle - spread { $0.grams - $0.gramsLow })
+        // `low` first: a negative or NaN count of servings then gives 0...0, not a crash.
+        return low...max(low, middle + spread { $0.gramsHigh - $0.grams })
     }
 }

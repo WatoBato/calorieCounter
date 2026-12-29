@@ -37,6 +37,8 @@ public final class FoodDatabase: Sendable {
         let index: Int
         let weight: Double
         let cost: Double
+        /// "Without cheese" holds the word, not the cheese.
+        var isDenied: Bool { weight <= IndexedName.deniedWeight }
     }
 
     private struct Match {
@@ -45,6 +47,7 @@ public final class FoodDatabase: Sendable {
         var brandWords = 0
         var hasRareBrandWord = false
         var hasMethodWord = false
+        var hasDeniedWord = false
     }
 
     public static let bundled: FoodDatabase = {
@@ -94,15 +97,23 @@ public final class FoodDatabase: Sendable {
         rankedSearch(query, limit: limit).map(\.food)
     }
 
-    /// Scores are relative to the best hit, which gets 1.
+    /// The best hit scores the share of the query it holds: 1 when it has every word, less when a word is missing.
+    /// The rest are relative to it.
     public func rankedSearch(_ query: String, limit: Int = 10) -> [(food: Food, score: Double)] {
         guard limit > 0 else { return [] }
         let query = SearchQuery(query)
         var matched: [Int: Match] = [:]
+        // "Cold" alone does not find "cold brew".
+        guard query.words.keys.contains(where: { postings[$0] != nil && !Vocabulary.vague.contains($0) })
+            || query.words.keys.allSatisfy(Vocabulary.vague.contains)
+        else { return [] }
         var totalWeight = 0.0
+        var rarities: [String: Double] = [:]
         for (word, importance) in query.words {
-            guard let hits = postings[word] else { continue }
-            let rarity = log(1 + Double(foods.count) / Double(hits.count)).squareRoot() * importance
+            let hits = postings[word] ?? []
+            let rarity = log(1 + Double(foods.count) / Double(max(1, hits.count))).squareRoot() * importance
+            rarities[word] = rarity
+            if hits.isEmpty { continue }
             totalWeight += rarity
             for hit in hits {
                 var entry = matched[hit.index] ?? Match()
@@ -119,6 +130,11 @@ public final class FoodDatabase: Sendable {
         for word in query.methodWords {
             for hit in postings[word] ?? [] { matched[hit.index]?.hasMethodWord = true }
         }
+        for word in query.denied {
+            for hit in postings[word] ?? [] {
+                if hit.isDenied { matched[hit.index]?.cost += hit.cost + 1 } else { matched[hit.index]?.hasDeniedWord = true }
+            }
+        }
 
         let pool = limit + 10
         var best: [(index: Int, score: Double)] = []
@@ -129,6 +145,7 @@ public final class FoodDatabase: Sendable {
             score *= row.cooking.fit(to: query.cooking) * (match.hasMethodWord ? 1.1 : 1)
             if !row.brand.isEmpty, match.brandWords < 2, !match.hasRareBrandWord { score *= 0.4 }
             if row.isForBabies, !query.isForBabies { score *= 0.2 }
+            if match.hasDeniedWord { score *= 0.2 }
             if best.count == pool, let last = best.last, (last.score, -last.index) >= (score, -index) { continue }
             let place = best.firstIndex { ($0.score, -$0.index) < (score, -index) } ?? best.count
             best.insert((index, score), at: place)
@@ -138,8 +155,11 @@ public final class FoodDatabase: Sendable {
             for place in best.indices where foods[best[place].index].name.lowercased().contains(phrase) { best[place].score *= 1.1 }
             best.sort { ($0.score, -$0.index) > ($1.score, -$1.index) }
         }
-        guard let top = best.first?.score, top > 0 else { return [] }
-        return best.prefix(limit).map { (foods[$0.index], $0.score / top) }
+        guard let top = best.first, top.score > 0 else { return [] }
+        let asked = rarities.filter { !Vocabulary.vague.contains($0.key) }
+        let held = asked.filter { word, _ in postings[word]?.contains { $0.index == top.index && !$0.isDenied } == true }
+        let share = asked.isEmpty ? 1 : held.values.reduce(0, +) / asked.values.reduce(0, +)
+        return best.prefix(limit).map { (foods[$0.index], $0.score / top.score * share) }
     }
 
     private static func food(from row: [Any]) -> Food? {
@@ -199,6 +219,7 @@ private struct Cooking: OptionSet {
 
 /// A USDA name split into words, each with a weight when asked for and a cost when not.
 private struct IndexedName {
+    static let deniedWeight = 0.1
     var words: [String: (weight: Double, cost: Double)] = [:]
     var brand: Set<String> = []
     var cooking: Cooking = []
@@ -237,7 +258,7 @@ private struct IndexedName {
                 var weight = 1.0
                 var cost = Vocabulary.cost(of: word)
                 if tokens.denied.contains(word) {
-                    (weight, cost) = (0.1, 0.15)
+                    (weight, cost) = (Self.deniedWeight, 0.15)
                 } else if part.isInBrackets {
                     (weight, cost) = (0.85, cost * 0.15)
                 } else if isRestaurant, position < 2 {
@@ -263,6 +284,8 @@ private struct IndexedName {
 private struct SearchQuery {
     /// Each word with its importance. In English the food comes last: "tuna salad", "kung pao chicken".
     var words: [String: Double] = [:]
+    /// Words after "no" or "without".
+    var denied: Set<String>
     var cooking: Cooking
     var methodWords: [String]
     var isForBabies: Bool
@@ -270,29 +293,44 @@ private struct SearchQuery {
     var phrase: String?
 
     init(_ text: String) {
+        let text = text.replacingOccurrences(of: Vocabulary.count, with: " ", options: [.regularExpression, .caseInsensitive])
         let tokens = Vocabulary.tokens(in: text, isQuery: true)
+        denied = tokens.denied
         cooking = tokens.cooking
         methodWords = tokens.methodWords
         isForBabies = tokens.words.contains(where: Vocabulary.babies.contains)
+        let named = tokens.words.filter { !tokens.denied.contains($0) && !Vocabulary.vague.contains($0) }
+        if named.count == 1, let usual = Vocabulary.plainFoods[named[0]] {
+            for word in usual where !denied.contains(word) { words[word] = 1 }
+            return
+        }
         // "Waffles with syrup" is mostly waffles.
-        let dish = text.range(of: " with ", options: .caseInsensitive)
-            .map { Vocabulary.tokens(in: text[..<$0.lowerBound], isQuery: true).words } ?? tokens.words
+        let dish = (text.range(of: " (with|without|no) ", options: [.regularExpression, .caseInsensitive])
+            .map { Vocabulary.tokens(in: text[..<$0.lowerBound], isQuery: true).words } ?? tokens.words)
+            .filter { !tokens.denied.contains($0) }
         // "Fried" alone still finds fried food.
         if tokens.words.isEmpty { for word in tokens.methodWords { words[word] = 1 } }
-        for word in tokens.words { words[word] = Vocabulary.vague.contains(word) ? 0.3 : dish.contains(word) ? 1 : 0.5 }
+        for word in tokens.words where !denied.contains(word) {
+            words[word] = Vocabulary.vague.contains(word) ? 0.3 : dish.contains(word) ? 1 : 0.5
+        }
         let main = text.contains(",") ? dish.first : dish.last { !Vocabulary.vague.contains($0) }
         if let main { words[main] = 1.3 }
-        if words.count > 1 { phrase = text.lowercased() }
+        if words.count > 1 { phrase = text.lowercased().replacingOccurrences(of: "’", with: "'").trimmingCharacters(in: .whitespaces) }
     }
 }
 
 private enum Vocabulary {
     static let babies: Set<String> = ["babyfood", "infant", "toddler"]
 
+    /// How much, not what: "2 eggs", "1/2 avocado", "12 oz steak". "2% milk" and "80/20 beef" stay whole.
+    static let count = #"\b\d+([.,/]\d+)?\s*(oz|ounces?|g|grams?|kg|lbs?|pounds?|ml|l|"#
+        + #"cups?|tbsp|tablespoons?|tsp|teaspoons?|slices?|pieces?)\b"#
+        + #"|^\s*(\d/\d\b|\d++([.,]\d++)?)(?![\w%/-])\s*+(?!%)"#
+
     /// Words a person adds that say little about which row to pick.
     static let vague: Set<String> = [
         "fresh", "homemade", "organic", "large", "small", "medium", "hot", "cold", "hard", "side", "bowl", "cup", "slice", "piece",
-        "plate", "deli", "style",
+        "plate", "deli", "style", "birthday",
     ]
 
     /// Words that tell nothing about the food, or that every row of its kind has.
@@ -340,7 +378,7 @@ private enum Vocabulary {
         "garbanzo": ["chickpea"], "garbanzo bean": ["chickpea"], "chick pea": ["chickpea"], "chana": ["chickpea"], "channa": ["chickpea"],
         "coriander": ["cilantro"], "aubergine": ["eggplant"], "courgette": ["zucchini"], "prawn": ["shrimp"],
         "scallion": ["onion", "green"], "yoghurt": ["yogurt"], "yogourt": ["yogurt"], "catsup": ["ketchup"],
-        "french frenchfry": ["frenchfry"], "french fried": ["frenchfry"],
+        "french frenchfry": ["frenchfry"], "french fried": ["frenchfry"], "french fry": ["frenchfry"],
         "bell pepper": ["sweet", "pepper"], "pepper bell": ["pepper", "sweet"], "capsicum": ["sweet", "pepper"],
         "pak choi": ["bokchoy"], "pak choy": ["bokchoy"], "bok choy": ["bokchoy"],
         "pot sticker": ["potsticker"], "gyoza": ["potsticker"], "mayo": ["mayonnaise"], "donut": ["doughnut"],
@@ -366,14 +404,27 @@ private enum Vocabulary {
         "mac": ["macaroni"], "big mac": ["big", "mac"], "burger": ["hamburger"], "burger king": ["burger", "king"],
         "turkey burger": ["turkey", "burger"], "chicken burger": ["chicken", "burger"],
         "veggie burger": ["veggie", "burger"], "vegetarian burger": ["veggie", "burger"], "buffalo wing": ["chicken", "wing"],
-        "milk chocolate": ["milk", "chocolate", "candy"], "sparkling water": ["club", "soda"], "seltzer": ["club", "soda"],
-        "crisp": ["potato", "chip"],
+        "milk chocolate": ["milk", "chocolate", "candy"], "hot chocolate": ["hot", "chocolate", "cocoa"],
+        "no fat": ["nonfat"], "sparkling water": ["club", "soda"], "seltzer": ["club", "soda"],
+        "crisps": ["potato", "chip"], "cold brew": ["coffee"], "penne vodka": ["pasta", "vodka", "sauce"],
+        "penne alla vodka": ["pasta", "vodka", "sauce"], "veggie": ["vegetable"],
+        "toast": ["bread", "toasted"], "french toast": ["french", "toast"], "melba toast": ["melba", "toast"],
+        "shrimp toast": ["shrimp", "toast"], "cinnamon toast": ["cinnamon", "toast"],
+        "dr pepper": ["soft", "drink", "pepper", "type"], "butter chicken": ["chicken", "curry"],
         "mince": ["ground", "beef"], "grilled cheese": ["grilled", "cheese", "sandwich"], "blt": ["bacon", "lettuce", "tomato", "sandwich"],
         "string cheese": ["mozzarella", "cheese"], "hot sauce": ["hot", "pepper", "sauce"], "spring roll": ["egg", "roll"],
         "sashimi": ["raw"],
         "baba ganoush": ["eggplant", "dip"], "caprese": ["mozzarella", "tomato", "basil"], "penne": ["pasta"], "fusilli": ["pasta"],
         "rigatoni": ["pasta"], "polenta": ["cornmeal", "mush"], "tater": ["potato"], "garden salad": ["lettuce", "salad"],
         "green salad": ["lettuce", "salad"], "side salad": ["lettuce", "salad"], "minced": ["ground"], "roast": ["roast", "roasted"],
+    ]
+
+    /// Foods that USDA words another way, when typed alone: "pizza", but not "pizza sauce". Used on queries only.
+    static let plainFoods: [String: [String]] = [
+        "bun": ["roll", "hamburger", "bun"], "cake": ["cake", "cupcake"], "chocolate": ["milk", "chocolate", "candy"],
+        "cocoa": ["hot", "chocolate", "cocoa"], "flour": ["flour", "wheat", "white"], "meatball": ["meatball", "sauce"],
+        "parmesan": ["cheese", "parmesan"], "pea": ["green", "pea"], "pizza": ["pizza", "cheese"], "salad": ["lettuce", "salad", "assorted", "vegetable"],
+        "spaghetti": ["pasta"], "veal": ["veal", "chop"], "vegetable": ["vegetable", "mixed"], "zucchini": ["squash", "summer", "zucchini"],
     ]
 
     private static let phraseStarts = Set((Array(aliases.keys) + Array(queryAliases.keys)).map { String($0.prefix { $0 != " " }) })
@@ -399,11 +450,19 @@ private enum Vocabulary {
         in text: some StringProtocol, isQuery: Bool = false
     ) -> (words: [String], denied: Set<String>, methodWords: [String], cooking: Cooking) {
         let isPlain = text.utf8.allSatisfy { $0 < 128 }
-        let plain = isPlain ? text.lowercased() : text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
-        let raw = plain.utf8.split { !isWordByte($0) }.map { singular(String(Substring($0))) }
+        // Curly quotes and the like split words, as straight ones do.
+        let plain = isPlain ? text.lowercased() : String(
+            text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).map { $0.isASCII || $0.isLetter ? $0 : " " })
+        var raw: [String] = []
+        var partEnds: Set<Int> = []
+        for part in plain.utf8.split(separator: UInt8(ascii: ",")) {
+            raw += part.split { !isWordByte($0) }.map { singular(String(Substring($0))) }
+            partEnds.insert(raw.count)
+        }
         var words: [String] = []
         var denied: Set<String> = []
-        var isDenied = false
+        /// How many of the next words are not in the food: "without meat", "no added fat".
+        var deniedLeft = 0
         var methodWords: [String] = []
         var cooking: Cooking = []
         func add(_ word: String) {
@@ -414,23 +473,37 @@ private enum Vocabulary {
             // "Condensed" tells how a soup is sold, but also names a kind of milk.
             if methods[word] == nil || word == "condensed", !ignored.contains(word), !words.contains(word) {
                 words.append(word)
-                if isDenied { denied.insert(word) }
+                if deniedLeft > 0 { denied.insert(word) }
             }
         }
         var index = 0
         next: while index < raw.count {
+            if partEnds.contains(index) { deniedLeft = 0 }
             let longest = phraseStarts.contains(raw[index]) ? min(3, raw.count - index) : 0
             for length in stride(from: longest, to: 0, by: -1) {
                 let phrase = length == 1 ? raw[index] : raw[index..<(index + length)].joined(separator: " ")
                 if let found = (isQuery ? queryAliases[phrase] : nil) ?? aliases[phrase] {
                     found.forEach(add)
+                    deniedLeft = max(0, deniedLeft - 1)
                     index += length
                     continue next
                 }
             }
-            // "Without meat", "no added fat": what follows is not in the food.
-            if raw[index] == "without" || raw[index] == "no" { isDenied = true }
+            // "No sugar added ice cream": the word tells nothing more.
+            if isQuery, raw[index] == "added", deniedLeft > 0 || denied.contains(words.last ?? "") {
+                index += 1
+                continue
+            }
             add(raw[index])
+            switch raw[index] {
+            case "without": deniedLeft = .max
+            // "No sugar ice cream" is ice cream, so in a query "no" covers one word.
+            case "no": deniedLeft = isQuery ? 1 : .max
+            case "or": if let last = words.last, denied.contains(last) { deniedLeft = max(1, deniedLeft) }
+            case "with": deniedLeft = 0
+            case "added": break
+            default: deniedLeft = max(0, deniedLeft - 1)
+            }
             index += 1
         }
         return (words, denied, methodWords, cooking)
@@ -441,11 +514,19 @@ private enum Vocabulary {
         byte >= 128 || (byte | 32) >= 97 && (byte | 32) <= 122 || byte >= 48 && byte <= 57
     }
 
+    /// Words whose plural only adds an "s", though it ends in "ies" or "ches".
+    private static let endsInE: Set<String> = [
+        "pie", "cookie", "brownie", "smoothie", "veggie", "hoagie", "calorie", "smokie", "quiche", "brioche", "ceviche",
+    ]
+
     private static func singular(_ word: String) -> String {
         if word == "fries" { return "frenchfry" }
+        // Apple crisp and crisp lettuce are not chips.
+        if word == "crisps" { return word }
         guard word.count > 3 else { return word }
+        if word.hasSuffix("s"), endsInE.contains(String(word.dropLast())) { return String(word.dropLast()) }
         if word.hasSuffix("ies") { return word.dropLast(3) + "y" }
-        if word.hasSuffix("oes") { return String(word.dropLast(2)) }
+        if ["oes", "ches", "shes", "xes"].contains(where: word.hasSuffix) { return String(word.dropLast(2)) }
         if word.hasSuffix("s"), !word.hasSuffix("ss"), !word.hasSuffix("us") { return String(word.dropLast()) }
         return word
     }

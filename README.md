@@ -9,11 +9,11 @@ An open-source iOS calorie tracker that shows its working. Take a photo, add wha
 ## What it does differently
 
 - **It listens.** Write "shrimp cake from Delica in the Ferry Building" and it reads the shop's own menu first. If it can't find the place or the dish, it says so.
-- **It measures before it guesses.** One step works out real sizes, and only then does it judge weight.
+- **It takes your measurements.** Add a size, a container or a weight, and the count gets closer.
 - **It adds up in code.** The model names foods and judges amounts. USDA data supplies the nutrition, and Swift does the sums.
 - **It shows its doubt.** Every estimate comes with a range.
 
-How close does it get? See [docs/study.md](docs/study.md), limits and all.
+How close does it get? From a photo alone, about 25% off on average. With a kitchen scale, 16%. For chain food with the place named, under 4%. See [the study](docs/study.md), limits and all.
 
 ## Try the engine
 

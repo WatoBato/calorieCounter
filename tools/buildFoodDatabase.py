@@ -18,6 +18,7 @@ nutrientFields = {
 }
 fieldOrder = ["kcal", "protein", "carbs", "fat", "fiber", "sugar", "saturatedFat", "transFat",
               "cholesterol", "sodium", "potassium", "calcium", "iron", "vitaminD"]
+sugarNumbers = ["210", "211", "212", "213", "214"]  # sucrose, glucose, fructose, lactose, maltose
 energyNumbers = ["208", "958", "957"]  # kcal, then Atwater specific, then Atwater general
 sourceNames = {"SR Legacy": "sr", "Foundation": "foundation", "Survey (FNDDS)": "survey"}
 
@@ -32,6 +33,15 @@ def readFood(food):
         if number == "269.3":  # Foundation files list total sugars (NLEA) under this number
             number = "269"
         amounts.setdefault(number, amount)
+    if "269" not in amounts and all(n in amounts for n in sugarNumbers):
+        amounts["269"] = sum(amounts[n] for n in sugarNumbers) + amounts.get("287", 0)  # 287: galactose
+    # Carbs are what is left after water, protein, fat and ash, so in raw meat they can come out just under 0.
+    if "205" in amounts:
+        amounts["205"] = max(0, amounts["205"])
+    # Some Foundation foods list fiber only by the newer method, 293. In raw potato that counts starch
+    # that cooking makes digestible, so leave fiber unknown when it is most of the carbs.
+    if "293" in amounts and amounts["293"] <= amounts.get("205", 0) / 2:
+        amounts.setdefault("291", amounts["293"])
     kcal = next((amounts[n] for n in energyNumbers if n in amounts), None)
     protein, carbs, fat = (amounts.get(n) for n in ("203", "205", "204"))
     if kcal is None and None not in (protein, carbs, fat):
@@ -45,8 +55,9 @@ def readFood(food):
     for option in sorted(food.get("foodPortions", []), key=lambda p: p.get("sequenceNumber", 99)):
         grams = option.get("gramWeight") or 0
         unit = (option.get("measureUnit") or {}).get("name", "")
+        unit = {"undetermined": "", "RACC": "reference serving"}.get(unit, unit)  # RACC: the legal reference amount
         text = option.get("portionDescription") or " ".join(
-            str(part) for part in (option.get("amount"), "" if unit == "undetermined" else unit, option.get("modifier")) if part)
+            str(part) for part in (option.get("amount"), unit, option.get("modifier")) if part)
         if grams > 0 and text and "not specified" not in text:
             portion = [text.strip(), round(grams, 1)]
             break
@@ -76,4 +87,5 @@ def main(folder, outputFile):
     print(f"wrote {len(foods)} foods, skipped {skipped} without full energy and macros")
 
 
-main(sys.argv[1], sys.argv[2])
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

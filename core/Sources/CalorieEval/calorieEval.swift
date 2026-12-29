@@ -6,6 +6,7 @@ struct CalorieEval {
     static let usage = """
         calorieEval search <words>
         calorieEval analyze [--photo file] [--note text] [--place text] [--dimensions text] [--grams n]
+        calorieEval label --photo file
         calorieEval bench --manifest file --arm direct|oneLook|photo|note|place|sizes|weight --out file [--jobs n] [--limit n]
         Options for both AI commands: --model id, --effort low|medium|high
         """
@@ -35,6 +36,11 @@ struct CalorieEval {
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
             print(String(decoding: try encoder.encode(analysis), as: UTF8.self))
             print("Total: \(Int(analysis.total.kcal)) kcal, likely \(Int(analysis.kcalRange.lowerBound)) to \(Int(analysis.kcalRange.upperBound))")
+        case "label":
+            guard let path = options["photo"] else { return print(usage) }
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys]
+            print(String(decoding: try encoder.encode(try await LabelReader(client: client).read(try loadPhoto(path))), as: UTF8.self))
         case "bench":
             guard let manifest = options["manifest"], let arm = options["arm"].flatMap(Arm.init), let output = options["out"] else { return print(usage) }
             try await runBench(

@@ -16,8 +16,8 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 | Step | State |
 | --- | --- |
 | 1. Research features and published accuracy | Done |
-| 2. Backend in `core/`, with tests | Done in this branch |
-| 3. Accuracy study, rules fixed in advance | See `docs/study.md` |
+| 2. Engine in `core/`, with tests | Done |
+| 3. Accuracy study, rules fixed in advance | Done, see [study.md](study.md) |
 | 4. Screen designs | Waiting for approval |
 | 5. SwiftUI app | Starts after approval |
 | 6. Simulator tests on GitHub Actions, within 190 minutes | With step 5 |

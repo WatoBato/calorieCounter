@@ -53,49 +53,52 @@ public struct StreakTracker: Equatable, Sendable {
     public let todayIsOpen: Bool
     /// The calendar week that holds today.
     public let week: [WeekDay]
-    /// Missed days covered by the free freeze.
+    /// Missed days in the current streak, covered by the free freeze.
     public let frozenDays: Set<Day>
     public let hasFreezeThisMonth: Bool
 
     /// Each month has one freeze. It covers a missed day by itself, and is spent only if that saves the streak.
+    /// With two missed days in a month, it goes to the later one. `longest` places the freezes afresh for each streak,
+    /// so logging one more day, however old, never lowers `current` or `longest`.
     /// Days after today are left out.
     public init(loggedDays: Set<Day>, now: Date, calendar: Calendar) {
         let today = Day(now, calendar: calendar)
-        var frozen: Set<Day> = []
-        var spentMonths: Set<Int> = []
+        let logged = loggedDays.filter { $0 <= today }
 
-        func freeze(from first: Day, upTo end: Day) -> Bool {
-            // Two missed days can only be covered when a month ends between them.
-            guard end.number - first.number <= 2 else { return false }
-            let missed = (first.number..<end.number).map(Day.init(number:))
-            let months = Set(missed.map(\.month))
-            guard months.count == missed.count, months.isDisjoint(with: spentMonths) else { return false }
-            frozen.formUnion(missed)
-            spentMonths.formUnion(months)
-            return true
+        /// Walks back from `last` to a missed day whose month has no freeze left.
+        func streak(endingOn last: Day) -> (count: Int, frozen: Set<Day>) {
+            var count = 0
+            var frozen: Set<Day> = []
+            // Missed days that only count as frozen once a logged day turns up before them.
+            var waiting: [Day] = []
+            var spentMonths: Set<Int> = []
+            var day = last
+            while true {
+                if logged.contains(day) {
+                    count += 1
+                    frozen.formUnion(waiting)
+                    waiting = []
+                } else if spentMonths.insert(day.month).inserted {
+                    waiting.append(day)
+                } else {
+                    return (count, frozen)
+                }
+                day = day.adding(-1)
+            }
         }
 
-        var run = 0
-        var longest = 0
-        var last: Day?
-        for day in loggedDays.filter({ $0 <= today }).sorted() {
-            if let last, !freeze(from: last.adding(1), upTo: day) { run = 0 }
-            run += 1
-            longest = max(longest, run)
-            last = day
-        }
-        if let last, last < today, !freeze(from: last.adding(1), upTo: today) { run = 0 }
-
-        current = run
-        self.longest = longest
-        todayIsOpen = !loggedDays.contains(today)
-        frozenDays = frozen
-        hasFreezeThisMonth = !spentMonths.contains(today.month)
+        let isOpen = !logged.contains(today)
+        let latest = streak(endingOn: isOpen ? today.adding(-1) : today)
+        current = latest.count
+        longest = logged.filter { !logged.contains($0.adding(1)) }.map { streak(endingOn: $0).count }.max() ?? 0
+        todayIsOpen = isOpen
+        frozenDays = latest.frozen
+        hasFreezeThisMonth = !latest.frozen.contains { $0.month == today.month }
         let weekStart = today.adding(-((today.weekday - calendar.firstWeekday + 7) % 7))
         week = (0..<7).map {
             let day = weekStart.adding($0)
             return WeekDay(
-                day: day, isLogged: day <= today && loggedDays.contains(day), isFrozen: frozen.contains(day), isToday: day == today)
+                day: day, isLogged: logged.contains(day), isFrozen: latest.frozen.contains(day), isToday: day == today)
         }
     }
 }
