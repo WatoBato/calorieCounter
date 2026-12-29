@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735.2 392" width="735.2" height="392" role="img">
+<title>Energy error by arm</title>
+<desc>MAE as % of mean true energy; lower is better. Whiskers: 95% interval.</desc>
+<style>
+text { font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #666666; font-variant-numeric: tabular-nums; }
+.title { font-size: 16px; font-weight: 600; fill: #191919; }
+.value { fill: #191919; }
+.surface { fill: #ffffff; stroke: #e7e7e7; }
+.grid { stroke: #e7e7e7; }
+.axis { stroke: #c2c2c2; }
+.reference { stroke: #666666; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.leader { stroke: #666666; }
+.band { fill: #666666; fill-opacity: 0.1; }
+.bar { fill: #257de0; }
+.dot { fill: #257de0; stroke: #ffffff; stroke-width: 2; paint-order: stroke; }
+.whisker { stroke: #191919; stroke-width: 1.5; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #9c9c9c; }
+  .title, .value { fill: #efefef; }
+  .surface { fill: #191919; stroke: #303030; }
+  .grid { stroke: #303030; }
+  .axis { stroke: #474747; }
+  .reference, .leader { stroke: #9c9c9c; }
+  .band { fill: #9c9c9c; fill-opacity: 0.14; }
+  .bar { fill: #338ced; }
+  .dot { fill: #338ced; stroke: #191919; }
+  .whisker { stroke: #efefef; }
+}
+</style>
+<rect class="surface" x="0.5" y="0.5" width="734.2" height="391" rx="8"/>
+<text class="title" x="24.0" y="32.0" text-anchor="start">Energy error by arm</text>
+<text x="24.0" y="52.0" text-anchor="start">MAE as % of mean true energy; lower is better. Whiskers: 95% interval.</text>
+<line class="axis" x1="115.2" y1="112.0" x2="115.2" y2="352.0"/>
+<text x="115.2" y="372.0" text-anchor="middle">0%</text>
+<line class="grid" x1="245.2" y1="112.0" x2="245.2" y2="352.0"/>
+<text x="245.2" y="372.0" text-anchor="middle">20%</text>
+<line class="grid" x1="375.2" y1="112.0" x2="375.2" y2="352.0"/>
+<text x="375.2" y="372.0" text-anchor="middle">40%</text>
+<line class="grid" x1="505.2" y1="112.0" x2="505.2" y2="352.0"/>
+<text x="505.2" y="372.0" text-anchor="middle">60%</text>
+<line class="grid" x1="635.2" y1="112.0" x2="635.2" y2="352.0"/>
+<text x="635.2" y="372.0" text-anchor="middle">80%</text>
+<text class="value" x="103.2" y="136.0" text-anchor="end">direct</text>
+<path class="bar" d="M115.2,122.0 h156.0 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-156.0 z"/>
+<line class="whisker" x1="250.5" y1="132.0" x2="305.6" y2="132.0"/>
+<line class="whisker" x1="250.5" y1="127.0" x2="250.5" y2="137.0"/>
+<line class="whisker" x1="305.6" y1="127.0" x2="305.6" y2="137.0"/>
+<text class="value" x="103.2" y="176.0" text-anchor="end">oneLook</text>
+<path class="bar" d="M115.2,162.0 h164.8 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-164.8 z"/>
+<line class="whisker" x1="255.8" y1="172.0" x2="318.1" y2="172.0"/>
+<line class="whisker" x1="255.8" y1="167.0" x2="255.8" y2="177.0"/>
+<line class="whisker" x1="318.1" y1="167.0" x2="318.1" y2="177.0"/>
+<text class="value" x="103.2" y="216.0" text-anchor="end">photo</text>
+<path class="bar" d="M115.2,202.0 h157.5 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-157.5 z"/>
+<line class="whisker" x1="255.5" y1="212.0" x2="299.6" y2="212.0"/>
+<line class="whisker" x1="255.5" y1="207.0" x2="255.5" y2="217.0"/>
+<line class="whisker" x1="299.6" y1="207.0" x2="299.6" y2="217.0"/>
+<text class="value" x="103.2" y="256.0" text-anchor="end">sizes</text>
+<path class="bar" d="M115.2,242.0 h134.1 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-134.1 z"/>
+<line class="whisker" x1="235.3" y1="252.0" x2="273.1" y2="252.0"/>
+<line class="whisker" x1="235.3" y1="247.0" x2="235.3" y2="257.0"/>
+<line class="whisker" x1="273.1" y1="247.0" x2="273.1" y2="257.0"/>
+<text class="value" x="103.2" y="296.0" text-anchor="end">weight</text>
+<path class="bar" d="M115.2,282.0 h100.5 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-100.5 z"/>
+<line class="whisker" x1="201.5" y1="292.0" x2="242.1" y2="292.0"/>
+<line class="whisker" x1="201.5" y1="287.0" x2="201.5" y2="297.0"/>
+<line class="whisker" x1="242.1" y1="287.0" x2="242.1" y2="297.0"/>
+<text class="value" x="103.2" y="336.0" text-anchor="end">predictMean</text>
+<path class="bar" d="M115.2,322.0 h415.6 q4.0,0 4.0,4.0 v12.0 q0,4.0 -4.0,4.0 h-415.6 z"/>
+<line class="whisker" x1="486.9" y1="332.0" x2="591.6" y2="332.0"/>
+<line class="whisker" x1="486.9" y1="327.0" x2="486.9" y2="337.0"/>
+<line class="whisker" x1="591.6" y1="327.0" x2="591.6" y2="337.0"/>
+<line class="reference" x1="284.9" y1="88.0" x2="284.9" y2="352.0"/>
+<text x="290.9" y="86.0" text-anchor="start">Paper, photo only 26.1%</text>
+<line class="reference" x1="327.8" y1="106.0" x2="327.8" y2="352.0"/>
+<text x="333.8" y="104.0" text-anchor="start">GPT-4.1 mini 32.7%</text>
+<rect class="surface" style="stroke: none" x="309.6" y="123.0" width="44.0" height="18"/>
+<text class="value" x="313.6" y="136.0" text-anchor="start">24.6%</text>
+<rect class="surface" style="stroke: none" x="322.1" y="163.0" width="44.0" height="18"/>
+<text class="value" x="326.1" y="176.0" text-anchor="start">26.0%</text>
+<rect class="surface" style="stroke: none" x="303.6" y="203.0" width="44.0" height="18"/>
+<text class="value" x="307.6" y="216.0" text-anchor="start">24.8%</text>
+<rect class="surface" style="stroke: none" x="277.1" y="243.0" width="44.0" height="18"/>
+<text class="value" x="281.1" y="256.0" text-anchor="start">21.3%</text>
+<rect class="surface" style="stroke: none" x="246.1" y="283.0" width="44.0" height="18"/>
+<text class="value" x="250.1" y="296.0" text-anchor="start">16.1%</text>
+<rect class="surface" style="stroke: none" x="595.6" y="323.0" width="44.0" height="18"/>
+<text class="value" x="599.6" y="336.0" text-anchor="start">64.6%</text>
+</svg>
