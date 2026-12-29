@@ -82,6 +82,22 @@ public struct MeasuredScene: Codable, Equatable, Sendable {
     public var foods: [MeasuredFood]
 }
 
+extension Research {
+    /// Drops facts whose link is not a web page.
+    var onlyWebFacts: Research {
+        var kept = self
+        kept.facts.removeAll { !["http", "https"].contains(URL(string: $0.url)?.scheme?.lowercased()) }
+        return kept
+    }
+}
+
+extension MeasuredScene {
+    /// Nil when nothing was measured, or a food would fill 100 litres.
+    var plausible: MeasuredScene? {
+        !foods.isEmpty && foods.allSatisfy { $0.volumeMl < 100_000 } ? self : nil
+    }
+}
+
 public struct MealAnalysis: Codable, Equatable, Sendable {
     public var title: String
     public var items: [MealItem]

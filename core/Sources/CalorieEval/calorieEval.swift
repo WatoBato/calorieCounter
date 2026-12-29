@@ -7,6 +7,8 @@ struct CalorieEval {
         calorieEval search <words>
         calorieEval analyze [--photo file] [--note text] [--place text] [--dimensions text] [--grams n]
         calorieEval label --photo file
+        calorieEval routinePrompt --relay url
+        calorieEval routine --relay url [--photo file] [--note text]   signIn token in RELAY_SIGN_IN, routine in ROUTINE_ID and ROUTINE_TOKEN
         calorieEval bench --manifest file --arm direct|oneLook|photo|note|place|sizes|weight --out file [--jobs n] [--limit n]
         Options for both AI commands: --model id, --effort low|medium|high
         """
@@ -36,6 +38,27 @@ struct CalorieEval {
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
             print(String(decoding: try encoder.encode(analysis), as: UTF8.self))
             print("Total: \(Int(analysis.total.kcal)) kcal, likely \(Int(analysis.kcalRange.lowerBound)) to \(Int(analysis.kcalRange.upperBound))")
+        case "routinePrompt":
+            guard let relay = options["relay"].flatMap(URL.init) else { return print(usage) }
+            print(RoutineClient.setupPrompt(relay: relay))
+        case "routine":
+            let environment = ProcessInfo.processInfo.environment
+            guard let relay = options["relay"].flatMap(URL.init), let signIn = environment["RELAY_SIGN_IN"],
+                  let id = environment["ROUTINE_ID"], let token = environment["ROUTINE_TOKEN"]
+            else { return print(usage) }
+            let request = MealRequest(photos: try options["photo"].map { [try loadPhoto($0)] } ?? [], note: options["note"] ?? "")
+            let routine = RoutineClient(routine: .init(id: id, token: token), relay: relay) { signIn }
+            let start = Date()
+            let meal = try await routine.start(request)
+            while Date().timeIntervalSince(start) < 900 {
+                try await Task.sleep(for: .seconds(5))
+                if let analysis = try await routine.collect(meal, request: request) {
+                    await routine.discard(meal)
+                    print("\(analysis.title): \(Int(analysis.total.kcal)) kcal after \(Int(Date().timeIntervalSince(start))) s")
+                    return
+                }
+            }
+            print("no answer after 15 minutes")
         case "label":
             guard let path = options["photo"] else { return print(usage) }
             let encoder = JSONEncoder()

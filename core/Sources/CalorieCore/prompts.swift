@@ -49,6 +49,23 @@ enum Prompts {
         You match foods to rows of a nutrition table. For each food, pick the id of the row that is the same food in the same state (raw, cooked, dry, sweetened, with or without fat added), or the closest row a dietitian would accept. Judge by the name first. The numbers per 100 g only help to settle a tie or to spot a row for a dry or raw form. If no row is a fair stand-in, use null. Give one choice for every food, in order.
         """
 
+    /// All steps at once, for a routine that answers a whole meal in one go.
+    static let routine = """
+        Work through three steps in order and put each result in its own part of the answer.
+
+        STEP 1, research. If the meal names a restaurant, shop, brand or packaged product, look it up by the rules below. If it names none, set research to null and don't search the web. A dish or cuisine is not a place.
+
+        \(research)
+
+        STEP 2, sizes. If there is a photo, measure by the rules below. Without one, set sizes to null.
+
+        \(measure)
+
+        STEP 3, estimate. Use the research and the sizes you found. Follow these rules.
+
+        \(estimate)
+        """
+
     static let refineNote = """
         This is a correction round. Below is the earlier answer and what the user said about it. Change what the user's words call for, keep the rest as it was, and return the full meal again. If the user states an amount, use it exactly.
         """
@@ -69,6 +86,11 @@ enum Prompts {
         "publishedKcal":\(nullableNumber),"publishedProtein":\(nullableNumber),"publishedCarbs":\(nullableNumber),"publishedFat":\(nullableNumber),"publishedUrl":{"type":["string","null"]}}}},\
         "plantShare":{"type":"number","description":"0 to 1: share of the weight that is vegetables, fruit, beans or whole grains"},\
         "confidence":{"type":"number"},"question":{"type":["string","null"]}}}
+        """
+
+    static let routineSchema = """
+        {"type":"object","additionalProperties":false,"required":["research","sizes","estimate"],"properties":{\
+        "research":{"anyOf":[{"type":"null"},\(researchSchema)]},"sizes":{"anyOf":[{"type":"null"},\(measureSchema)]},"estimate":\(estimateSchema)}}
         """
 
     static let measureSchema = """

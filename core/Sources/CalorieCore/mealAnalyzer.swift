@@ -111,11 +111,9 @@ public struct MealAnalyzer: Sendable {
         let reply = try await client.answer(ModelRequest(
             system: Prompts.research, userText: named.contextText, photos: request.photos,
             schemaJson: Prompts.researchSchema, allowsWeb: true, effort: effort))
-        do {
-            var found = try JSONDecoder().decode(Research.self, from: reply.json)
-            found.facts.removeAll { !["http", "https"].contains(URL(string: $0.url)?.scheme?.lowercased()) }
-            return found
-        } catch { throw ModelError.badAnswer("research: \(error)") }
+        do { return try JSONDecoder().decode(Research.self, from: reply.json).onlyWebFacts } catch {
+            throw ModelError.badAnswer("research: \(error)")
+        }
     }
 
     private func place(in request: MealRequest) async throws -> String? {
@@ -132,10 +130,7 @@ public struct MealAnalyzer: Sendable {
     private func measure(_ request: MealRequest) async throws -> MeasuredScene? {
         let reply = try await client.answer(ModelRequest(
             system: Prompts.measure, userText: request.contextText, photos: request.photos, schemaJson: Prompts.measureSchema, effort: effort))
-        guard let scene = try? JSONDecoder().decode(MeasuredScene.self, from: reply.json), !scene.foods.isEmpty,
-              scene.foods.allSatisfy({ $0.volumeMl < 100_000 })
-        else { return nil }
-        return scene
+        return (try? JSONDecoder().decode(MeasuredScene.self, from: reply.json))?.plausible
     }
 
     private func text(for scene: MeasuredScene) -> String {
@@ -168,6 +163,33 @@ public struct MealAnalyzer: Sendable {
         from answer: EstimateAnswer, request: MealRequest, research: Research?, sizes: MeasuredScene?
     ) async throws -> MealAnalysis {
         let rows = matchesFoodTable ? try await attempt { try await pickRows(answer.items) } : nil
+        return meal(from: answer, rows: rows, request: request, research: research, sizes: sizes)
+    }
+
+    /// Turns a routine's one answer into a meal. A routine can't be asked again cheaply, so code picks the USDA rows.
+    func meal(fromRoutine answer: RoutineAnswer, request: MealRequest) -> MealAnalysis {
+        var estimate = answer.estimate
+        estimate.items.removeAll { !($0.grams > 0) }
+        let rows = matchesFoodTable ? estimate.items.map { likelyRow(for: $0) } : nil
+        var analysis = meal(
+            from: estimate, rows: rows, request: request, research: answer.research?.onlyWebFacts, sizes: answer.sizes?.plausible)
+        if let scaleGrams = request.scaleGrams { analysis.items = MealAnalyzer.fit(analysis.items, toGrams: scaleGrams) }
+        return analysis
+    }
+
+    /// The USDA row that fits the search phrase well and agrees with the model's own figures.
+    private func likelyRow(for item: EstimateAnswer.Item) -> Food? {
+        let own = item.per100.nutrients
+        return database.rankedSearch(item.usdaQuery, limit: 12)
+            .filter { $0.score >= 0.7 }
+            .map { (food: $0.food, score: $0.score - 0.4 * MealAnalyzer.distance($0.food.per100, own)) }
+            .filter { MealAnalyzer.distance($0.food.per100, own) <= 1 }
+            .max { $0.score < $1.score }?.food
+    }
+
+    private func meal(
+        from answer: EstimateAnswer, rows: [Food?]?, request: MealRequest, research: Research?, sizes: MeasuredScene?
+    ) -> MealAnalysis {
         let items = answer.items.enumerated().map { item(from: $1, row: rows?[$0], research: research) }
         // Some replies give a percent: 70 for 0.7.
         func share(_ value: Double) -> Double { min(1, max(0, value > 2 ? value / 100 : value)) }

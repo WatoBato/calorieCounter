@@ -6,6 +6,8 @@ public struct QueuedMeal: Codable, Equatable, Sendable, Identifiable {
     public let request: MealRequest
     /// When the user logged it. The meal belongs to this day, however late it is counted.
     public let loggedAt: Date
+    /// The meal's id on the relay, once a routine is working on it.
+    public internal(set) var relayId: String?
     /// Tries that failed for a reason that may pass, such as no network.
     public internal(set) var failedTries = 0
     /// Set when waiting won't help and the user has to act. Text for the user.
@@ -39,6 +41,12 @@ public struct MealQueue: Codable, Equatable, Sendable {
     public func next(at now: Date) -> QueuedMeal? {
         if let pausedUntil, now < pausedUntil { return nil }
         return meals.first { $0.problem == nil }
+    }
+
+    /// Call when a routine has started on a meal, or with nil when it has to start again.
+    public mutating func setRelayId(_ relayId: String?, for id: UUID) {
+        guard let index = meals.firstIndex(where: { $0.id == id }) else { return }
+        meals[index].relayId = relayId
     }
 
     /// Call when a meal was counted, or when the user deletes it.
