@@ -105,6 +105,12 @@ final class AppModel {
     /// Logs a copy now.
     func logAgain(_ meal: MealAnalysis, origin: LoggedMeal.Origin, photo: String?) { log(newMeal(meal, origin: origin, photo: photo)) }
 
+    /// Puts a copy on another day, at the same time of day.
+    func copy(_ meal: LoggedMeal, to day: Day) {
+        let date = calendar.date(byAdding: .day, value: day.number - meal.day.number, to: meal.date) ?? day.noon(in: calendar)
+        log(LoggedMeal(date: date, calendar: calendar, origin: meal.origin, meal: meal.meal, photo: meal.photo, request: meal.request))
+    }
+
     func delete(_ meal: LoggedMeal) {
         change { $0.remove(mealId: meal.id) }
         Task { await health.remove(mealId: meal.id) }
@@ -127,6 +133,11 @@ final class AppModel {
         change { $0.log(entry) }
         celebrate()
         Task { await health.save(entry) }
+    }
+
+    func addBodyPhoto(_ picture: Data) {
+        guard let name = try? store.savePhoto(picture) else { return }
+        change { $0.about.bodyPhotos.append(BodyPhoto(day: today, photo: name)) }
     }
 
     func isSaved(_ meal: MealAnalysis) -> Bool { diary.about.saved.contains { !$0.isOwn && $0.meal.title == meal.title } }

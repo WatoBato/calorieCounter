@@ -3,7 +3,7 @@ import Foundation
 import Security
 
 /// The app's addresses, from Config/App.xcconfig.
-enum AppConfig {
+nonisolated enum AppConfig {
     static let accounts = url("AccountsUrl") ?? URL(string: "https://accounts.transbay.dev")!
     /// Nil until you set RELAY_URL. The user can also type one in.
     static let relay = url("RelayUrl")

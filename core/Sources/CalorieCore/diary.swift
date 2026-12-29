@@ -67,6 +67,19 @@ public struct SavedFood: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
+/// A picture of the user, to compare over time.
+public struct BodyPhoto: Codable, Equatable, Identifiable, Sendable {
+    public let id: UUID
+    public let day: Day
+    public let photo: String
+
+    public init(id: UUID = UUID(), day: Day, photo: String) {
+        self.id = id
+        self.day = day
+        self.photo = photo
+    }
+}
+
 public struct Settings: Codable, Equatable, Sendable {
     public enum Provider: String, CaseIterable, Codable, Sendable { case routine, apiKey, ownServer }
     public enum Units: String, CaseIterable, Codable, Sendable { case metric, us }
@@ -121,6 +134,8 @@ public struct Diary: Equatable, Sendable {
         public var settings = Settings()
         public var weights: [WeightEntry] = []
         public var saved: [SavedFood] = []
+        /// Oldest first.
+        public var bodyPhotos: [BodyPhoto] = []
         /// Ids of milestones reached. They stay, whatever happens to the log later.
         public var milestones: Set<String> = []
 

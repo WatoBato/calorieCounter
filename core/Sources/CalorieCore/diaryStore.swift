@@ -68,7 +68,7 @@ public struct DiaryStore: Sendable {
 
     /// Deletes photos that no meal and no saved food uses. A photo younger than a day may still be on its way in.
     public func removeUnusedPhotos(_ diary: Diary, now: Date = Date()) {
-        let used = Set(diary.days.values.flatMap(\.meals).compactMap(\.photo) + diary.about.saved.compactMap(\.photo))
+        let used = Set(diary.days.values.flatMap(\.meals).compactMap(\.photo) + diary.about.saved.compactMap(\.photo) + diary.about.bodyPhotos.map(\.photo))
         let files = (try? FileManager.default.contentsOfDirectory(at: folder.appendingPathComponent("photos"), includingPropertiesForKeys: [.creationDateKey, .contentModificationDateKey])) ?? []
         for file in files where !used.contains(file.lastPathComponent) {
             let changed = (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? now
