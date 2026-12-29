@@ -14,6 +14,7 @@ We do not start from a claim that it is accurate. The study reports what we meas
 | Set | What | Truth | Use |
 | --- | --- | --- | --- |
 | Dev | 40 Nutrition5k dishes from the official training split | Weighed ingredients | Tuning only, never reported as a result |
+| Tune | 120 more dishes from the training split | Weighed ingredients | Choosing between versions, reported only as such |
 | Test | 200 Nutrition5k dishes from the official depth test split | Weighed ingredients | Main result |
 | Restaurants | About 30 free-licence photos of chain menu items | Figures the chain publishes | Does naming the place help? |
 | Places | About 25 notes on independent places, some made up | Facts checked by hand | Does research find real facts, and own up when it can't? |
@@ -53,4 +54,4 @@ Each dish runs once per arm. We never rerun a dish because the answer looks wron
 
 ## Changes
 
-None so far.
+1. Before any test run: added the Tune set. Forty dishes were too few to tell versions apart.

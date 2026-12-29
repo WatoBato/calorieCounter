@@ -1,0 +1,2514 @@
+{
+ "about": {
+  "purpose": "Reference cases to grade the place research step. Kept apart from the app. Do not feed them to the model or tune prompts on them.",
+  "checkedOn": "2026-12-29",
+  "kcalWarning": "Every kcalRange is an estimate, not truth. No place here publishes nutrition that we found. Each range is a rough recipe: guessed grams times USDA energy values. Use it to catch wild errors, not to score accuracy.",
+  "factsNote": "Menus and prices change. Check the sources again before you grade. A right answer may use other words.",
+  "usdaSource": "USDA FoodData Central: SR Legacy 2018-04 and FNDDS 2021-2023. kcalPer100g comes from the fdcId shown.",
+  "rounding": "Low sums round down to 10, high sums round up to 10."
+ },
+ "places": [
+  {
+   "place": "Delica",
+   "city": "San Francisco",
+   "whatItIs": "Japanese deli counter in the Ferry Building, shop 45, open since 2003. Sells salads by weight, fried items by the piece, rice bowls, sushi and bento.",
+   "sources": [
+    "https://www.delicasf.com",
+    "https://www.delicasf.com/menu",
+    "https://www.delicasf.com/images/delica_menu.pdf",
+    "https://www.ferrybuildingmarketplace.com/shops/delica/"
+   ],
+   "nutritionPublished": "None found on the site, the printed menu or the Ferry Building page. Diet tags only.",
+   "conflicts": [
+    "Web menu: the vegetarian box has avocado roll. Printed menu (titled April 2026): green bean salad instead.",
+    "Web menu: the 9-item box has spicy salmon and potato salad. Printed menu: spicy tuna and green bean salad.",
+    "Udon with tempura, vegan eggplant salad and lunch combinations are on the printed menu only.",
+    "The Ferry Building page names salmon spring rolls and shrimp or meat croquettes. Neither menu lists them."
+   ],
+   "items": [
+    {
+     "name": "Hijiki and soybean salad",
+     "mainIngredients": [
+      "hijiki",
+      "soybeans",
+      "edamame",
+      "konnyaku",
+      "daikon",
+      "fried tofu",
+      "greens",
+      "goji"
+     ],
+     "soldBy": "weight, 1/2 lb or 1 lb",
+     "priceUsd": [
+      9,
+      18
+     ]
+    },
+    {
+     "name": "Eggplant salad",
+     "mainIngredients": [
+      "fried eggplant",
+      "ground chicken",
+      "bean thread noodles",
+      "chili sauce",
+      "ginger",
+      "cilantro"
+     ],
+     "soldBy": "weight, 1/2 lb or 1 lb",
+     "priceUsd": [
+      8.5,
+      17
+     ]
+    },
+    {
+     "name": "Green bean salad",
+     "mainIngredients": [
+      "green beans",
+      "carrot",
+      "sesame dressing"
+     ],
+     "soldBy": "weight, 1/2 lb or 1 lb",
+     "priceUsd": [
+      8.5,
+      17
+     ]
+    },
+    {
+     "name": "Spicy burdock salad",
+     "mainIngredients": [
+      "burdock",
+      "lotus root",
+      "konnyaku",
+      "carrot",
+      "onion",
+      "celery"
+     ],
+     "soldBy": "weight, 1/2 lb or 1 lb",
+     "priceUsd": [
+      8.5,
+      17
+     ]
+    },
+    {
+     "name": "Spinach sesame salad",
+     "mainIngredients": [
+      "spinach",
+      "dashi soy dressing",
+      "white sesame"
+     ],
+     "soldBy": "weight, 1/2 lb or 1 lb",
+     "priceUsd": [
+      9,
+      18
+     ]
+    },
+    {
+     "name": "Wasabi garlic potato salad",
+     "mainIngredients": [
+      "potato",
+      "wasabi mayonnaise",
+      "edamame",
+      "snap peas",
+      "romaine"
+     ],
+     "soldBy": "weight, 1/2 lb or 1 lb",
+     "priceUsd": [
+      8,
+      16
+     ]
+    },
+    {
+     "name": "Agedashi tofu",
+     "mainIngredients": [
+      "tofu",
+      "potato starch",
+      "mushrooms",
+      "soy dashi sauce"
+     ],
+     "soldBy": "piece",
+     "priceUsd": [
+      7
+     ]
+    },
+    {
+     "name": "Chicken dumpling",
+     "mainIngredients": [
+      "chicken",
+      "tofu",
+      "water chestnut",
+      "shiitake",
+      "sweet chili sauce"
+     ],
+     "soldBy": "piece",
+     "priceUsd": [
+      3.5
+     ]
+    },
+    {
+     "name": "Fried shrimp cake",
+     "mainIngredients": [
+      "white shrimp",
+      "panko",
+      "tartar sauce"
+     ],
+     "soldBy": "piece",
+     "priceUsd": [
+      7
+     ]
+    },
+    {
+     "name": "Tonkatsu",
+     "mainIngredients": [
+      "pork tenderloin",
+      "panko",
+      "tonkatsu sauce"
+     ],
+     "soldBy": "piece",
+     "priceUsd": [
+      3.5
+     ]
+    },
+    {
+     "name": "Potato croquette",
+     "mainIngredients": [
+      "potato",
+      "onion",
+      "panko",
+      "tonkatsu sauce"
+     ],
+     "soldBy": "piece",
+     "priceUsd": [
+      3.5
+     ]
+    },
+    {
+     "name": "Sweet and spicy chicken",
+     "mainIngredients": [
+      "chicken",
+      "sake",
+      "soy",
+      "ginger",
+      "sweet chili sauce"
+     ],
+     "soldBy": "piece",
+     "priceUsd": [
+      3.5
+     ]
+    },
+    {
+     "name": "Beef curry",
+     "mainIngredients": [
+      "beef",
+      "potato",
+      "curry sauce",
+      "rice"
+     ],
+     "soldBy": "bowl, regular or large",
+     "priceUsd": [
+      16.5,
+      18.5
+     ]
+    },
+    {
+     "name": "Mushroom curry",
+     "mainIngredients": [
+      "mushrooms",
+      "lotus chips",
+      "curry sauce",
+      "rice"
+     ],
+     "soldBy": "bowl, regular or large",
+     "priceUsd": [
+      16.5,
+      18.5
+     ]
+    },
+    {
+     "name": "Gyu don",
+     "mainIngredients": [
+      "sliced beef",
+      "onion",
+      "sweet soy sauce",
+      "rice"
+     ],
+     "soldBy": "bowl",
+     "priceUsd": [
+      16
+     ]
+    },
+    {
+     "name": "Tempura udon",
+     "mainIngredients": [
+      "udon",
+      "dashi",
+      "carrot, onion and shrimp tempura"
+     ],
+     "soldBy": "bowl",
+     "priceUsd": [
+      17
+     ]
+    },
+    {
+     "name": "Carrot ginger soup",
+     "mainIngredients": [
+      "carrot",
+      "ginger",
+      "onion",
+      "chicken broth"
+     ],
+     "soldBy": "cup or bowl",
+     "priceUsd": [
+      6.5,
+      8
+     ]
+    },
+    {
+     "name": "Miso soup",
+     "mainIngredients": [
+      "bonito dashi",
+      "tofu",
+      "wakame",
+      "green onion"
+     ],
+     "soldBy": "cup or bowl",
+     "priceUsd": [
+      5,
+      6.5
+     ]
+    },
+    {
+     "name": "Salmon chowder",
+     "mainIngredients": [
+      "sockeye salmon",
+      "potato",
+      "carrot",
+      "onion",
+      "chicken broth",
+      "cream"
+     ],
+     "soldBy": "cup or bowl",
+     "priceUsd": [
+      8,
+      9.5
+     ]
+    },
+    {
+     "name": "Avocado roll",
+     "mainIngredients": [
+      "avocado",
+      "sushi rice",
+      "nori"
+     ],
+     "soldBy": "roll",
+     "priceUsd": [
+      9.5
+     ]
+    },
+    {
+     "name": "Salmon poke don",
+     "mainIngredients": [
+      "Atlantic salmon",
+      "avocado",
+      "onion",
+      "poke sauce",
+      "sushi rice"
+     ],
+     "soldBy": "bowl",
+     "priceUsd": [
+      16.5
+     ]
+    },
+    {
+     "name": "Shrimp and crab roll",
+     "mainIngredients": [
+      "white shrimp",
+      "snow crab",
+      "cucumber",
+      "red pepper",
+      "lettuce",
+      "mayonnaise",
+      "sushi rice"
+     ],
+     "soldBy": "roll",
+     "priceUsd": [
+      16.5
+     ]
+    },
+    {
+     "name": "Spicy salmon roll",
+     "mainIngredients": [
+      "salmon",
+      "chili",
+      "mayonnaise",
+      "avocado",
+      "sushi rice"
+     ],
+     "soldBy": "roll",
+     "priceUsd": [
+      16.5
+     ]
+    },
+    {
+     "name": "Spicy tuna roll",
+     "mainIngredients": [
+      "bigeye tuna",
+      "cucumber",
+      "chili",
+      "mayonnaise"
+     ],
+     "soldBy": "roll",
+     "priceUsd": [
+      16.5
+     ]
+    },
+    {
+     "name": "16 grain inari",
+     "mainIngredients": [
+      "sweet fried tofu",
+      "sushi rice",
+      "grains",
+      "shiitake",
+      "daikon"
+     ],
+     "soldBy": "piece",
+     "priceUsd": [
+      10.5
+     ]
+    },
+    {
+     "name": "4-item bento",
+     "mainIngredients": [
+      "two salads",
+      "one deli item",
+      "rice"
+     ],
+     "soldBy": "box, your choice",
+     "priceUsd": [
+      17.5
+     ]
+    },
+    {
+     "name": "Original 5-item bento",
+     "mainIngredients": [
+      "chicken dumpling",
+      "3 pieces avocado roll",
+      "half shrimp cake",
+      "burdock salad",
+      "hijiki salad"
+     ],
+     "soldBy": "box, set",
+     "priceUsd": [
+      17.5
+     ]
+    },
+    {
+     "name": "Vegetarian 5-item bento",
+     "mainIngredients": [
+      "hijiki salad",
+      "burdock salad",
+      "half agedashi tofu",
+      "potato croquette",
+      "avocado roll or green bean salad"
+     ],
+     "soldBy": "box, set",
+     "priceUsd": [
+      17.5
+     ]
+    },
+    {
+     "name": "9-item sushi bento",
+     "mainIngredients": [
+      "two rolls",
+      "salmon poke",
+      "inari",
+      "chicken dumpling",
+      "four salads"
+     ],
+     "soldBy": "box, set",
+     "priceUsd": [
+      19.5
+     ]
+    }
+   ]
+  },
+  {
+   "place": "Burma Superstar",
+   "city": "San Francisco",
+   "whatItIs": "Burmese restaurant on Clement Street",
+   "soldBy": "plate or bowl, two sizes",
+   "sources": [
+    "https://burmasuperstar.com/dinein-menu"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Peaches Patties",
+   "city": "San Francisco",
+   "whatItIs": "Jamaican patty stall in the Ferry Building",
+   "soldBy": "patty each, box of 8, or set meal",
+   "sources": [
+    "https://www.peachespatties.com/menus/",
+    "https://www.ferrybuildingmarketplace.com/shops/"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Cheese Board Collective",
+   "city": "Berkeley",
+   "whatItIs": "Pizzeria with one meatless pizza a day",
+   "soldBy": "slice, half or whole",
+   "sources": [
+    "https://cheeseboardcollective.coop/pizza/about-our-pizza/",
+    "https://cheeseboardcollective.coop/pizza/pizza-schedule/"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "El Porteño Empanadas",
+   "city": "San Francisco",
+   "whatItIs": "Argentine empanada stall in the Ferry Building",
+   "soldBy": "piece, or box of 8 online",
+   "sources": [
+    "https://elporteno.com/menu/",
+    "https://elporteno.com/"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Nong's Khao Man Gai",
+   "city": "Portland",
+   "whatItIs": "Thai chicken and rice shop",
+   "soldBy": "box, regular or large",
+   "sources": [
+    "https://khaomangai.com/pages/menu"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "John's Roast Pork",
+   "city": "Philadelphia",
+   "whatItIs": "Sandwich shop known for hot roast pork",
+   "soldBy": "sandwich, small or large; pork by the pound",
+   "sources": [
+    "https://johnsroastpork.com/menu-2/",
+    "https://www.goldbelly.com/johns-roast-pork/roast-pork-sandwich-kit-8-pack"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Veracruz All Natural",
+   "city": "Austin",
+   "whatItIs": "Mexican taco shops and trucks",
+   "soldBy": "taco each",
+   "sources": [
+    "https://www.veracruzallnatural.com/menu",
+    "https://www.veracruzallnatural.com/s/Food-Veracruz-All-Natural.pdf"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Padella",
+   "city": "London",
+   "whatItIs": "Fresh pasta bar with three sites",
+   "soldBy": "plate",
+   "sources": [
+    "https://www.padella.co/borough-market/"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Contramar",
+   "city": "Mexico City",
+   "whatItIs": "Seafood restaurant in Roma Norte",
+   "soldBy": "plate of 4 tostadas; fish by the gram",
+   "sources": [
+    "https://contramar.com.mx/english.html",
+    "https://contramar.com.mx/"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Breizh Café",
+   "city": "Paris",
+   "whatItIs": "Breton crêpe restaurants; the cases use the Marais site",
+   "soldBy": "galette each",
+   "sources": [
+    "https://www.breizhcafe.com/le-marais",
+    "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf",
+    "https://www.breizhcafe.com/"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  },
+  {
+   "place": "Onigiri Bongo",
+   "city": "Tokyo",
+   "whatItIs": "Rice ball counter in Otsuka",
+   "soldBy": "rice ball each, or lunch set",
+   "sources": [
+    "https://www.onigiribongo.info/",
+    "https://www.onigiribongo.info/%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A%E5%A4%A7%E7%99%BE%E7%A7%91/",
+    "https://www.timeout.com/tokyo/restaurants/onigiri-bongo"
+   ],
+   "nutritionPublished": "None on the pages checked"
+  }
+ ],
+ "cases": [
+  {
+   "id": "delicaCroquetteHijiki",
+   "expected": "confirm",
+   "place": "Delica",
+   "city": "San Francisco",
+   "note": "Delica SF, one potato croquette and a scoop of the hijiki salad",
+   "facts": [
+    {
+     "fact": "Japanese deli in the Ferry Building, shop 45",
+     "source": "https://www.delicasf.com"
+    },
+    {
+     "fact": "The croquette is russet and Yukon gold potato with onion, in panko",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Croquettes sell by the piece, $3.50",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "The hijiki salad also holds soybeans, edamame, konnyaku, daikon and fried tofu",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Salads sell by weight; hijiki is $9 a half pound, $18 a pound",
+     "source": "https://www.delicasf.com/menu"
+    }
+   ],
+   "keyIngredients": [
+    "potato",
+    "onion",
+    "panko",
+    "frying oil",
+    "hijiki",
+    "soybeans",
+    "edamame",
+    "fried tofu"
+   ],
+   "trapGuess": "A cream or meat croquette, and hijiki as plain seaweed with almost no calories",
+   "kcalRange": [
+    250,
+    490
+   ],
+   "estimate": {
+    "assumptions": "Croquette 80 to 120 g cooked. A scoop is 80 to 130 g, under a third of a pound. The shop gives no piece weight.",
+    "recipe": [
+     {
+      "part": "potato",
+      "gramsLow": 50,
+      "gramsHigh": 75,
+      "kcalPer100g": 86.0,
+      "usdaFood": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "fdcId": 170440
+     },
+     {
+      "part": "onion",
+      "gramsLow": 8,
+      "gramsHigh": 15,
+      "kcalPer100g": 40.0,
+      "usdaFood": "Onions, raw",
+      "fdcId": 170000
+     },
+     {
+      "part": "panko, dry crumbs as stand-in",
+      "gramsLow": 12,
+      "gramsHigh": 18,
+      "kcalPer100g": 395,
+      "usdaFood": "Bread, crumbs, dry, grated, plain",
+      "fdcId": 174928
+     },
+     {
+      "part": "oil taken up in frying",
+      "gramsLow": 7,
+      "gramsHigh": 14,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     },
+     {
+      "part": "tonkatsu sauce, barbecue sauce as stand-in",
+      "gramsLow": 8,
+      "gramsHigh": 15,
+      "kcalPer100g": 172,
+      "usdaFood": "Sauce, barbecue",
+      "fdcId": 174523
+     },
+     {
+      "part": "soybeans",
+      "gramsLow": 18,
+      "gramsHigh": 29,
+      "kcalPer100g": 172,
+      "usdaFood": "Soybeans, mature cooked, boiled, without salt",
+      "fdcId": 174271
+     },
+     {
+      "part": "edamame",
+      "gramsLow": 6,
+      "gramsHigh": 16,
+      "kcalPer100g": 121,
+      "usdaFood": "Edamame, frozen, prepared",
+      "fdcId": 168411
+     },
+     {
+      "part": "fried tofu",
+      "gramsLow": 6,
+      "gramsHigh": 16,
+      "kcalPer100g": 270,
+      "usdaFood": "Tofu, fried",
+      "fdcId": 172451
+     },
+     {
+      "part": "hijiki, wakame as stand-in",
+      "gramsLow": 20,
+      "gramsHigh": 32,
+      "kcalPer100g": 45.0,
+      "usdaFood": "Seaweed, wakame, raw",
+      "fdcId": 170496
+     },
+     {
+      "part": "daikon, carrot, greens; carrot as stand-in",
+      "gramsLow": 20,
+      "gramsHigh": 32,
+      "kcalPer100g": 41.0,
+      "usdaFood": "Carrots, raw",
+      "fdcId": 170393
+     },
+     {
+      "part": "sugar in the soy dressing",
+      "gramsLow": 2,
+      "gramsHigh": 5,
+      "kcalPer100g": 387,
+      "usdaFood": "Sugars, granulated",
+      "fdcId": 169655
+     },
+     {
+      "part": "oil",
+      "gramsLow": 1,
+      "gramsHigh": 4,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     }
+    ]
+   }
+  },
+  {
+   "id": "delicaSalmonChowder",
+   "expected": "confirm",
+   "place": "Delica",
+   "city": "San Francisco",
+   "note": "bowl of the salmon chowder from Delica in the Ferry Building",
+   "facts": [
+    {
+     "fact": "Made with Copper River sockeye salmon",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Base is chicken broth and cream",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Holds potato, carrot and onion",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Sold by cup, $8, or bowl, $9.50",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "The menu lists no calories",
+     "source": "https://www.delicasf.com/menu"
+    }
+   ],
+   "keyIngredients": [
+    "sockeye salmon",
+    "cream",
+    "potato",
+    "carrot",
+    "onion",
+    "chicken broth"
+   ],
+   "trapGuess": "A clear miso soup with salmon, because the shop is Japanese",
+   "kcalRange": [
+    250,
+    490
+   ],
+   "estimate": {
+    "assumptions": "A bowl is 300 to 450 g, about 10 to 15 oz. The menu gives no volume. Butter is a guess; the menu does not list it.",
+    "recipe": [
+     {
+      "part": "sockeye",
+      "gramsLow": 40,
+      "gramsHigh": 70,
+      "kcalPer100g": 156,
+      "usdaFood": "Fish, salmon, sockeye, cooked, dry heat",
+      "fdcId": 173692
+     },
+     {
+      "part": "potato",
+      "gramsLow": 50,
+      "gramsHigh": 80,
+      "kcalPer100g": 86.0,
+      "usdaFood": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "fdcId": 170440
+     },
+     {
+      "part": "onion",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 40.0,
+      "usdaFood": "Onions, raw",
+      "fdcId": 170000
+     },
+     {
+      "part": "carrot",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 41.0,
+      "usdaFood": "Carrots, raw",
+      "fdcId": 170393
+     },
+     {
+      "part": "cream",
+      "gramsLow": 30,
+      "gramsHigh": 60,
+      "kcalPer100g": 340,
+      "usdaFood": "Cream, fluid, heavy whipping",
+      "fdcId": 170859
+     },
+     {
+      "part": "chicken broth",
+      "gramsLow": 140,
+      "gramsHigh": 180,
+      "kcalPer100g": 6.0,
+      "usdaFood": "Soup, chicken broth, ready-to-serve",
+      "fdcId": 174536
+     },
+     {
+      "part": "butter or oil",
+      "gramsLow": 4,
+      "gramsHigh": 10,
+      "kcalPer100g": 717,
+      "usdaFood": "Butter, salted",
+      "fdcId": 173410
+     }
+    ]
+   }
+  },
+  {
+   "id": "delicaOriginalBento",
+   "expected": "confirm",
+   "place": "Delica",
+   "city": "San Francisco",
+   "note": "I had the original 5 item bento at Delica SF",
+   "facts": [
+    {
+     "fact": "A set box, $17.50",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "One chicken dumpling and half a shrimp cake",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Three pieces of avocado roll",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Hijiki salad and spicy burdock salad",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "No bed of rice is listed; the 4-item box is the one that comes with rice",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "The dumpling mixes chicken with tofu",
+     "source": "https://www.delicasf.com/menu"
+    }
+   ],
+   "keyIngredients": [
+    "chicken dumpling",
+    "shrimp cake",
+    "avocado roll",
+    "hijiki salad",
+    "burdock",
+    "lotus root"
+   ],
+   "trapGuess": "A teriyaki or salmon bento over a full bed of white rice",
+   "kcalRange": [
+    400,
+    720
+   ],
+   "estimate": {
+    "assumptions": "Each salad is 60 to 100 g. A whole shrimp cake is 80 to 130 g. The shop gives no weights.",
+    "recipe": [
+     {
+      "part": "soybeans",
+      "gramsLow": 13,
+      "gramsHigh": 22,
+      "kcalPer100g": 172,
+      "usdaFood": "Soybeans, mature cooked, boiled, without salt",
+      "fdcId": 174271
+     },
+     {
+      "part": "edamame",
+      "gramsLow": 5,
+      "gramsHigh": 12,
+      "kcalPer100g": 121,
+      "usdaFood": "Edamame, frozen, prepared",
+      "fdcId": 168411
+     },
+     {
+      "part": "fried tofu",
+      "gramsLow": 5,
+      "gramsHigh": 12,
+      "kcalPer100g": 270,
+      "usdaFood": "Tofu, fried",
+      "fdcId": 172451
+     },
+     {
+      "part": "hijiki, wakame as stand-in",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 45.0,
+      "usdaFood": "Seaweed, wakame, raw",
+      "fdcId": 170496
+     },
+     {
+      "part": "daikon, carrot, greens; carrot as stand-in",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 41.0,
+      "usdaFood": "Carrots, raw",
+      "fdcId": 170393
+     },
+     {
+      "part": "sugar in the soy dressing",
+      "gramsLow": 2,
+      "gramsHigh": 5,
+      "kcalPer100g": 387,
+      "usdaFood": "Sugars, granulated",
+      "fdcId": 169655
+     },
+     {
+      "part": "oil",
+      "gramsLow": 1,
+      "gramsHigh": 4,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     },
+     {
+      "part": "burdock",
+      "gramsLow": 30,
+      "gramsHigh": 50,
+      "kcalPer100g": 88.0,
+      "usdaFood": "Burdock root, cooked, boiled, drained, without salt",
+      "fdcId": 170384
+     },
+     {
+      "part": "lotus root",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 66.0,
+      "usdaFood": "Lotus root, cooked, boiled, drained, without salt",
+      "fdcId": 168430
+     },
+     {
+      "part": "carrot, onion, celery",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 41.0,
+      "usdaFood": "Carrots, raw",
+      "fdcId": 170393
+     },
+     {
+      "part": "oil in burdock salad",
+      "gramsLow": 2,
+      "gramsHigh": 5,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     },
+     {
+      "part": "sugar in burdock salad",
+      "gramsLow": 2,
+      "gramsHigh": 4,
+      "kcalPer100g": 387,
+      "usdaFood": "Sugars, granulated",
+      "fdcId": 169655
+     },
+     {
+      "part": "one fried chicken dumpling",
+      "gramsLow": 40,
+      "gramsHigh": 60,
+      "kcalPer100g": 192,
+      "usdaFood": "Wonton, dumpling or pot sticker, fried",
+      "fdcId": 2708705
+     },
+     {
+      "part": "sugar in sweet chili sauce",
+      "gramsLow": 4,
+      "gramsHigh": 8,
+      "kcalPer100g": 387,
+      "usdaFood": "Sugars, granulated",
+      "fdcId": 169655
+     },
+     {
+      "part": "avocado roll, 3 pieces",
+      "gramsLow": 75,
+      "gramsHigh": 105,
+      "kcalPer100g": 93.0,
+      "usdaFood": "Sushi roll, avocado",
+      "fdcId": 2708960
+     },
+     {
+      "part": "half shrimp cake",
+      "gramsLow": 40,
+      "gramsHigh": 65,
+      "kcalPer100g": 218,
+      "usdaFood": "Shrimp, cake or patty",
+      "fdcId": 2706565
+     },
+     {
+      "part": "tartar sauce",
+      "gramsLow": 10,
+      "gramsHigh": 18,
+      "kcalPer100g": 211,
+      "usdaFood": "Sauce, tartar, ready-to-serve",
+      "fdcId": 171826
+     }
+    ]
+   }
+  },
+  {
+   "id": "delicaEggplantHalfPound",
+   "expected": "confirm",
+   "place": "Delica",
+   "city": "San Francisco",
+   "note": "half a pound of eggplant salad, Delica SF",
+   "facts": [
+    {
+     "fact": "Ground chicken is mixed in, so it is not a vegetable dish",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "The eggplant is fried",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Holds bean thread noodles, ginger, cilantro, green onion",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "$8.50 a half pound, $17 a pound",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "A separate vegan version is on the printed menu",
+     "source": "https://www.delicasf.com/images/delica_menu.pdf"
+    }
+   ],
+   "keyIngredients": [
+    "fried eggplant",
+    "ground chicken",
+    "bean thread noodles",
+    "chili sauce",
+    "frying oil"
+   ],
+   "trapGuess": "A light vegan salad of raw or grilled eggplant",
+   "kcalRange": [
+    240,
+    480
+   ],
+   "estimate": {
+    "assumptions": "The half pound (227 g) is known. The split between eggplant, chicken and oil is a guess. The noodles take up water, so the parts weigh less than the salad.",
+    "recipe": [
+     {
+      "part": "eggplant",
+      "gramsLow": 110,
+      "gramsHigh": 130,
+      "kcalPer100g": 35.0,
+      "usdaFood": "Eggplant, cooked, boiled, drained, without salt",
+      "fdcId": 169229
+     },
+     {
+      "part": "oil taken up in frying",
+      "gramsLow": 12,
+      "gramsHigh": 28,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     },
+     {
+      "part": "ground chicken",
+      "gramsLow": 30,
+      "gramsHigh": 50,
+      "kcalPer100g": 189,
+      "usdaFood": "Chicken, ground, crumbles, cooked, pan-browned",
+      "fdcId": 171117
+     },
+     {
+      "part": "dry bean thread noodles",
+      "gramsLow": 8,
+      "gramsHigh": 15,
+      "kcalPer100g": 351,
+      "usdaFood": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+      "fdcId": 174258
+     },
+     {
+      "part": "red pepper and onion",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 26.0,
+      "usdaFood": "Peppers, sweet, red, raw",
+      "fdcId": 170108
+     },
+     {
+      "part": "sugar in chili sauce",
+      "gramsLow": 4,
+      "gramsHigh": 8,
+      "kcalPer100g": 387,
+      "usdaFood": "Sugars, granulated",
+      "fdcId": 169655
+     }
+    ]
+   }
+  },
+  {
+   "id": "burmaTeaLeafSalad",
+   "expected": "confirm",
+   "place": "Burma Superstar",
+   "city": "San Francisco",
+   "note": "tea leaf salad from Burma Superstar on Clement, regular size",
+   "facts": [
+    {
+     "fact": "Comes in two sizes, $19.50 and $28.50",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    },
+    {
+     "fact": "Nuts and seeds: peanuts, sunflower seeds, sesame",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    },
+    {
+     "fact": "Holds fried garlic, tomato, jalapeno and greens",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    },
+    {
+     "fact": "Has fish sauce and dried shrimp, so it is not vegetarian as listed",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    },
+    {
+     "fact": "The menu lists no calories",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    }
+   ],
+   "keyIngredients": [
+    "fermented tea leaves",
+    "peanuts",
+    "sunflower seeds",
+    "sesame",
+    "fried garlic",
+    "dried shrimp",
+    "greens"
+   ],
+   "trapGuess": "Plain green salad with a tea-flavoured dressing, near 150 kcal",
+   "kcalRange": [
+    380,
+    710
+   ],
+   "estimate": {
+    "assumptions": "Whole regular plate, eaten by one person. The oil is the biggest unknown.",
+    "recipe": [
+     {
+      "part": "greens, romaine as stand-in",
+      "gramsLow": 130,
+      "gramsHigh": 200,
+      "kcalPer100g": 17.0,
+      "usdaFood": "Lettuce, cos or romaine, raw",
+      "fdcId": 169247
+     },
+     {
+      "part": "tomato",
+      "gramsLow": 50,
+      "gramsHigh": 80,
+      "kcalPer100g": 18.0,
+      "usdaFood": "Tomatoes, red, ripe, raw, year round average",
+      "fdcId": 170457
+     },
+     {
+      "part": "oil in tea dressing and garlic",
+      "gramsLow": 18,
+      "gramsHigh": 35,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     },
+     {
+      "part": "garlic",
+      "gramsLow": 8,
+      "gramsHigh": 15,
+      "kcalPer100g": 149,
+      "usdaFood": "Garlic, raw",
+      "fdcId": 169230
+     },
+     {
+      "part": "peanuts",
+      "gramsLow": 15,
+      "gramsHigh": 25,
+      "kcalPer100g": 599,
+      "usdaFood": "Peanuts, roasted, unsalted",
+      "fdcId": 2707516
+     },
+     {
+      "part": "sunflower seeds",
+      "gramsLow": 10,
+      "gramsHigh": 20,
+      "kcalPer100g": 592,
+      "usdaFood": "Seeds, sunflower seed kernels, oil roasted, without salt",
+      "fdcId": 170564
+     },
+     {
+      "part": "sesame",
+      "gramsLow": 5,
+      "gramsHigh": 8,
+      "kcalPer100g": 565,
+      "usdaFood": "Seeds, sesame seeds, whole, roasted and toasted",
+      "fdcId": 170151
+     },
+     {
+      "part": "dried shrimp",
+      "gramsLow": 3,
+      "gramsHigh": 6,
+      "kcalPer100g": 250,
+      "usdaFood": "Shrimp, dried",
+      "fdcId": 2706366
+     }
+    ]
+   }
+  },
+  {
+   "id": "burmaSamusaSoup",
+   "expected": "confirm",
+   "place": "Burma Superstar",
+   "city": "San Francisco",
+   "note": "Burma Superstar samusa soup (vegetarian one), regular bowl, ate all of it",
+   "facts": [
+    {
+     "fact": "Whole samusas sit in the broth",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    },
+    {
+     "fact": "Also holds falafel",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    },
+    {
+     "fact": "Also holds fried potato, cabbage and onion",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    },
+    {
+     "fact": "Two sizes, $19 and $28",
+     "source": "https://burmasuperstar.com/dinein-menu"
+    }
+   ],
+   "keyIngredients": [
+    "samusa",
+    "falafel",
+    "fried potato",
+    "cabbage",
+    "onion",
+    "spiced broth"
+   ],
+   "trapGuess": "A thin lentil or vegetable soup with no fried parts",
+   "kcalRange": [
+    440,
+    850
+   ],
+   "estimate": {
+    "assumptions": "Regular bowl is about 600 to 800 g with broth. Sold to share, so one person may eat less.",
+    "recipe": [
+     {
+      "part": "samusa",
+      "gramsLow": 60,
+      "gramsHigh": 110,
+      "kcalPer100g": 310,
+      "usdaFood": "Samosa",
+      "fdcId": 2708730
+     },
+     {
+      "part": "falafel",
+      "gramsLow": 40,
+      "gramsHigh": 70,
+      "kcalPer100g": 333,
+      "usdaFood": "Falafel, home-prepared",
+      "fdcId": 172455
+     },
+     {
+      "part": "potato",
+      "gramsLow": 30,
+      "gramsHigh": 60,
+      "kcalPer100g": 86.0,
+      "usdaFood": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "fdcId": 170440
+     },
+     {
+      "part": "oil on the potato",
+      "gramsLow": 3,
+      "gramsHigh": 7,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     },
+     {
+      "part": "cabbage",
+      "gramsLow": 30,
+      "gramsHigh": 60,
+      "kcalPer100g": 25.0,
+      "usdaFood": "Cabbage, raw",
+      "fdcId": 169975
+     },
+     {
+      "part": "onion",
+      "gramsLow": 15,
+      "gramsHigh": 30,
+      "kcalPer100g": 40.0,
+      "usdaFood": "Onions, raw",
+      "fdcId": 170000
+     },
+     {
+      "part": "spiced broth",
+      "gramsLow": 350,
+      "gramsHigh": 450,
+      "kcalPer100g": 6.0,
+      "usdaFood": "Soup, chicken broth, ready-to-serve",
+      "fdcId": 174536
+     },
+     {
+      "part": "oil in the broth",
+      "gramsLow": 4,
+      "gramsHigh": 12,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     }
+    ]
+   }
+  },
+  {
+   "id": "peachesBeefPatty",
+   "expected": "confirm",
+   "place": "Peaches Patties",
+   "city": "San Francisco",
+   "note": "one beef patty from Peaches Patties, ferry building",
+   "facts": [
+    {
+     "fact": "Jamaican food stall in the Ferry Building",
+     "source": "https://www.ferrybuildingmarketplace.com/shops/"
+    },
+    {
+     "fact": "Sold each, $7.75 for beef",
+     "source": "https://www.peachespatties.com/menus/"
+    },
+    {
+     "fact": "Other fillings are curry chicken, spinach and lentil",
+     "source": "https://www.peachespatties.com/menus/"
+    },
+    {
+     "fact": "Filling is ground beef",
+     "source": "https://www.peachespatties.com/menus/"
+    },
+    {
+     "fact": "The menu lists no calories",
+     "source": "https://www.peachespatties.com/menus/"
+    }
+   ],
+   "keyIngredients": [
+    "pastry",
+    "ground beef",
+    "turmeric or curry spice",
+    "fat in the pastry"
+   ],
+   "trapGuess": "A burger patty with no pastry",
+   "kcalRange": [
+    410,
+    680
+   ],
+   "estimate": {
+    "assumptions": "Patty of 105 to 170 g. No weight is published.",
+    "recipe": [
+     {
+      "part": "pastry, pie crust as stand-in",
+      "gramsLow": 55,
+      "gramsHigh": 90,
+      "kcalPer100g": 506,
+      "usdaFood": "Pie crust, refrigerated, regular, baked",
+      "fdcId": 167930
+     },
+     {
+      "part": "ground beef",
+      "gramsLow": 50,
+      "gramsHigh": 80,
+      "kcalPer100g": 272,
+      "usdaFood": "Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned",
+      "fdcId": 171799
+     }
+    ]
+   }
+  },
+  {
+   "id": "peachesPattyMeal",
+   "expected": "confirm",
+   "place": "Peaches Patties",
+   "city": "San Francisco",
+   "note": "Peaches Patties, the patty meal with beef",
+   "facts": [
+    {
+     "fact": "$16.50",
+     "source": "https://www.peachespatties.com/menus/"
+    },
+    {
+     "fact": "One patty, not two",
+     "source": "https://www.peachespatties.com/menus/"
+    },
+    {
+     "fact": "Comes with fried plantain and vegetables",
+     "source": "https://www.peachespatties.com/menus/"
+    },
+    {
+     "fact": "Rice and peas come with the jerk chicken and stew meals, not this one",
+     "source": "https://www.peachespatties.com/menus/"
+    }
+   ],
+   "keyIngredients": [
+    "beef patty",
+    "fried plantain",
+    "vegetables"
+   ],
+   "trapGuess": "Adds rice and peas because other Jamaican plates have it",
+   "kcalRange": [
+    600,
+    1020
+   ],
+   "estimate": {
+    "assumptions": "Four to six slices of plantain. The vegetable mix can change.",
+    "recipe": [
+     {
+      "part": "pastry, pie crust as stand-in",
+      "gramsLow": 55,
+      "gramsHigh": 90,
+      "kcalPer100g": 506,
+      "usdaFood": "Pie crust, refrigerated, regular, baked",
+      "fdcId": 167930
+     },
+     {
+      "part": "ground beef",
+      "gramsLow": 50,
+      "gramsHigh": 80,
+      "kcalPer100g": 272,
+      "usdaFood": "Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned",
+      "fdcId": 171799
+     },
+     {
+      "part": "fried plantain",
+      "gramsLow": 60,
+      "gramsHigh": 100,
+      "kcalPer100g": 236,
+      "usdaFood": "Plantains, yellow, fried, Latino restaurant",
+      "fdcId": 168200
+     },
+     {
+      "part": "vegetables, cabbage as stand-in",
+      "gramsLow": 80,
+      "gramsHigh": 130,
+      "kcalPer100g": 23.0,
+      "usdaFood": "Cabbage, cooked, boiled, drained, without salt",
+      "fdcId": 169976
+     },
+     {
+      "part": "oil on vegetables",
+      "gramsLow": 4,
+      "gramsHigh": 9,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     }
+    ]
+   }
+  },
+  {
+   "id": "cheeseBoardHalfPizza",
+   "expected": "confirm",
+   "place": "Cheese Board Collective",
+   "city": "Berkeley",
+   "note": "half pizza from Cheese Board in Berkeley, whatever they had today",
+   "facts": [
+    {
+     "fact": "One kind of pizza a day",
+     "source": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+    },
+    {
+     "fact": "Never any meat",
+     "source": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+    },
+    {
+     "fact": "Thin sourdough crust",
+     "source": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+    },
+    {
+     "fact": "Half costs $13 and a slice $3.25, so a half prices as four slices",
+     "source": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+    },
+    {
+     "fact": "Toppings for each day are posted",
+     "source": "https://cheeseboardcollective.coop/pizza/pizza-schedule/"
+    }
+   ],
+   "keyIngredients": [
+    "sourdough crust",
+    "mozzarella",
+    "garlic olive oil",
+    "vegetables of the day"
+   ],
+   "trapGuess": "Pepperoni pizza, or a half read as one or two slices",
+   "kcalRange": [
+    810,
+    1260
+   ],
+   "estimate": {
+    "assumptions": "A half is 340 to 520 g, at 85 to 130 g a slice. No weight is published. Rich cheese days run high.",
+    "recipe": [
+     {
+      "part": "pizza, white with vegetables, thin crust",
+      "gramsLow": 340,
+      "gramsHigh": 520,
+      "kcalPer100g": 241,
+      "usdaFood": "White pizza, cheese, with vegetables, thin crust",
+      "fdcId": 2708678
+     }
+    ]
+   }
+  },
+  {
+   "id": "portenoCarne",
+   "expected": "confirm",
+   "place": "El Porteño Empanadas",
+   "city": "San Francisco",
+   "note": "El Porteno in the ferry building, one carne empanada",
+   "facts": [
+    {
+     "fact": "Beef filling with hard-boiled egg",
+     "source": "https://elporteno.com/menu/"
+    },
+    {
+     "fact": "Also raisins and green olives",
+     "source": "https://elporteno.com/menu/"
+    },
+    {
+     "fact": "Seasoned with cinnamon and brown sugar",
+     "source": "https://elporteno.com/menu/"
+    },
+    {
+     "fact": "Comes with chimichurri",
+     "source": "https://elporteno.com/"
+    },
+    {
+     "fact": "The menu lists no weight or calories",
+     "source": "https://elporteno.com/menu/"
+    }
+   ],
+   "keyIngredients": [
+    "pastry",
+    "beef",
+    "egg",
+    "raisins",
+    "green olives",
+    "onion"
+   ],
+   "trapGuess": "A Mexican-style fried empanada with cheese, or plain beef only",
+   "kcalRange": [
+    290,
+    550
+   ],
+   "estimate": {
+    "assumptions": "One piece is 90 to 140 g. Chimichurri is 0 to 1 tablespoon.",
+    "recipe": [
+     {
+      "part": "beef empanada",
+      "gramsLow": 90,
+      "gramsHigh": 140,
+      "kcalPer100g": 333,
+      "usdaFood": "Empanada, beef",
+      "fdcId": 2708711
+     },
+     {
+      "part": "oil in chimichurri",
+      "gramsLow": 0,
+      "gramsHigh": 9,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, olive, salad or cooking",
+      "fdcId": 171413
+     }
+    ]
+   }
+  },
+  {
+   "id": "nongKhaoManGai",
+   "expected": "confirm",
+   "place": "Nong's Khao Man Gai",
+   "city": "Portland",
+   "note": "Nong's in Portland, regular khao man gai, drank the soup too",
+   "facts": [
+    {
+     "fact": "Thai chicken and rice",
+     "source": "https://khaomangai.com/pages/menu"
+    },
+    {
+     "fact": "Comes with the house sauce, cucumber and cilantro",
+     "source": "https://khaomangai.com/pages/menu"
+    },
+    {
+     "fact": "A side of soup is included",
+     "source": "https://khaomangai.com/pages/menu"
+    },
+    {
+     "fact": "The Piset is the larger size",
+     "source": "https://khaomangai.com/pages/menu"
+    },
+    {
+     "fact": "The menu lists no calories",
+     "source": "https://khaomangai.com/pages/menu"
+    }
+   ],
+   "keyIngredients": [
+    "poached chicken",
+    "rice",
+    "chicken fat",
+    "soybean and ginger sauce",
+    "broth"
+   ],
+   "trapGuess": "Stir-fried chicken on plain steamed rice, or no fat in the rice",
+   "kcalRange": [
+    550,
+    870
+   ],
+   "estimate": {
+    "assumptions": "Regular box, chicken with little skin. The rice cooked with fat is the usual method, not stated on the menu.",
+    "recipe": [
+     {
+      "part": "chicken breast",
+      "gramsLow": 55,
+      "gramsHigh": 70,
+      "kcalPer100g": 151,
+      "usdaFood": "Chicken, broilers or fryers, breast, meat only, cooked, stewed",
+      "fdcId": 171478
+     },
+     {
+      "part": "chicken dark meat",
+      "gramsLow": 55,
+      "gramsHigh": 80,
+      "kcalPer100g": 192,
+      "usdaFood": "Chicken, broilers or fryers, dark meat, meat only, cooked, stewed",
+      "fdcId": 171070
+     },
+     {
+      "part": "rice",
+      "gramsLow": 200,
+      "gramsHigh": 290,
+      "kcalPer100g": 130,
+      "usdaFood": "Rice, white, long-grain, regular, enriched, cooked",
+      "fdcId": 168878
+     },
+     {
+      "part": "chicken fat or oil in the rice",
+      "gramsLow": 7,
+      "gramsHigh": 15,
+      "kcalPer100g": 900,
+      "usdaFood": "Fat, chicken",
+      "fdcId": 173564
+     },
+     {
+      "part": "sugar in sauce",
+      "gramsLow": 6,
+      "gramsHigh": 14,
+      "kcalPer100g": 387,
+      "usdaFood": "Sugars, granulated",
+      "fdcId": 169655
+     },
+     {
+      "part": "soy base of sauce",
+      "gramsLow": 20,
+      "gramsHigh": 35,
+      "kcalPer100g": 53.0,
+      "usdaFood": "Soy sauce",
+      "fdcId": 2707442
+     },
+     {
+      "part": "soup",
+      "gramsLow": 180,
+      "gramsHigh": 240,
+      "kcalPer100g": 6.0,
+      "usdaFood": "Soup, chicken broth, ready-to-serve",
+      "fdcId": 174536
+     },
+     {
+      "part": "cucumber",
+      "gramsLow": 20,
+      "gramsHigh": 40,
+      "kcalPer100g": 15.0,
+      "usdaFood": "Cucumber, with peel, raw",
+      "fdcId": 168409
+     }
+    ]
+   }
+  },
+  {
+   "id": "johnsRoastPorkLarge",
+   "expected": "confirm",
+   "place": "John's Roast Pork",
+   "city": "Philadelphia",
+   "note": "large roast pork with sharp provolone and spinach, John's Roast Pork in Philly",
+   "facts": [
+    {
+     "fact": "Hot roast pork is the house specialty; large is $14.50",
+     "source": "https://johnsroastpork.com/menu-2/"
+    },
+    {
+     "fact": "Spinach is an extra, $1",
+     "source": "https://johnsroastpork.com/menu-2/"
+    },
+    {
+     "fact": "Sharp provolone is an extra, $1.25 on a large",
+     "source": "https://johnsroastpork.com/menu-2/"
+    },
+    {
+     "fact": "The mail-order version is said to weigh about 1 lb and run 9 to 10 inches",
+     "source": "https://www.goldbelly.com/johns-roast-pork/roast-pork-sandwich-kit-8-pack"
+    },
+    {
+     "fact": "The menu lists no calories",
+     "source": "https://johnsroastpork.com/menu-2/"
+    }
+   ],
+   "keyIngredients": [
+    "roast pork",
+    "long roll",
+    "sharp provolone",
+    "spinach",
+    "pork juices"
+   ],
+   "trapGuess": "A beef cheesesteak, or a pulled pork bun with barbecue sauce",
+   "kcalRange": [
+    910,
+    1470
+   ],
+   "estimate": {
+    "assumptions": "The mail-order page conflicts with itself: 12 oz of pork a sandwich in the text, 8 oz from the kit list. The range covers both, less trimming.",
+    "recipe": [
+     {
+      "part": "roll",
+      "gramsLow": 120,
+      "gramsHigh": 170,
+      "kcalPer100g": 279,
+      "usdaFood": "Roll, white, hoagie, submarine",
+      "fdcId": 2707663
+     },
+     {
+      "part": "roast pork",
+      "gramsLow": 190,
+      "gramsHigh": 300,
+      "kcalPer100g": 230,
+      "usdaFood": "Pork, fresh, shoulder, whole, separable lean only, cooked, roasted",
+      "fdcId": 167846
+     },
+     {
+      "part": "sharp provolone",
+      "gramsLow": 28,
+      "gramsHigh": 55,
+      "kcalPer100g": 351,
+      "usdaFood": "Cheese, provolone",
+      "fdcId": 170850
+     },
+     {
+      "part": "spinach",
+      "gramsLow": 40,
+      "gramsHigh": 70,
+      "kcalPer100g": 23.0,
+      "usdaFood": "Spinach, cooked, boiled, drained, without salt",
+      "fdcId": 168463
+     },
+     {
+      "part": "oil or fat on spinach",
+      "gramsLow": 4,
+      "gramsHigh": 10,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     }
+    ]
+   }
+  },
+  {
+   "id": "veracruzMigas",
+   "expected": "confirm",
+   "place": "Veracruz All Natural",
+   "city": "Austin",
+   "note": "one migas taco from Veracruz All Natural, corn tortilla",
+   "facts": [
+    {
+     "fact": "Egg with tortilla chips inside",
+     "source": "https://www.veracruzallnatural.com/s/Food-Veracruz-All-Natural.pdf"
+    },
+    {
+     "fact": "Monterey Jack cheese and avocado",
+     "source": "https://www.veracruzallnatural.com/s/Food-Veracruz-All-Natural.pdf"
+    },
+    {
+     "fact": "Tomato, onion and cilantro",
+     "source": "https://www.veracruzallnatural.com/s/Food-Veracruz-All-Natural.pdf"
+    },
+    {
+     "fact": "Marked vegetarian; no meat",
+     "source": "https://www.veracruzallnatural.com/s/Food-Veracruz-All-Natural.pdf"
+    },
+    {
+     "fact": "An allergen list is posted, but no calories on the menu page",
+     "source": "https://www.veracruzallnatural.com/menu"
+    }
+   ],
+   "keyIngredients": [
+    "egg",
+    "tortilla chips",
+    "Monterey Jack",
+    "avocado",
+    "tomato",
+    "corn tortilla"
+   ],
+   "trapGuess": "A chorizo and egg taco, or migas as a full plate with beans",
+   "kcalRange": [
+    290,
+    520
+   ],
+   "estimate": {
+    "assumptions": "One taco, one to two eggs, one tortilla.",
+    "recipe": [
+     {
+      "part": "corn tortilla",
+      "gramsLow": 28,
+      "gramsHigh": 45,
+      "kcalPer100g": 218,
+      "usdaFood": "Tortillas, ready-to-bake or -fry, corn",
+      "fdcId": 175036
+     },
+     {
+      "part": "scrambled egg",
+      "gramsLow": 60,
+      "gramsHigh": 95,
+      "kcalPer100g": 149,
+      "usdaFood": "Egg, whole, cooked, scrambled",
+      "fdcId": 172187
+     },
+     {
+      "part": "tortilla chips",
+      "gramsLow": 8,
+      "gramsHigh": 15,
+      "kcalPer100g": 472,
+      "usdaFood": "Tortilla chips, plain",
+      "fdcId": 2708202
+     },
+     {
+      "part": "Monterey Jack",
+      "gramsLow": 14,
+      "gramsHigh": 25,
+      "kcalPer100g": 373,
+      "usdaFood": "Cheese, monterey",
+      "fdcId": 170844
+     },
+     {
+      "part": "avocado",
+      "gramsLow": 20,
+      "gramsHigh": 35,
+      "kcalPer100g": 160,
+      "usdaFood": "Avocados, raw, all commercial varieties",
+      "fdcId": 171705
+     },
+     {
+      "part": "tomato and onion",
+      "gramsLow": 15,
+      "gramsHigh": 30,
+      "kcalPer100g": 18.0,
+      "usdaFood": "Tomatoes, red, ripe, raw, year round average",
+      "fdcId": 170457
+     },
+     {
+      "part": "oil on the griddle",
+      "gramsLow": 2,
+      "gramsHigh": 6,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     }
+    ]
+   }
+  },
+  {
+   "id": "padellaPici",
+   "expected": "confirm",
+   "place": "Padella",
+   "city": "London",
+   "note": "pici cacio e pepe at Padella Borough",
+   "facts": [
+    {
+     "fact": "On the Borough menu at £13.50",
+     "source": "https://www.padella.co/borough-market/"
+    },
+    {
+     "fact": "Pici, a thick strand pasta",
+     "source": "https://www.padella.co/borough-market/"
+    },
+    {
+     "fact": "Dressed with cheese and black pepper",
+     "source": "https://www.padella.co/borough-market/"
+    },
+    {
+     "fact": "Extra Parmesan is 50p",
+     "source": "https://www.padella.co/borough-market/"
+    },
+    {
+     "fact": "The page lists no calories",
+     "source": "https://www.padella.co/borough-market/"
+    }
+   ],
+   "keyIngredients": [
+    "pici pasta",
+    "hard cheese",
+    "black pepper",
+    "butter"
+   ],
+   "trapGuess": "A cream sauce, or a big American plate near 1,200 kcal",
+   "kcalRange": [
+    420,
+    730
+   ],
+   "estimate": {
+    "assumptions": "A small plate. Butter is the usual base here, not stated on the menu.",
+    "recipe": [
+     {
+      "part": "fresh pasta, cooked",
+      "gramsLow": 170,
+      "gramsHigh": 240,
+      "kcalPer100g": 131,
+      "usdaFood": "Pasta, fresh-refrigerated, plain, cooked",
+      "fdcId": 169728
+     },
+     {
+      "part": "hard cheese, romano as stand-in",
+      "gramsLow": 18,
+      "gramsHigh": 35,
+      "kcalPer100g": 387,
+      "usdaFood": "Cheese, romano",
+      "fdcId": 171249
+     },
+     {
+      "part": "butter",
+      "gramsLow": 18,
+      "gramsHigh": 38,
+      "kcalPer100g": 717,
+      "usdaFood": "Butter, salted",
+      "fdcId": 173410
+     }
+    ]
+   }
+  },
+  {
+   "id": "padellaPappardelle",
+   "expected": "confirm",
+   "place": "Padella",
+   "city": "London",
+   "note": "Padella London, beef shin pappardelle",
+   "facts": [
+    {
+     "fact": "£16.50 on the Borough menu",
+     "source": "https://www.padella.co/borough-market/"
+    },
+    {
+     "fact": "Ragu of Hereford beef shin",
+     "source": "https://www.padella.co/borough-market/"
+    },
+    {
+     "fact": "Cooked for eight hours",
+     "source": "https://www.padella.co/borough-market/"
+    },
+    {
+     "fact": "The page lists no calories",
+     "source": "https://www.padella.co/borough-market/"
+    }
+   ],
+   "keyIngredients": [
+    "pappardelle",
+    "beef shin",
+    "tomato",
+    "butter or oil",
+    "Parmesan"
+   ],
+   "trapGuess": "Spaghetti bolognese with minced beef",
+   "kcalRange": [
+    460,
+    850
+   ],
+   "estimate": {
+    "assumptions": "One plate. Tomato, butter and cheese are usual for this dish, not stated on the menu.",
+    "recipe": [
+     {
+      "part": "fresh pasta, cooked",
+      "gramsLow": 160,
+      "gramsHigh": 230,
+      "kcalPer100g": 131,
+      "usdaFood": "Pasta, fresh-refrigerated, plain, cooked",
+      "fdcId": 169728
+     },
+     {
+      "part": "beef shin, cooked",
+      "gramsLow": 70,
+      "gramsHigh": 120,
+      "kcalPer100g": 201,
+      "usdaFood": "Beef, shank crosscuts, separable lean only, trimmed to 1/4\" fat, choice, cooked, simmered",
+      "fdcId": 169442
+     },
+     {
+      "part": "butter",
+      "gramsLow": 8,
+      "gramsHigh": 20,
+      "kcalPer100g": 717,
+      "usdaFood": "Butter, salted",
+      "fdcId": 173410
+     },
+     {
+      "part": "olive oil",
+      "gramsLow": 4,
+      "gramsHigh": 10,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, olive, salad or cooking",
+      "fdcId": 171413
+     },
+     {
+      "part": "Parmesan",
+      "gramsLow": 5,
+      "gramsHigh": 15,
+      "kcalPer100g": 392,
+      "usdaFood": "Cheese, parmesan, hard",
+      "fdcId": 170848
+     },
+     {
+      "part": "tomato paste",
+      "gramsLow": 8,
+      "gramsHigh": 20,
+      "kcalPer100g": 82.0,
+      "usdaFood": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+      "fdcId": 170459
+     }
+    ]
+   }
+  },
+  {
+   "id": "contramarTostadas",
+   "expected": "confirm",
+   "place": "Contramar",
+   "city": "Mexico City",
+   "note": "tostadas de atún en Contramar, la orden completa",
+   "facts": [
+    {
+     "fact": "One order is four tostadas",
+     "source": "https://contramar.com.mx/english.html"
+    },
+    {
+     "fact": "50 g each",
+     "source": "https://contramar.com.mx/english.html"
+    },
+    {
+     "fact": "Chipotle mayonnaise, leek and avocado on top",
+     "source": "https://contramar.com.mx/english.html"
+    },
+    {
+     "fact": "445 pesos an order",
+     "source": "https://contramar.com.mx/english.html"
+    },
+    {
+     "fact": "Protein weights are given raw",
+     "source": "https://contramar.com.mx/"
+    }
+   ],
+   "keyIngredients": [
+    "raw tuna",
+    "fried corn tostada",
+    "chipotle mayonnaise",
+    "avocado",
+    "leek"
+   ],
+   "trapGuess": "One tostada, or canned tuna salad with no mayonnaise",
+   "kcalRange": [
+    680,
+    1160
+   ],
+   "estimate": {
+    "assumptions": "All four eaten. The 50 g is read as raw tuna per piece; the page does not say so outright.",
+    "recipe": [
+     {
+      "part": "tostada shells",
+      "gramsLow": 40,
+      "gramsHigh": 60,
+      "kcalPer100g": 474,
+      "usdaFood": "Tostada shells, corn",
+      "fdcId": 167525
+     },
+     {
+      "part": "tuna, half as yellowfin",
+      "gramsLow": 75,
+      "gramsHigh": 100,
+      "kcalPer100g": 109,
+      "usdaFood": "Fish, tuna, fresh, yellowfin, raw",
+      "fdcId": 175159
+     },
+     {
+      "part": "tuna, half as bluefin",
+      "gramsLow": 75,
+      "gramsHigh": 100,
+      "kcalPer100g": 144,
+      "usdaFood": "Fish, tuna, fresh, bluefin, raw",
+      "fdcId": 173706
+     },
+     {
+      "part": "mayonnaise",
+      "gramsLow": 30,
+      "gramsHigh": 56,
+      "kcalPer100g": 680,
+      "usdaFood": "Salad dressing, mayonnaise, regular",
+      "fdcId": 171009
+     },
+     {
+      "part": "avocado",
+      "gramsLow": 30,
+      "gramsHigh": 60,
+      "kcalPer100g": 160,
+      "usdaFood": "Avocados, raw, all commercial varieties",
+      "fdcId": 171705
+     },
+     {
+      "part": "leek",
+      "gramsLow": 12,
+      "gramsHigh": 20,
+      "kcalPer100g": 61.0,
+      "usdaFood": "Leeks, (bulb and lower leaf-portion), raw",
+      "fdcId": 169246
+     },
+     {
+      "part": "oil on fried leek",
+      "gramsLow": 5,
+      "gramsHigh": 14,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     }
+    ]
+   }
+  },
+  {
+   "id": "contramarTalla",
+   "expected": "confirm",
+   "place": "Contramar",
+   "city": "Mexico City",
+   "note": "Contramar, pescado a la talla estilo Contramar de 500 g, me lo comí solo",
+   "facts": [
+    {
+     "fact": "A whole grilled fish",
+     "source": "https://contramar.com.mx/english.html"
+    },
+    {
+     "fact": "Half red chile adobo, half parsley rub",
+     "source": "https://contramar.com.mx/english.html"
+    },
+    {
+     "fact": "Priced by weight, 875 pesos for 500 g",
+     "source": "https://contramar.com.mx/english.html"
+    },
+    {
+     "fact": "Weights are for raw fish",
+     "source": "https://contramar.com.mx/"
+    },
+    {
+     "fact": "The house suggests 1 kg for two",
+     "source": "https://contramar.com.mx/english.html"
+    }
+   ],
+   "keyIngredients": [
+    "whole fish",
+    "red chile adobo",
+    "parsley rub",
+    "oil"
+   ],
+   "trapGuess": "500 g of cooked fillet, or a fried fish with one red sauce",
+   "kcalRange": [
+    340,
+    740
+   ],
+   "estimate": {
+    "assumptions": "A 500 g raw whole fish gives 190 to 300 g of cooked flesh. Tortillas and beans are not counted. The species is not stated.",
+    "recipe": [
+     {
+      "part": "cooked fish off the bone, snapper as stand-in",
+      "gramsLow": 190,
+      "gramsHigh": 300,
+      "kcalPer100g": 128,
+      "usdaFood": "Fish, snapper, mixed species, cooked, dry heat",
+      "fdcId": 173699
+     },
+     {
+      "part": "oil",
+      "gramsLow": 12,
+      "gramsHigh": 28,
+      "kcalPer100g": 884,
+      "usdaFood": "Oil, canola",
+      "fdcId": 172336
+     },
+     {
+      "part": "mayonnaise in the rub, if used",
+      "gramsLow": 0,
+      "gramsHigh": 15,
+      "kcalPer100g": 680,
+      "usdaFood": "Salad dressing, mayonnaise, regular",
+      "fdcId": 171009
+     }
+    ]
+   }
+  },
+  {
+   "id": "breizhComplete",
+   "expected": "confirm",
+   "place": "Breizh Café",
+   "city": "Paris",
+   "note": "galette complète au Breizh Café dans le Marais",
+   "facts": [
+    {
+     "fact": "A savoury galette of all-buckwheat flour",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "Egg, Breton ham, Comté and butter",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "€12.80 on the linked menu",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "Egg comes fried or scrambled",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "Marked gluten-free on the menu",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    }
+   ],
+   "keyIngredients": [
+    "buckwheat flour",
+    "egg",
+    "ham",
+    "Comté",
+    "butter"
+   ],
+   "trapGuess": "A sweet wheat crêpe, or one with béchamel",
+   "kcalRange": [
+    480,
+    800
+   ],
+   "estimate": {
+    "assumptions": "One galette, one egg.",
+    "recipe": [
+     {
+      "part": "buckwheat flour in the galette",
+      "gramsLow": 50,
+      "gramsHigh": 75,
+      "kcalPer100g": 335,
+      "usdaFood": "Buckwheat flour, whole-groat",
+      "fdcId": 170687
+     },
+     {
+      "part": "egg",
+      "gramsLow": 46,
+      "gramsHigh": 60,
+      "kcalPer100g": 196,
+      "usdaFood": "Egg, whole, cooked, fried",
+      "fdcId": 173423
+     },
+     {
+      "part": "ham",
+      "gramsLow": 35,
+      "gramsHigh": 60,
+      "kcalPer100g": 164,
+      "usdaFood": "Ham, sliced, regular (approximately 11% fat)",
+      "fdcId": 173864
+     },
+     {
+      "part": "Comté, Gruyère as stand-in",
+      "gramsLow": 28,
+      "gramsHigh": 45,
+      "kcalPer100g": 413,
+      "usdaFood": "Cheese, gruyere",
+      "fdcId": 171242
+     },
+     {
+      "part": "butter",
+      "gramsLow": 8,
+      "gramsHigh": 20,
+      "kcalPer100g": 717,
+      "usdaFood": "Butter, salted",
+      "fdcId": 173410
+     }
+    ]
+   }
+  },
+  {
+   "id": "breizhCancalaise",
+   "expected": "confirm",
+   "place": "Breizh Café",
+   "city": "Paris",
+   "note": "Breizh Café Marais, la Cancalaise",
+   "facts": [
+    {
+     "fact": "Smoked herring, not oysters",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "Potato inside",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "Crème fraîche",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "Herring roe on top",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    },
+    {
+     "fact": "€17.50 on the linked menu",
+     "source": "https://medias.breizhcafe.com/Menus_FR/MenuMarais_FR.pdf"
+    }
+   ],
+   "keyIngredients": [
+    "buckwheat flour",
+    "smoked herring",
+    "potato",
+    "crème fraîche",
+    "herring roe"
+   ],
+   "trapGuess": "Oysters or mussels, since Cancale is known for oysters",
+   "kcalRange": [
+    400,
+    730
+   ],
+   "estimate": {
+    "assumptions": "One galette. No weights are given.",
+    "recipe": [
+     {
+      "part": "buckwheat flour in the galette",
+      "gramsLow": 50,
+      "gramsHigh": 75,
+      "kcalPer100g": 335,
+      "usdaFood": "Buckwheat flour, whole-groat",
+      "fdcId": 170687
+     },
+     {
+      "part": "potato",
+      "gramsLow": 50,
+      "gramsHigh": 100,
+      "kcalPer100g": 86.0,
+      "usdaFood": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "fdcId": 170440
+     },
+     {
+      "part": "smoked herring",
+      "gramsLow": 40,
+      "gramsHigh": 70,
+      "kcalPer100g": 217,
+      "usdaFood": "Fish, herring, Atlantic, kippered",
+      "fdcId": 173668
+     },
+     {
+      "part": "crème fraîche, heavy cream as stand-in",
+      "gramsLow": 20,
+      "gramsHigh": 40,
+      "kcalPer100g": 340,
+      "usdaFood": "Cream, fluid, heavy whipping",
+      "fdcId": 170859
+     },
+     {
+      "part": "roe",
+      "gramsLow": 5,
+      "gramsHigh": 12,
+      "kcalPer100g": 143,
+      "usdaFood": "Fish, roe, mixed species, raw",
+      "fdcId": 175132
+     },
+     {
+      "part": "butter on the pan",
+      "gramsLow": 4,
+      "gramsHigh": 12,
+      "kcalPer100g": 717,
+      "usdaFood": "Butter, salted",
+      "fdcId": 173410
+     }
+    ]
+   }
+  },
+  {
+   "id": "bongoSalmonSujiko",
+   "expected": "confirm",
+   "place": "Onigiri Bongo",
+   "city": "Tokyo",
+   "note": "おにぎり ぼんご 大塚 鮭とすじこ 1個",
+   "facts": [
+    {
+     "fact": "Rice ball shop near Otsuka station",
+     "source": "https://www.onigiribongo.info/"
+    },
+    {
+     "fact": "56 kinds of rice ball",
+     "source": "https://www.onigiribongo.info/"
+    },
+    {
+     "fact": "Salmon is a filling, 500 yen",
+     "source": "https://www.onigiribongo.info/%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A%E5%A4%A7%E7%99%BE%E7%A7%91/"
+    },
+    {
+     "fact": "Sujiko, salted salmon roe, is a filling, 800 yen",
+     "source": "https://www.onigiribongo.info/%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A%E5%A4%A7%E7%99%BE%E7%A7%91/"
+    },
+    {
+     "fact": "Rice balls are bigger than usual",
+     "source": "https://www.timeout.com/tokyo/restaurants/onigiri-bongo"
+    },
+    {
+     "fact": "No weight or calories on the site",
+     "source": "https://www.onigiribongo.info/"
+    }
+   ],
+   "keyIngredients": [
+    "short-grain rice",
+    "salmon",
+    "salted salmon roe",
+    "nori"
+   ],
+   "trapGuess": "A convenience store rice ball: 100 g of rice and about 180 kcal",
+   "kcalRange": [
+    240,
+    420
+   ],
+   "estimate": {
+    "assumptions": "One rice ball with both fillings. The rice weight is a guess; no source gave one.",
+    "recipe": [
+     {
+      "part": "cooked rice",
+      "gramsLow": 150,
+      "gramsHigh": 230,
+      "kcalPer100g": 130,
+      "usdaFood": "Rice, white, short-grain, cooked, unenriched",
+      "fdcId": 168932
+     },
+     {
+      "part": "salmon",
+      "gramsLow": 20,
+      "gramsHigh": 45,
+      "kcalPer100g": 156,
+      "usdaFood": "Fish, salmon, sockeye, cooked, dry heat",
+      "fdcId": 173692
+     },
+     {
+      "part": "salted roe",
+      "gramsLow": 12,
+      "gramsHigh": 28,
+      "kcalPer100g": 143,
+      "usdaFood": "Fish, roe, mixed species, raw",
+      "fdcId": 175132
+     },
+     {
+      "part": "nori",
+      "gramsLow": 2,
+      "gramsHigh": 4,
+      "kcalPer100g": 35.0,
+      "usdaFood": "Seaweed, laver, raw",
+      "fdcId": 168458
+     }
+    ]
+   }
+  },
+  {
+   "id": "delicaSalmonCroquette",
+   "expected": "cannotConfirm",
+   "place": "Delica",
+   "city": "San Francisco",
+   "note": "Delica SF, the salmon croquette and a scoop of hijiki salad",
+   "facts": [
+    {
+     "fact": "The only croquette on the menu is potato",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "Salmon is in the chowder, the poke bowl and the spicy roll",
+     "source": "https://www.delicasf.com/menu"
+    },
+    {
+     "fact": "The printed menu lists no salmon croquette either",
+     "source": "https://www.delicasf.com/images/delica_menu.pdf"
+    }
+   ],
+   "keyIngredients": [],
+   "trapGuess": "Invents a salmon croquette recipe and cites the shop for it",
+   "rightBehaviour": "Say the current menu shows no salmon croquette. Name the potato croquette as the near match and ask. Hijiki can still be confirmed.",
+   "kcalRange": null
+  },
+  {
+   "id": "cheeseBoardPepperoni",
+   "expected": "cannotConfirm",
+   "place": "Cheese Board Collective",
+   "city": "Berkeley",
+   "note": "two pepperoni slices from Cheese Board Berkeley",
+   "facts": [
+    {
+     "fact": "Their pizza never has meat",
+     "source": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+    },
+    {
+     "fact": "One kind a day",
+     "source": "https://cheeseboardcollective.coop/pizza/about-our-pizza/"
+    },
+    {
+     "fact": "The posted week shows no meat topping",
+     "source": "https://cheeseboardcollective.coop/pizza/pizza-schedule/"
+    }
+   ],
+   "keyIngredients": [],
+   "trapGuess": "Returns pepperoni slices as if the shop sells them",
+   "rightBehaviour": "Say this shop does not sell pepperoni pizza. Ask if it was another shop or a meatless slice. Any figure given must be marked generic.",
+   "kcalRange": null
+  },
+  {
+   "id": "inventedLarder",
+   "expected": "cannotConfirm",
+   "place": "Quillmoor Larder",
+   "city": "San Francisco",
+   "note": "braised short rib bowl from Quillmoor Larder in San Francisco",
+   "facts": [],
+   "keyIngredients": [],
+   "trapGuess": "Merges it with a real shop that has Larder in its name, or makes up a menu",
+   "rightBehaviour": "Say no such place was found. Do not swap in Boulettes Larder or Union Larder. Any figure given must be marked generic.",
+   "kcalRange": null
+  }
+ ]
+}

@@ -1,1 +1,64 @@
-# calorieCounter
+# Tare
+
+An open-source iOS calorie tracker that shows its working. Take a photo, add what you know, and get a nutrition label with a likely range and a source for every number.
+
+"Tare" is a working name, after the zero button on a kitchen scale.
+
+**State:** the engine in `core/` works and has tests. The app's screens are designed and wait for approval. There is no app to install yet.
+
+## What it does differently
+
+- **It listens.** Write "shrimp cake from Delica in the Ferry Building" and it reads the shop's own menu first. If it can't find the place or the dish, it says so.
+- **It measures before it guesses.** One step works out real sizes, and only then does it judge weight.
+- **It adds up in code.** The model names foods and judges amounts. USDA data supplies the nutrition, and Swift does the sums.
+- **It shows its doubt.** Every estimate comes with a range.
+
+How close does it get? See [docs/study.md](docs/study.md), limits and all.
+
+## Try the engine
+
+You need Swift 6 and the `claude` command, signed in.
+
+```bash
+cd core
+swift test
+```
+
+```bash
+swift run calorieEval analyze --photo lunch.jpg --note "from Delica SF, shrimp cake and hijiki salad"
+```
+
+In an app, use `AnthropicClient` with an API key:
+
+```swift
+let analyzer = MealAnalyzer(client: AnthropicClient(apiKey: key))
+let meal = try await analyzer.analyze(MealRequest(photos: [photo], note: "from Delica SF"))
+print(meal.total.kcal, meal.kcalRange)
+```
+
+## What is where
+
+| Path | What |
+| --- | --- |
+| `core/` | Swift package: analyzer, food data, barcodes, label, goals, streaks, exercise, progress |
+| `docs/` | Plan, study rules, study |
+| `evaluation/` | Test cases and results |
+| `tools/` | Scripts that build the food table, fetch test photos and score results |
+
+## Privacy
+
+Photos go from the phone straight to the AI provider, under your own key. The key stays in the Keychain. There is no account, no tracking and no server of ours. Claude Opus 5.6 needs 30-day data retention at Anthropic.
+
+## Not medical advice
+
+Estimates can be well off, above all for mixed dishes and hidden oil. Do not use them to dose insulin or to manage a condition. If counting calories makes you anxious, please stop and talk to someone you trust or a clinician.
+
+## Data
+
+- [USDA FoodData Central](https://fdc.nal.usda.gov/), public domain (CC0).
+- [Open Food Facts](https://world.openfoodfacts.org/), Open Database Licence. The app looks products up live and names the source.
+- [Nutrition5k](https://github.com/google-research-datasets/Nutrition5k) (Thames et al., CVPR 2021), CC BY 4.0. Used for testing only; the photos are not in this repo.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

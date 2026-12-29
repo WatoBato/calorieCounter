@@ -1,0 +1,48 @@
+import CalorieCore
+import Foundation
+
+@main
+struct CalorieEval {
+    static let usage = """
+        calorieEval search <words>
+        calorieEval analyze [--photo file] [--note text] [--place text] [--dimensions text] [--grams n]
+        calorieEval bench --manifest file --arm direct|photo|note|place|sizes|weight --out file [--jobs n] [--limit n]
+        Options for both AI commands: --model id, --effort low|medium|high
+        """
+
+    static func main() async throws {
+        let words = Array(CommandLine.arguments.dropFirst())
+        guard let command = words.first else { return print(usage) }
+        var options: [String: String] = [:]
+        var index = 1
+        while index + 1 < words.count, words[index].hasPrefix("--") {
+            options[String(words[index].dropFirst(2))] = words[index + 1]
+            index += 2
+        }
+        let client = ClaudeCliClient(model: options["model"] ?? "claude-opus-5-6")
+        let effort = options["effort"].flatMap(ModelRequest.Effort.init) ?? .medium
+        let matching = options["matching"].flatMap(MealAnalyzer.Matching.init) ?? .model
+        let measuresFirst = options["measure"] == "first"
+        switch command {
+        case "search":
+            for hit in FoodDatabase.bundled.rankedSearch(words.dropFirst().joined(separator: " "), limit: 8) {
+                print(hit.food.id, hit.food.name, "| \(hit.food.per100.kcal) kcal |", String(format: "%.2f", hit.score))
+            }
+        case "analyze":
+            let request = MealRequest(
+                photos: try options["photo"].map { [try loadPhoto($0)] } ?? [], note: options["note"] ?? "", place: options["place"] ?? "",
+                dimensions: options["dimensions"] ?? "", knownGrams: options["grams"].flatMap(Double.init))
+            let analysis = try await MealAnalyzer(client: client, effort: effort, matching: matching, measuresFirst: measuresFirst).analyze(request)
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+            print(String(decoding: try encoder.encode(analysis), as: UTF8.self))
+            print("Total: \(Int(analysis.total.kcal)) kcal, likely \(Int(analysis.kcalRange.lowerBound)) to \(Int(analysis.kcalRange.upperBound))")
+        case "bench":
+            guard let manifest = options["manifest"], let arm = options["arm"].flatMap(Arm.init), let output = options["out"] else { return print(usage) }
+            try await runBench(
+                manifest: manifest, arm: arm, output: output, jobs: options["jobs"].flatMap(Int.init) ?? 4,
+                limit: options["limit"].flatMap(Int.init), client: client, effort: effort, matching: matching, measuresFirst: measuresFirst)
+        default: print(usage)
+        }
+    }
+}

@@ -1,0 +1,125 @@
+import Foundation
+
+/// Where an item's nutrition numbers came from.
+public enum NutritionSource: Codable, Equatable, Sendable {
+    /// A USDA FoodData Central row.
+    case usda(id: Int, name: String)
+    /// Published by the restaurant or maker, or found on another site.
+    case published(url: String)
+    /// A packaged product found by barcode.
+    case barcode(code: String, url: String)
+    /// The model's own figure, when no source fitted.
+    case modelEstimate
+    /// Typed in by the user.
+    case user
+}
+
+public struct MealItem: Codable, Equatable, Sendable, Identifiable {
+    public var id: UUID
+    public var name: String
+    public var grams: Double
+    public var gramsLow: Double
+    public var gramsHigh: Double
+    public var per100: Nutrients
+    public var source: NutritionSource
+    /// True for things the photo can't show, such as cooking oil or sugar in a sauce.
+    public var isHidden: Bool
+    /// One short line on how the amount was judged.
+    public var reason: String
+
+    public init(
+        id: UUID = UUID(), name: String, grams: Double, gramsLow: Double, gramsHigh: Double, per100: Nutrients,
+        source: NutritionSource, isHidden: Bool = false, reason: String = ""
+    ) {
+        self.id = id
+        self.name = name
+        self.grams = grams
+        self.gramsLow = gramsLow
+        self.gramsHigh = gramsHigh
+        self.per100 = per100
+        self.source = source
+        self.isHidden = isHidden
+        self.reason = reason
+    }
+
+    public var nutrients: Nutrients { per100.scaled(by: grams / 100) }
+}
+
+/// A fact found on the web about this place or product.
+public struct ResearchFact: Codable, Equatable, Sendable {
+    public var text: String
+    public var url: String
+
+    public init(text: String, url: String) {
+        self.text = text
+        self.url = url
+    }
+}
+
+public struct Research: Codable, Equatable, Sendable {
+    /// False when the place or the dish could not be found.
+    public var isConfirmed: Bool
+    public var summary: String
+    public var facts: [ResearchFact]
+
+    public init(isConfirmed: Bool, summary: String, facts: [ResearchFact]) {
+        self.isConfirmed = isConfirmed
+        self.summary = summary
+        self.facts = facts
+    }
+}
+
+public struct MealAnalysis: Codable, Equatable, Sendable {
+    public var title: String
+    public var items: [MealItem]
+    /// Number of servings the items make up as shown. Editing it scales the label, not the items.
+    public var servings: Double
+    public var shareEaten: Double
+    /// 0 to 1: how sure the model is about the whole meal.
+    public var confidence: Double
+    /// The one question whose answer would narrow the range the most, if any.
+    public var question: String?
+    public var research: Research?
+    public var kind: HealthScore.Kind
+    /// Share of the weight that is vegetables, fruit, beans or whole grains.
+    public var plantShare: Double?
+
+    public init(
+        title: String, items: [MealItem], servings: Double = 1, shareEaten: Double = 1, confidence: Double,
+        question: String? = nil, research: Research? = nil, kind: HealthScore.Kind = .food, plantShare: Double? = nil
+    ) {
+        self.title = title
+        self.items = items
+        self.servings = servings
+        self.shareEaten = shareEaten
+        self.confidence = confidence
+        self.question = question
+        self.research = research
+        self.kind = kind
+        self.plantShare = plantShare
+    }
+
+    public var healthScore: HealthScore? {
+        HealthScore.meal(total, grams: totalGrams, plantShare: plantShare, kind: kind)
+    }
+
+    /// What the user ate.
+    public var total: Nutrients {
+        items.reduce(.zero) { $0 + $1.nutrients }.scaled(by: servings * shareEaten)
+    }
+
+    public var totalGrams: Double { items.reduce(0) { $0 + $1.grams } * servings * shareEaten }
+
+    /// Likely calorie range. Item errors partly cancel out, so half of each spread is added in
+    /// quadrature and half in line, the middle ground between unrelated and fully linked errors.
+    public var kcalRange: ClosedRange<Double> {
+        func spread(_ width: (MealItem) -> Double) -> Double {
+            let widths = items.map { max(0, width($0)) * $0.per100.kcal / 100 }
+            let linked = widths.reduce(0, +)
+            let unrelated = widths.reduce(0) { $0 + $1 * $1 }.squareRoot()
+            return (linked + unrelated) / 2 * servings * shareEaten
+        }
+        let middle = total.kcal
+        return max(0, middle - spread { $0.grams - $0.gramsLow })...(middle + spread { $0.gramsHigh - $0.grams })
+    }
+}
