@@ -81,6 +81,9 @@ With only a photo, the plain question did better than our engine here (p = 0.002
 23 notes such as "Delica SF, one potato croquette and a scoop of the hijiki salad", on 12 real places and one we made up. None publishes nutrition.
 
 - It confirmed all 20 real dishes and declined all 3 traps: a dish Delica does not sell, a topping a pizzeria never uses, and the made-up shop.
+- We held its facts against ones we had gathered by hand. It found 81 of 99, and 63 of the 75 about the food itself. It got two wrong, both prices from outdated listings.
+- It stated 142 facts of its own. None was made up: 128 match our list or the page it named, the two prices match their page but not the menu, and 12 sit on pages that block scripts, so we could not check them.
+- Saying no could be clearer. For the salmon croquette that Delica does not sell, the research said so, but the food list still described one.
 - Its calories fell inside our hand-worked range for 18 of 20. Those ranges are estimates, some of them wide. They catch wild errors and prove no more than that.
 - We also ran these cases once on an earlier build, while we worked on the look-up. That run got the same 23 right and 17 of 20 in range. So this set is not unseen.
 

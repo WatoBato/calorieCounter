@@ -8,6 +8,7 @@
    "Reference facts about price, shop details or shop range are aboutFood false. A fact that mixes price with an ingredient or serving size is aboutFood true.",
    "An engine fact counts as supportedByReference only when no detail goes past the reference file. Any extra detail makes it notCovered, and the cited page was opened.",
    "pageCheck on a contradicted fact tells whether its cited page says it.",
+   "A contradicted engine fact is tagged by the part that is contradicted. Both are about price only, so aboutFood is false.",
    "summaryOnlyClaims are claims in the summary that no listed fact repeats. They are counted apart."
   ],
   "couldNotOpen": {
