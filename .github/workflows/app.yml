@@ -31,20 +31,22 @@ jobs:
       - name: Build
         timeout-minutes: 8
         run: |
-          xcodebuild build-for-testing -project Tare.xcodeproj -scheme Tare -destination 'platform=iOS Simulator,name=iPhone 17' \
+          xcodebuild build-for-testing -project Tare.xcodeproj -scheme Tare -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO > build.log 2>&1 || {
             grep -E '(error|fatal error):' build.log | sort -u | head -100; tail -5 build.log; exit 1; }
           grep -E 'warning:' build.log | grep -v 'appintents' | sort -u | head -60 || true
       # This takes five minutes on GitHub's machines. Doing it during the build slows the build by as much.
       - name: Boot the simulator
         if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
-        run: xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
+        run: |
+          xcrun simctl list devices available | grep -q 'iPhone 17 (' || xcrun simctl create 'iPhone 17' 'iPhone 17'
+          xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
       - name: Take pictures
         if: ${{ contains(github.event.head_commit.message, '[pictures]') }}
         timeout-minutes: 6
         run: ./takePictures.sh
       - name: Test
-        if: ${{ !cancelled() && !contains(github.event.head_commit.message, '[build only]') }}
+        if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
         run: |
           mkdir -p screens /tmp/tarePictures
           (sleep 540; echo 'error: stopped after 9 minutes' >> screens/test.log; pkill -INT xcodebuild; sleep 40; pkill -KILL xcodebuild) &
