@@ -64,4 +64,7 @@ Items 1 to 7 came before any test run.
 5. The sizes arm passed its check on training dishes: camera volume ranks true weight at 0.83 (185 dishes).
 6. Checked the measuring step against the depth camera on the Tune set. Its plate widths are right (median 0.99 of the true width, 80% between 0.93 and 1.15), but its volumes run small (median 0.78). We left this alone rather than fit a correction to one camera rig.
 7. Froze the engine in the commit that adds this line. The test run uses that commit.
-8. During the test run the AI account hit its weekly usage limit. The provider refused 441 of the 1,000 planned runs (81 oneLook, 120 photo, 120 sizes, 120 weight), so those dishes got no answer. We ran only those again an hour later, with the same frozen build. We kept every answer that had come back, and looked at no scores in between.
+8. During the test run the AI account hit its weekly usage limit. The provider refused 441 of the 1,000 planned runs (81 oneLook, 120 photo, 120 sizes, 120 weight), so those dishes got no answer. We ran only those again about 15 minutes later, with the same frozen build. We kept every answer that had come back, and looked at no scores in between.
+9. Added after the main run: the label test, the split by size of dish, and the note that shop cases had also run once on an earlier build.
+
+The six flagged test dishes are dish_1563566909, dish_1563566939, dish_1566501594, dish_1558630325, dish_1558720236 and dish_1566838351. The other nine left out of the extra table are the test dishes with an ingredient named "fish".
