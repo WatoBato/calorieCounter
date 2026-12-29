@@ -12,12 +12,22 @@ final class UseTests: XCTestCase {
         app.launch()
     }
 
+    /// Kept outside the test results too, which are lost when a run is stopped. The simulator shares the Mac's /tmp.
+    @MainActor private func keepPicture(_ name: String) {
+        let screen = app.screenshot()
+        let picture = XCTAttachment(screenshot: screen)
+        picture.name = name
+        picture.lifetime = .keepAlways
+        add(picture)
+        try? screen.pngRepresentation.write(to: URL(filePath: "/tmp/tarePictures/\(name).png"))
+    }
+
     @MainActor private var plus: XCUIElement { app.descendants(matching: .any)["plus"].firstMatch }
     @MainActor private func text(_ words: String) -> XCUIElement { app.staticTexts[words].firstMatch }
 
     @MainActor private func see(_ element: XCUIElement, _ message: String = "", line: UInt = #line) {
         if !element.waitForExistence(timeout: 30) {
-            keepPicture(app, "failed at line \(line)")
+            keepPicture("failed at line \(line)")
             XCTFail("not on screen: \(element) \(message)", line: line)
         }
     }
@@ -30,12 +40,12 @@ final class UseTests: XCTestCase {
         see(shutter)
         shutter.tap()
         see(app.textFields["Add a note"])
-        keepPicture(app, "frozen photo")
+        keepPicture("frozen photo")
         shutter.tap()
         see(plus)
         // No AI is set up in the sample, so the row asks for one.
         see(app.buttons["Set up"])
-        keepPicture(app, "meal without AI")
+        keepPicture("meal without AI")
     }
 
     @MainActor func testHoldingThePlusOpensNineWaysToLog() {
@@ -60,13 +70,28 @@ final class UseTests: XCTestCase {
         let add = app.buttons["addFood"].firstMatch
         see(add)
         Thread.sleep(forTimeInterval: 1)
-        keepPicture(app, "search banana")
+        keepPicture("search banana")
         add.tap()
-        keepPicture(app, "added banana")
+        keepPicture("added banana")
         app.buttons["back"].firstMatch.tap()
         see(plus)
         XCTAssertFalse(text("809").exists, "the calories left did not change")
-        keepPicture(app, "today with banana")
+        keepPicture("today with banana")
+    }
+
+    @MainActor func testViewsBehindASwitch() {
+        launch("-sample", "-open", "progress")
+        for name in ["Month", "Weight"] {
+            see(app.buttons[name])
+            app.buttons[name].firstMatch.tap()
+            Thread.sleep(forTimeInterval: 1)
+            keepPicture("progress \(name)")
+        }
+        launch("-sample", "-open", "meal")
+        see(app.buttons["Label"])
+        app.buttons["Label"].firstMatch.tap()
+        see(text("Nutrition Facts"))
+        keepPicture("meal Label")
     }
 
     @MainActor func testWaterAndWeight() {
@@ -74,7 +99,7 @@ final class UseTests: XCTestCase {
         see(text("Water"))
         app.buttons.matching(NSPredicate(format: "label CONTAINS '350' OR label CONTAINS '12'")).firstMatch.tap()
         see(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1,600'")).firstMatch)
-        keepPicture(app, "water after a glass")
+        keepPicture("water after a glass")
         launch("-sample", "-open", "weight")
         see(app.buttons["Save"])
         app.buttons["Save"].tap()
@@ -86,13 +111,13 @@ final class UseTests: XCTestCase {
         see(text("White rice"))
         text("White rice").tap()
         Thread.sleep(forTimeInterval: 1)
-        keepPicture(app, "item")
+        keepPicture("item")
         app.swipeDown(velocity: .fast)
         launch("-sample", "-open", "meal")
         see(app.buttons["Modify"])
         app.buttons["Modify"].tap()
         Thread.sleep(forTimeInterval: 1)
-        keepPicture(app, "modify")
+        keepPicture("modify")
     }
 
     @MainActor func testFirstLaunch() {
@@ -105,16 +130,16 @@ final class UseTests: XCTestCase {
                 see(app.buttons[choice])
                 app.buttons[choice].tap()
             }
-            keepPicture(app, "start \(index)")
+            keepPicture("start \(index)")
             app.buttons["Continue"].tap()
         }
         see(plus)
         Thread.sleep(forTimeInterval: 1)
-        keepPicture(app, "start tip")
+        keepPicture("start tip")
         plus.press(forDuration: 0.7)
         see(app.buttons["closeMenu"])
         app.buttons["closeMenu"].tap()
         see(text("Today"))
-        keepPicture(app, "empty today")
+        keepPicture("empty today")
     }
 }

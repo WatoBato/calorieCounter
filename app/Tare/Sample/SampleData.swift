@@ -6,7 +6,8 @@ import SwiftUI
 
 extension AppModel {
     /// `-sample` starts with a full diary and `-empty` with none. `-open <name>` goes straight to a screen,
-    /// `-waiting` adds a meal that waits for a usage limit, and `-dark` turns the lights off.
+    /// `-waiting` adds a meal that waits for a usage limit, `-dark` turns the lights off, and `-follow` goes to each screen
+    /// that `takePictures.sh` names.
     static func sample(arguments: [String] = ["-sample"]) -> AppModel {
         let calendar = Calendar.autoupdatingCurrent
         let now = calendar.date(from: DateComponents(year: 2024, month: 5, day: 14, hour: 19, minute: 5))!
@@ -19,6 +20,7 @@ extension AppModel {
         model.fill(now: now)
         if arguments.contains("-dark") { model.changeSettings { $0.look = .dark } }
         if arguments.contains("-waiting") { model.addWaitingMeal(now: now) }
+        if arguments.contains("-follow") { Task { await model.followPictures() } }
         if let index = arguments.firstIndex(of: "-open"), index + 1 < arguments.count { model.go(to: arguments[index + 1]) }
         return model
     }
@@ -89,8 +91,19 @@ extension AppModel {
 
     static let sampleLunchId = UUID(uuidString: "0DE11CA0-0000-4000-8000-000000000001")!
 
-    /// Closes what is open and goes to a screen. Tests reach it with the address `<bundle id>://<name>`.
-    func go(to name: String) {
+    private func followPictures() async {
+        var shown = ""
+        while !Task.isCancelled {
+            if let name = try? String(contentsOfFile: "/tmp/tareScreen", encoding: .utf8), name != shown {
+                shown = name
+                go(to: name)
+            }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+    }
+
+    /// Closes what is open and goes to a screen.
+    private func go(to name: String) {
         (cover, panel, showsMenu, path, tab) = (nil, nil, false, [:], .today)
         switch name {
         case "progress": tab = .progress

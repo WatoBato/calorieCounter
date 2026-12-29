@@ -39,22 +39,21 @@ jobs:
       - name: Boot the simulator
         if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
         run: xcrun simctl bootstatus 'iPhone 17' -b > /dev/null
+      - name: Take pictures
+        if: ${{ contains(github.event.head_commit.message, '[pictures]') }}
+        timeout-minutes: 6
+        run: ./takePictures.sh
       - name: Test
-        if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
-        env:
-          SKIP: ${{ !contains(github.event.head_commit.message, '[pictures]') && '-skip-testing:TareUITests/ScreenTests' || '' }}
+        if: ${{ !cancelled() && !contains(github.event.head_commit.message, '[build only]') }}
         run: |
-          mkdir -p screens
-          (sleep 720; echo 'error: stopped after 12 minutes' >> screens/test.log; pkill -INT xcodebuild; sleep 60; pkill -KILL xcodebuild) &
+          mkdir -p screens /tmp/tarePictures
+          (sleep 540; echo 'error: stopped after 9 minutes' >> screens/test.log; pkill -INT xcodebuild; sleep 40; pkill -KILL xcodebuild) &
           xcodebuild test-without-building -project Tare.xcodeproj -scheme Tare -destination 'platform=iOS Simulator,name=iPhone 17' \
             -derivedDataPath build -resultBundlePath tests.xcresult -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 $SKIP > screens/test.log 2>&1 || failed=1
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 180 > screens/test.log 2>&1 || failed=1
           grep -E '(error:|Test Case.*(passed|failed)|Executed)' screens/test.log | head -60
+          cp /tmp/tarePictures/* screens/ || true
           exit ${failed:-0}
-      - name: Collect the pictures
-        if: ${{ !cancelled() && !contains(github.event.head_commit.message, '[build only]') }}
-        timeout-minutes: 3
-        run: xcrun xcresulttool export attachments --path tests.xcresult --output-path screens > /dev/null || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:

@@ -17,12 +17,7 @@ struct TareApp: App {
             RootView()
                 .environment(model)
                 .preferredColorScheme(model.settings.look == .automatic ? nil : model.settings.look == .dark ? .dark : .light)
-                .onOpenURL { url in
-                    #if DEBUG
-                    if CommandLine.arguments.contains("-sample") { return model.go(to: url.host() ?? "") }
-                    #endif
-                    DeepLink(url).map(model.open)
-                }
+                .onOpenURL { url in DeepLink(url).map(model.open) }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in model.wake() }
         }
         .onChange(of: phase, initial: true) { _, phase in if phase == .active { model.wake() } }
