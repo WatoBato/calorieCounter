@@ -38,6 +38,7 @@ public struct ModelReply: Sendable {
     }
 }
 
+/// Claude's monthly spend cap comes as `server(status: 429, ...)`; its message says when access resumes.
 public enum ModelError: Error, Equatable, Sendable {
     case missingKey, badKey, rateLimited(retryAfter: Double?), overloaded, refused, badAnswer(String), network(String), server(status: Int, message: String)
 }

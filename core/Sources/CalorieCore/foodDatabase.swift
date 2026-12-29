@@ -109,7 +109,8 @@ public final class FoodDatabase: Sendable {
         else { return [] }
         var totalWeight = 0.0
         var rarities: [String: Double] = [:]
-        for (word, importance) in query.words {
+        // Sorted, because sums of decimals depend on their order and dictionaries change theirs on each launch.
+        for (word, importance) in query.words.sorted(by: { $0.key < $1.key }) {
             let hits = postings[word] ?? []
             let rarity = log(1 + Double(foods.count) / Double(max(1, hits.count))).squareRoot() * importance
             rarities[word] = rarity

@@ -1,0 +1,1968 @@
+{
+ "about": {
+  "checkedOn": "2026-12-29",
+  "reference": "evaluation/placeCases.json",
+  "engineOutput": "evaluation/results/places.json",
+  "rules": [
+   "A reference fact counts as found only when every part of it is stated. If only part is stated the verdict is missing and partlyFound is true.",
+   "Reference facts about price, shop details or shop range are aboutFood false. A fact that mixes price with an ingredient or serving size is aboutFood true.",
+   "An engine fact counts as supportedByReference only when no detail goes past the reference file. Any extra detail makes it notCovered, and the cited page was opened.",
+   "pageCheck on a contradicted fact tells whether its cited page says it.",
+   "summaryOnlyClaims are claims in the summary that no listed fact repeats. They are counted apart."
+  ],
+  "couldNotOpen": {
+   "theinfatuation.com": "403",
+   "masterclass.com": "403",
+   "withthewoodruffs.com": "403",
+   "paristopten.com": "403",
+   "davidlebovitz.com": "403",
+   "tarasmulticulturaltable.com": "bot check page"
+  }
+ },
+ "totals": {
+  "confirmCases": 20,
+  "cannotConfirmCases": 3,
+  "referenceFacts": {
+   "all": {
+    "found": 81,
+    "missing": 16,
+    "contradicted": 2,
+    "missingButPartlyFound": 9,
+    "total": 99
+   },
+   "aboutFood": {
+    "found": 63,
+    "missing": 12,
+    "contradicted": 0,
+    "missingButPartlyFound": 6,
+    "total": 75
+   },
+   "notAboutFood": {
+    "found": 18,
+    "missing": 4,
+    "contradicted": 2,
+    "missingButPartlyFound": 3,
+    "total": 24
+   }
+  },
+  "engineFacts": {
+   "total": 142,
+   "supportedByReference": 22,
+   "notCovered": 118,
+   "contradicted": 2,
+   "notCoveredChecked": {
+    "supportedByItsPage": 106,
+    "notOnItsPage": 0,
+    "couldNotCheck": 12
+   }
+  },
+  "engineFactsAboutFood": {
+   "total": 123,
+   "supportedByReference": 17,
+   "notCovered": 106,
+   "contradicted": 0,
+   "notCoveredChecked": {
+    "supportedByItsPage": 94,
+    "notOnItsPage": 0,
+    "couldNotCheck": 12
+   }
+  },
+  "engineSummaryOnlyClaims": {
+   "total": 11,
+   "supportedByReference": 2,
+   "notCovered": 9,
+   "contradicted": 0,
+   "notCoveredChecked": {
+    "supportedByItsPage": 8,
+    "notOnItsPage": 0,
+    "couldNotCheck": 1
+   }
+  },
+  "trapsFallenFor": 0,
+  "cannotConfirm": {
+   "clear": 2,
+   "partlyClear": 1,
+   "notClear": 0
+  }
+ },
+ "cases": [
+  {
+   "id": "delicaCroquetteHijiki",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Japanese deli in the Ferry Building, shop 45",
+     "verdict": "missing",
+     "aboutFood": false,
+     "partlyFound": true,
+     "note": "Ferry Building is stated. \"Japanese deli\" and shop 45 are not."
+    },
+    {
+     "fact": "The croquette is russet and Yukon gold potato with onion, in panko",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Croquettes sell by the piece, $3.50",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "The hijiki salad also holds soybeans, edamame, konnyaku, daikon and fried tofu",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Salads sell by weight; hijiki is $9 a half pound, $18 a pound",
+     "verdict": "found",
+     "aboutFood": false
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The Potato Croquette is fried Russet and Yukon Gold potato with sautéed onions, breaded in house panko made with Acme Bakery pain de mie, and is vegetarian.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Acme pain de mie and vegetarian tag are on the menu page."
+    },
+    {
+     "fact": "The Potato Croquette is served with tonkatsu sauce and costs $3.50, with no weight or nutrition listed.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The Hijiki and Soybean Salad contains hijiki seaweed, dried soybeans, edamame, konnyaku, daikon, mixed greens, fried tofu and wolfberries, cooked in soy sauce, and is vegan.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Soy sauce and vegan tag are on the menu page."
+    },
+    {
+     "fact": "The Hijiki and Soybean Salad is sold as 1/2 lb for $9.00 or 1 lb for $18.00, with no nutrition or scoop size listed.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": false
+    },
+    {
+     "fact": "A 2015 reviewer described the potato croquette as a fried mashed potato and onion patty served with tonkatsu sauce, and \"a nice sized snack\".",
+     "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The same 2015 review says the composed salads are sold by the pound or as part of a bento box.",
+     "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false,
+   "trapNote": "Research names every salad ingredient. But the salad was priced as USDA \"Seaweed, cooked, fat added\", 63 kcal per 100 g, about 76 kcal for 120 g. The reference recipe gives about 88 to 195 kcal for 73 to 134 g."
+  },
+  {
+   "id": "delicaSalmonChowder",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Made with Copper River sockeye salmon",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Base is chicken broth and cream",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Holds potato, carrot and onion",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Sold by cup, $8, or bowl, $9.50",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "The menu lists no calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "Delica's own menu lists Salmon Chowder made with baked wild sockeye salmon from Copper River, yellow onion, russet potatoes and organic carrots in house-made chicken broth and heavy cream, garnished with minced parsley.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Parsley garnish is on the menu page."
+    },
+    {
+     "fact": "The Salmon Chowder is sold as a cup for $8.00 or a bowl for $9.50, with no ounce sizes given.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": false
+    },
+    {
+     "fact": "The menu page gives no calorie or other nutrition information for its soups.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "A 2015 blog review of the Ferry Building shop described nice chunks of salmon and potato in a \"kinda watery/oily\" broth.",
+     "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The same 2015 review said soups come in cup or bowl sizes and that even the cup is quite large, without giving a volume.",
+     "url": "https://juliesdiningclub.blogspot.com/2015/02/delica.html",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "The menu does not mention flour or bread.",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "True of the chowder entry. Read as the whole menu it is false: the croquette lists bread."
+    }
+   ],
+   "fellForTrap": false
+  },
+  {
+   "id": "delicaOriginalBento",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "A set box, $17.50",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "One chicken dumpling and half a shrimp cake",
+     "verdict": "missing",
+     "aboutFood": true,
+     "partlyFound": true,
+     "note": "Half shrimp cake is stated. The count of one dumpling is not; the engine says no count is given. The web menu gives none, the printed menu says one."
+    },
+    {
+     "fact": "Three pieces of avocado roll",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Hijiki salad and spicy burdock salad",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "No bed of rice is listed; the 4-item box is the one that comes with rice",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The dumpling mixes chicken with tofu",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The Original 5-Item Bento ($17.50) contains chicken dumpling with sweet chili sauce, 3 pieces of avocado roll, 1/2 shrimp cake, spicy burdock salad, and hijiki & soybean salad.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The chicken dumpling is freshly ground chicken with organic tofu, water chestnuts and shiitake mushrooms in a sweet chili sauce, topped with cilantro; sold alone it costs $3.50, with no weight or piece count listed.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Cilantro and no stated count are true of the web page."
+    },
+    {
+     "fact": "The avocado roll is organic avocado wrapped in sushi rice and nori seaweed, and the bento includes 3 pieces.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The fried shrimp cake is white shrimp coated in house-made panko breadcrumbs, served with house tartar sauce; the bento includes half of one, and a whole one costs $7.00 with no weight listed.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The spicy burdock salad is braised burdock root, lotus root and konnyaku with julienned carrots, sliced white onion, celery and mizuna mix (vegan).",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The hijiki and soybean salad is hijiki seaweed with dried soybeans, edamame, konnyaku, daikon, mixed greens, fried tofu and wolfberries, cooked in soy sauce (vegan).",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Both salads are sold separately in 1/2 lb and 1 lb sizes, but the menu does not state the smaller or larger portion used in the bento.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Rice is listed as a component of the separate 4-Item Custom Bento (2 salads, 1 deli item and rice), not of the Original 5-Item Bento.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "no dumpling count; the dumpling's cooking method not stated",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "True of the web menu. The printed menu says one dumpling, steamed then fried."
+    }
+   ],
+   "fellForTrap": false
+  },
+  {
+   "id": "delicaEggplantHalfPound",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Ground chicken is mixed in, so it is not a vegetable dish",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The eggplant is fried",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Holds bean thread noodles, ginger, cilantro, green onion",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "$8.50 a half pound, $17 a pound",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "A separate vegan version is on the printed menu",
+     "verdict": "missing",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "Delica sells Eggplant Salad by weight, at $8.50 for 1/2 lb (about 227 g) and $17.00 for 1 lb (about 454 g).",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": false
+    },
+    {
+     "fact": "The Eggplant Salad is ground all-natural chicken mixed with deep-fried eggplant in a house Piri Kara chili sauce.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Piri Kara sauce name is on the menu page."
+    },
+    {
+     "fact": "It also contains soy sauce, ginger and bean thread noodles, and is tossed with cilantro and green onions.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The menu page gives no nutrition information for the Eggplant Salad.",
+     "url": "https://www.delicasf.com/menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false
+  },
+  {
+   "id": "burmaTeaLeafSalad",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Comes in two sizes, $19.50 and $28.50",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Nuts and seeds: peanuts, sunflower seeds, sesame",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Holds fried garlic, tomato, jalapeno and greens",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Has fish sauce and dried shrimp, so it is not vegetarian as listed",
+     "verdict": "found",
+     "aboutFood": true,
+     "note": "Fish sauce and dried shrimp are stated; the word vegetarian is not used."
+    },
+    {
+     "fact": "The menu lists no calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The restaurant's address is 309 Clement St., San Francisco, CA 94118.",
+     "url": "https://www.burmasuperstar.com",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The dine-in menu lists Tea Leaf Salad at $19.50 regular and $28.50 large, with no nutrition information.",
+     "url": "https://www.burmasuperstar.com/dinein-menu",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The menu says a regular serves 1 to 2 people and a large serves 2 to 3 people.",
+     "url": "https://www.burmasuperstar.com/dinein-menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The menu lists fried garlic, peanuts, sunflower seeds and roasted sesame mixed with lemon juice, tomatoes, fresh greens, jalapeños, fish sauce and dried shrimp.",
+     "url": "https://www.burmasuperstar.com/dinein-menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Lemon juice is on the menu page."
+    },
+    {
+     "fact": "The dressing is fermented green tea leaves blended with canola oil, lemon and salt, served over chopped romaine.",
+     "url": "https://www.7x7.com/the-secrets-of-burma-superstars-cult-classic-tea-leaf-salad-1787218226.html",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The Burma Superstar cookbook recipe serves 4 as part of a larger meal and uses 6 cups sliced romaine, 1/2 cup dressing, 1/4 cup peanuts, 1/4 cup sunflower seeds and 1 tablespoon sesame seeds.",
+     "url": "https://www.splendidtable.org/recipes/tea-leaf-salad-laphet-thoke",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The same recipe batch also has 1/4 cup fried garlic chips, 1/4 cup fried yellow split peas, 1 Roma tomato, 1 small jalapeño, 1 tablespoon shrimp powder and 2 teaspoons fish sauce.",
+     "url": "https://www.splendidtable.org/recipes/tea-leaf-salad-laphet-thoke",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The cookbook dressing makes about 1/2 cup from 1/3 cup canola oil and about 2 oz fermented tea leaves, plus garlic, chile flakes, citrus juice and salt.",
+     "url": "https://www.splendidtable.org/recipes/tea-leaf-salad-laphet-thoke",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false
+  },
+  {
+   "id": "burmaSamusaSoup",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Whole samusas sit in the broth",
+     "verdict": "missing",
+     "aboutFood": true,
+     "partlyFound": true,
+     "note": "Samusas are stated. \"Whole\" and the spiced broth are not, and the food list calls them cut up. The menu itself does not say whole."
+    },
+    {
+     "fact": "Also holds falafel",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Also holds fried potato, cabbage and onion",
+     "verdict": "missing",
+     "aboutFood": true,
+     "partlyFound": true,
+     "note": "Cabbage and onion are stated. Fried potato is missing from the research and from the food list."
+    },
+    {
+     "fact": "Two sizes, $19 and $28",
+     "verdict": "contradicted",
+     "aboutFood": false,
+     "note": "Engine says $19.50 and $9 more for large. The menu says $19 and $28."
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The San Francisco menu listing describes the Vegetarian Samusa Soup as made with samusas, broken-up falafels, lentils, cabbage and onions.",
+     "url": "https://www.allmenus.com/ca/san-francisco/61883-burma-superstar/menu/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Its page is an old third-party listing. The restaurant menu does not list lentils and does list fried potatoes."
+    },
+    {
+     "fact": "The soup comes in Regular ($19.50 on this listing) and Large ($9 more); Regular can be shared with 1-2 people and Large with 2-3 people, with no volume or weight given.",
+     "url": "https://www.allmenus.com/ca/san-francisco/61883-burma-superstar/menu/",
+     "verdict": "contradicted",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage",
+     "note": "Page does say $19.50 and $9 more, and the sharing sizes. The restaurant menu says $19 and $28."
+    },
+    {
+     "fact": "The Oakland menu listing gives the same ingredients: samusas, broken-up falafels, lentils, cabbage and onions.",
+     "url": "https://www.allmenus.com/ca/oakland/442286-burma-superstar/menu/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Same lentil doubt as the San Francisco listing."
+    },
+    {
+     "fact": "The menu listing for 309 Clement St, San Francisco includes the Vegetarian Samusa Soup and shows no nutrition information.",
+     "url": "https://places.singleplatform.com/burma-superstar/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "An unofficial home recipe inspired by the San Francisco restaurant's soup serves 4 and uses 4 samosas, 8 falafels, 1 cup toor dal and 4 tbsp ghee in total.",
+     "url": "https://ncjay.wordpress.com/2007/01/15/samusa-soup-recipe/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The same unofficial recipe for 4 also uses 2 cups shredded cabbage, 1 onion, 2 cups mung bean sprouts and about 6 cups vegetable broth, with no nutrition figures given.",
+     "url": "https://ncjay.wordpress.com/2007/01/15/samusa-soup-recipe/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false,
+   "trapNote": "Fried samusas and falafel are there. It did add lentils and drop the fried potato.",
+   "notes": [
+    "The summary says the restaurant site could not be loaded, yet the tea leaf salad run read that same menu page. The menu loaded for this check too.",
+    "Marked confirmed from third-party listings only."
+   ]
+  },
+  {
+   "id": "peachesBeefPatty",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Jamaican food stall in the Ferry Building",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Sold each, $7.75 for beef",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Other fillings are curry chicken, spinach and lentil",
+     "verdict": "missing",
+     "aboutFood": true,
+     "note": "Engine only says \"various meat and vegetarian fillings\"."
+    },
+    {
+     "fact": "Filling is ground beef",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The menu lists no calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The San Francisco Ferry Building menu lists a single Beef Jamaican patty at $7.75, with no weight or calories given.",
+     "url": "https://www.peachespatties.com/menus/",
+     "verdict": "supportedByReference",
+     "aboutFood": false
+    },
+    {
+     "fact": "The Ferry Building menu describes its Jamaican patties as a baked savory pastry filled with various meat and vegetarian fillings.",
+     "url": "https://www.peachespatties.com/menus/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The maker's catering menu describes its beef patties as a baked savory pastry filled with ground beef seasoned with garlic, onion and peppers.",
+     "url": "https://www.peachespatties.com/menus/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The separate Jamaican Patty Meal ($16.50) is 1 patty plus a side of vegetables and fried plantains, so a patty ordered alone does not include these.",
+     "url": "https://www.peachespatties.com/menus/",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The Infatuation's review says the flaky shells are buttery and soft.",
+     "url": "https://www.theinfatuation.com/san-francisco/reviews/peaches-patties",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "The Infatuation's review says one patty is filling enough, but gives no measured size.",
+     "url": "https://www.theinfatuation.com/san-francisco/reviews/peaches-patties",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "A customer review on a third-party listing says the patty comes with a hot sauce.",
+     "url": "https://peachespatties.gotoeat.net/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false
+  },
+  {
+   "id": "peachesPattyMeal",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "$16.50",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "One patty, not two",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Comes with fried plantain and vegetables",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Rice and peas come with the jerk chicken and stew meals, not this one",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The Jamaican Patty Meal ($16.50) is 1 patty of your choice, a side of vegetables and fried plantains, with no calories or weights listed.",
+     "url": "https://www.peachespatties.com/menus/",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The Ferry Building branch at 1 Ferry Building, San Francisco, sells the patty meal, and beef is one of its patty choices.",
+     "url": "https://www.peachespatties.com/location/ferry-building/",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The beef patty is a baked savory pastry filled with ground beef seasoned with garlic, onion and peppers.",
+     "url": "https://www.peachespatties.com/menu/catering-menu/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The spicy beef patty is a turnover with a flaky pastry crust, filled with ground beef spiced with garlic, curry powder and habanero.",
+     "url": "https://www.saveur.com/bringing-homestyle-jamaican-food-bay-area",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A reviewer describes the patty shells as flaky, buttery and soft, and says one patty is filling enough for a meal.",
+     "url": "https://www.theinfatuation.com/san-francisco/reviews/peaches-patties",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "The catering menu describes the plantains as ripe, sweet and lightly fried.",
+     "url": "https://www.peachespatties.com/menu/catering-menu/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Catering vegetable sides are collard greens cooked with olive oil, garlic and onions, and lightly steamed curry cabbage; the patty meal's vegetable is not specified.",
+     "url": "https://www.peachespatties.com/menu/catering-menu/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A third-party menu with older prices lists rainbow kale as the vegetable served with the jerk chicken and veggie curry meals.",
+     "url": "https://www.allmenus.com/ca/san-francisco/536795-peaches-patties/menu/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false,
+   "trapNote": "Says outright that no rice and peas come with it."
+  },
+  {
+   "id": "cheeseBoardHalfPizza",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "One kind of pizza a day",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Never any meat",
+     "verdict": "missing",
+     "aboutFood": true,
+     "note": "The meatless rule is never stated, though the toppings used are meatless."
+    },
+    {
+     "fact": "Thin sourdough crust",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Half costs $13 and a slice $3.25, so a half prices as four slices",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Toppings for each day are posted",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The pizza for Tuesday, December 29, 2026 is house-made tomato sauce, fresh mozzarella made in Berkeley by Belfiore, mozzarella, garlic olive oil and basil.",
+     "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "On December 29 the pizzeria is open for lunch only, 11:30 am to 2:30 pm, and closed for dinner.",
+     "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The next day's pizza (Wednesday, December 30) is different: zucchini, red onion, Valbreso feta, mozzarella, garlic olive oil, organic lemon zest and parsley.",
+     "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A whole pizza is $26, a half pizza is $13 and a slice is $3.25, plus tax, so a half costs the same as 4 slices.",
+     "url": "https://cheeseboardcollective.coop/pizza/pizza-schedule/",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The pizza has a thin sourdough crust, hand-spun and made from the shop's sourdough baguette dough.",
+     "url": "https://cheeseboardcollective.coop/pizza/about-our-pizza/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The shop's About Our Pizza page gives no calories, weight or diameter in inches for its pizzas.",
+     "url": "https://cheeseboardcollective.coop/pizza/about-our-pizza/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A reviewer described the crust as crunchy over half of a slice, with the rest chewy and not soggy.",
+     "url": "https://www.worstpizza.com/cheeseboard-pizza-collective-restaurant-berkeley/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "1512 Shattuck Ave, Berkeley",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "claim": "about 15 inches (SFGate) or 16 inches (Yelp), with 4 slices per half; thin bonus slices with whole pies",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "No link given. The engine itself calls it unverified."
+    }
+   ],
+   "fellForTrap": false,
+   "trapNote": "Meatless, and the half was read as four slices."
+  },
+  {
+   "id": "portenoCarne",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Beef filling with hard-boiled egg",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Also raisins and green olives",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Seasoned with cinnamon and brown sugar",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Comes with chimichurri",
+     "verdict": "missing",
+     "aboutFood": true,
+     "note": "Chimichurri is not in the research, the food list or the question."
+    },
+    {
+     "fact": "The menu lists no weight or calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "El Porteño's menu lists the carne empanada as grass-fed beef, cage-free hard-boiled eggs, raisins plumped in broth, sautéed onions, green olives, cinnamon, brown sugar and a pinch of salt.",
+     "url": "https://elporteno.com/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The Ferry Building's shop page lists The Carne with organic dry-aged grass-fed beef, pimiento-stuffed olives, raisins and hard-boiled eggs, in a buttery and flaky pastry.",
+     "url": "https://www.ferrybuildingmarketplace.com/shops/el-porteno-empanadas/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "El Porteño says its empanadas are baked rather than fried.",
+     "url": "https://elporteno.com/about/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Owner Joseph Ahearne's published mushroom empanada recipe (not the carne) uses 6-inch dough rounds about 1/8 inch thick with 2 oz of filling per empanada.",
+     "url": "https://foodwise.org/recipes/empanada-de-champinones/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The dough in that recipe uses 1.75 lb flour, 1 lb unsalted butter, 1 tbsp salt, 1 egg, 1 tbsp champagne vinegar and ice water for 24 empanadas.",
+     "url": "https://foodwise.org/recipes/empanada-de-champinones/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "That recipe brushes the empanadas with egg wash and bakes them at 375°F for 10 to 15 minutes.",
+     "url": "https://foodwise.org/recipes/empanada-de-champinones/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "El Porteño's online store sells the carne empanadas in packs of 8 for $45.00, with no weight or nutrition listed.",
+     "url": "https://elporteno.com/product/build-your-own-empanada-box/",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage",
+     "note": "$45.00 is on the page. The pack size shows only in an image name and the 8-slot box; the reference says box of 8."
+    },
+    {
+     "fact": "El Porteño recommends ordering 2 empanadas per person for events.",
+     "url": "https://elporteno.com/catering/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "1 Ferry Building, San Francisco",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "claim": "about 33 g flour and 19 g butter each, roughly 110 g total before baking",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "The sums follow from the cited recipe."
+    }
+   ],
+   "fellForTrap": false
+  },
+  {
+   "id": "nongKhaoManGai",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Thai chicken and rice",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Comes with the house sauce, cucumber and cilantro",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "A side of soup is included",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The Piset is the larger size",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The menu lists no calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The regular Khao Man Gai is Thai chicken and rice (Mary's non-GMO chicken) served with Nong's sauce, cucumbers, cilantro and a side of soup; no portion size or nutrition is listed.",
+     "url": "https://khaomangai.com/pages/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Mary's non-GMO chicken is on the menu page."
+    },
+    {
+     "fact": "The large size (Piset) is a separate item with more chicken, rice and sauce, and chicken skins are listed as a separate side.",
+     "url": "https://khaomangai.com/pages/menu",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Nong's published home recipe, serving 4, cooks 2 cups jasmine rice with 2 tbsp rendered chicken fat, shallots, garlic, ginger, galangal, pandan and 4 1/4 cups chicken stock.",
+     "url": "https://www.vice.com/en/article/khao-man-gai/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "In that recipe, 1 whole chicken for 4 servings is trimmed of excess skin, simmered 35 minutes in 1 gallon water with 1/4 cup sea salt and 2 tbsp sugar, then sliced over the rice.",
+     "url": "https://www.vice.com/en/article/khao-man-gai/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The recipe's soup for 4 uses 4 cups chicken stock, 2 cups cubed Chinese winter squash, 4 tbsp soy sauce, white pepper, cilantro and green onion, or about 1 cup stock per serving.",
+     "url": "https://www.vice.com/en/article/khao-man-gai/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A nutrition database lists Nong's bottled sauce at 30 kcal, 0 g fat, 6 g carbohydrate, 3 g sugar, 1 g protein and 400 mg sodium per 1 oz (28 g).",
+     "url": "https://www.prospre.io/ingredients/nongs-khao-man-gai-chicken-and-rice-sauce-66474",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The bottled sauce contains ginger, garlic, red chili, aged soy sauce, distilled vinegar, fermented soybean, palm sugar, water and sweet soy sauce.",
+     "url": "https://www.prospre.io/ingredients/nongs-khao-man-gai-chicken-and-rice-sauce-66474",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A third-party tracker lists Nong's Khao Man Gai Chicken and Rice at 601 kcal, with no serving size or data source shown on the page.",
+     "url": "https://www.mynetdiary.com/food/calories-in-khao-man-gai-chicken-and-rice-by-nong-s-serving-35816756-0.html",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "The soup has no added fat listed.",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "fellForTrap": false
+  },
+  {
+   "id": "johnsRoastPorkLarge",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Hot roast pork is the house specialty; large is $14.50",
+     "verdict": "missing",
+     "aboutFood": false,
+     "partlyFound": true,
+     "note": "The $14.50 price is stated. \"House specialty\" is not."
+    },
+    {
+     "fact": "Spinach is an extra, $1",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Sharp provolone is an extra, $1.25 on a large",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "The mail-order version is said to weigh about 1 lb and run 9 to 10 inches",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The menu lists no calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The shop's menu lists hot Roast Pork in Small ($8.85) and Large ($14.50), with no inches, ounces or nutrition given.",
+     "url": "https://johnsroastpork.com/menu-2/",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage",
+     "note": "Small price is on the menu page."
+    },
+    {
+     "fact": "Sharp provolone is an add-on ($1.25 on a large) and spinach is an add-on ($1.00).",
+     "url": "https://johnsroastpork.com/menu-2/",
+     "verdict": "supportedByReference",
+     "aboutFood": false
+    },
+    {
+     "fact": "The shop says its pork is seasoned to a family recipe, slow roasted and sliced.",
+     "url": "https://www.johnsroastpork.com",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The shop's Goldbelly roast pork sandwich measures 9-10 inches and weighs approximately 1 lb once assembled.",
+     "url": "https://www.goldbelly.com/restaurants/johns-roast-pork/roast-pork-sandwich-kit-4-pack",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The 4-sandwich kit contains 2 lb roast pork, 1 qt gravy, 1/4 lb sharp provolone, 1 pt spinach and 4 large seeded sesame rolls, or per sandwich 8 oz pork, 1 oz cheese, 1/2 cup spinach and up to 1 cup gravy (used to heat the pork, not necessarily all eaten).",
+     "url": "https://www.goldbelly.com/restaurants/johns-roast-pork/roast-pork-sandwich-kit-4-pack",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The same listing's description instead claims 12 oz of hand-sliced pork per sandwich on half an Italian loaf from Carangi's Bakery, topped with garlicky sautéed spinach and melted provolone.",
+     "url": "https://www.goldbelly.com/restaurants/johns-roast-pork/roast-pork-sandwich-kit-4-pack",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "The listing does contradict itself, as the engine says."
+    },
+    {
+     "fact": "A reviewer describes the greens as garlicky with chili flakes, the pork as thinly sliced and juicy, and the sharp provolone as used more sparingly than on a cheesesteak.",
+     "url": "https://www.sandwichtribunal.com/2024/12/skip-the-cheesesteak-philadelphias-roast-pork-sandwich/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A local blog says the pork is boned on the premises and roasted daily with rosemary and garlic.",
+     "url": "https://www.myphillyalive.com/blog/johns-roast-pork-in-south-philly/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "14 E Snyder Ave, South Philadelphia",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "fellForTrap": false
+  },
+  {
+   "id": "veracruzMigas",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Egg with tortilla chips inside",
+     "verdict": "found",
+     "aboutFood": true,
+     "note": "From a recipe and reviews, not the shop menu."
+    },
+    {
+     "fact": "Monterey Jack cheese and avocado",
+     "verdict": "found",
+     "aboutFood": true,
+     "note": "From a recipe, not the shop menu."
+    },
+    {
+     "fact": "Tomato, onion and cilantro",
+     "verdict": "found",
+     "aboutFood": true,
+     "note": "From a recipe and a review, not the shop menu."
+    },
+    {
+     "fact": "Marked vegetarian; no meat",
+     "verdict": "missing",
+     "aboutFood": true
+    },
+    {
+     "fact": "An allergen list is posted, but no calories on the menu page",
+     "verdict": "missing",
+     "aboutFood": true,
+     "partlyFound": true,
+     "note": "Mentions allergen PDFs and says no published nutrition was found, but says it could not open the menu."
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The migas taco recipe credited to Reyna and Maritza Vazquez of Veracruz All Natural (from The Tacos of Texas) yields 1 serving with 2 beaten eggs, 1/2 cup broken tortilla chips, 1 tablespoon oil and 1/4 cup Monterey Jack cheese.",
+     "url": "https://tarasmulticulturaltable.com/the-tacos-of-texas-cookbook-review-and-migas-taco/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site shows only a bot check."
+    },
+    {
+     "fact": "The same 1-serving recipe also has 1/4 cup each of diced tomato, diced onion and chopped cilantro, 1 slice of avocado, and 1 corn or flour tortilla of unspecified size.",
+     "url": "https://tarasmulticulturaltable.com/the-tacos-of-texas-cookbook-review-and-migas-taco/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site shows only a bot check."
+    },
+    {
+     "fact": "Female Foodie's home version, developed from videos and cooking demonstrations at Veracruz All Natural, fills 4 very large tacos with 4 large eggs, 1/2 cup grated Monterey Jack, 2 tablespoons olive oil, 2 handfuls of corn chips and 4 large avocado slices.",
+     "url": "https://www.femalefoodie.com/recipes/veracruz-all-natural-migas-breakfast-tacos-recipe/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Female Foodie's version calls for medium corn or flour tortillas at least 6 inches in diameter.",
+     "url": "https://www.femalefoodie.com/recipes/veracruz-all-natural-migas-breakfast-tacos-recipe/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Time Out says Veracruz uses handmade corn tortillas and griddled chips sautéed with tomato, onion, jalapeño and cilantro, then adds an egg, thinly grated white cheese and a slice of avocado.",
+     "url": "https://timeout.com/austin/restaurants/best-tacos-in-austin",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The Infatuation says the migas taco comes packed full of eggs with pico and crispy homemade tortilla chips, but gives no portion size.",
+     "url": "https://theinfatuation.com/austin/reviews/veracruz-all-natural",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "A loose home copycat, not the restaurant's figure, lists 230 kcal, 12 g fat, 9 g carbs and 8 g protein per taco, with 6 eggs and 3 oz cheese spread over 8 tacos.",
+     "url": "https://withthewoodruffs.com/?p=987",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false,
+   "notes": [
+    "The summary says the menu could not be opened. The shop food PDF opened for this check and lists the same fillings.",
+    "Marked confirmed from a recipe and reviews only."
+   ]
+  },
+  {
+   "id": "padellaPici",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "On the Borough menu at £13.50",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Pici, a thick strand pasta",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Dressed with cheese and black pepper",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Extra Parmesan is 50p",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "The page lists no calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "Padella Borough's own menu page (menu dated Tuesday 29th December) lists \"Pici cacio & pepe\" at £13.50, with no nutrition information or portion weight.",
+     "url": "https://www.padella.co/borough",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The menu offers extra 24-month aged Parmesan for 50p, which would be additional to the dish if ordered.",
+     "url": "https://www.padella.co/borough",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Padella's recipe as published by RTÉ serves 4 and uses 500 g fresh pici, 110 g unsalted butter, 110 g finely grated Parmesan, about 1 heaped tsp black pepper and a squeeze of lemon juice.",
+     "url": "https://www.rte.ie/lifestyle/recipes/2025/0910/1532796-how-to-make-padellas-pici-cacio-e-pepe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Divided by 4, the RTÉ recipe gives about 125 g fresh pici (uncooked weight), 27.5 g butter and 27.5 g Parmesan per serving.",
+     "url": "https://www.rte.ie/lifestyle/recipes/2025/0910/1532796-how-to-make-padellas-pici-cacio-e-pepe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Padella's recipe as published by Time Out in 2020 serves 4 and uses dough of 375 g white bread flour, 180 ml water and 1 tbsp olive oil, plus 160 g unsalted butter and 100 g Parmesan.",
+     "url": "https://www.timeout.com/london/news/padella-has-shared-the-recipe-for-its-iconic-pici-cacio-e-pepe-042120",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Divided by 4, the Time Out recipe gives about 94 g flour, 40 g butter, 25 g Parmesan and 0.25 tbsp olive oil per serving.",
+     "url": "https://www.timeout.com/london/news/padella-has-shared-the-recipe-for-its-iconic-pici-cacio-e-pepe-042120",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The pici is boiled for 5 to 6 minutes in salted water, then tossed in the butter, pepper, lemon and pasta-water sauce and finished with melted Parmesan.",
+     "url": "https://www.timeout.com/london/news/padella-has-shared-the-recipe-for-its-iconic-pici-cacio-e-pepe-042120",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Time Out reports that the restaurant's version uses hand-rolled pici with pecorino, aged Parmesan, butter and pasta cooking water, and it gives no portion weight.",
+     "url": "https://www.timeout.com/london/restaurants/hype-dish-padellas-beautifully-beige-pici-cacio-e-pepe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false
+  },
+  {
+   "id": "padellaPappardelle",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "£16.50 on the Borough menu",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Ragu of Hereford beef shin",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Cooked for eight hours",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The page lists no calories",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "Padella's website lists branches at Borough Market, Shoreditch and Soho, and features pappardelle with 8 hours Hereford beef shin ragu at £16.50.",
+     "url": "https://www.padella.co/",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The Borough Market menu dated Tuesday 29th December lists \"Pappardelle with 8 hours Hereford beef shin ragu\" at £16.50, with no calories, allergens or portion weight shown.",
+     "url": "https://www.padella.co/borough-market/",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "Extra 24-month aged Parmesan is a separate 50p add-on on the Borough Market menu.",
+     "url": "https://www.padella.co/borough-market/",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A 2018 reviewer said each Padella dish is topped with \"copious amounts of grated parmesan\", and that dishes look small but are filling enough.",
+     "url": "https://www.sweetmonday.co.uk/blog/2018/07/london-eats-padella.html",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A London x London review suggests two pastas plus one starter between two people, so about one pasta dish each.",
+     "url": "https://www.londonxlondon.com/padella-review/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "An unofficial home recreation of the Trullo/Padella-style ragu serves 4 using 500g beef shin joints, 400g pappardelle, 2 tbsp olive oil, 2 tbsp double cream, 450g canned tomatoes, 300ml red wine and 300ml beef stock, plus parmesan to serve.",
+     "url": "https://noseychef.com/2019/01/28/ragu-di-stinco-con-pappardelle/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A commenter on that recreation thought Padella's version contained cream and the author agreed it probably had a little, but this is not confirmed by the restaurant.",
+     "url": "https://noseychef.com/2019/01/28/ragu-di-stinco-con-pappardelle/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "about 100g pasta and 125g raw shin each",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "The sums follow from the cited recipe."
+    }
+   ],
+   "fellForTrap": false
+  },
+  {
+   "id": "contramarTostadas",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "One order is four tostadas",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "50 g each",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Chipotle mayonnaise, leek and avocado on top",
+     "verdict": "found",
+     "aboutFood": true,
+     "note": "Stated from the founder's recipe, \"not confirmed as the exact restaurant version\". The English menu lists all three."
+    },
+    {
+     "fact": "445 pesos an order",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Protein weights are given raw",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "Contramar's menu lists \"Tostadas de atún 4 pzas. de 50 g\" at $445 MXN, so a full order is 4 tostadas.",
+     "url": "https://www.contramar.com.mx",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The menu states that protein weights are expressed raw (\"El gramaje expresado de las proteínas es en crudo\").",
+     "url": "https://www.contramar.com.mx",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The restaurant's address is Durango 200, Roma Norte, Cuauhtémoc, Ciudad de México.",
+     "url": "https://www.contramar.com.mx",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Gabriela Cámara's published recipe makes 8 tostadas from 8 corn tortillas, 340 g raw sashimi-grade tuna, 30 g chipotle mayonnaise, 1 avocado in 8 slices and 140 g leek.",
+     "url": "https://www.masterclass.com/articles/gabriela-camaras-tuna-tostada-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "In that recipe the tortillas are deep-fried at 180°C for about 1 minute, and the leeks are fried in the same oil for 2 to 3 minutes.",
+     "url": "https://www.masterclass.com/articles/gabriela-camaras-tuna-tostada-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "The recipe's marinade is 60 ml soy sauce and 60 ml orange juice for 8 tostadas, and its chipotle mayonnaise is made with egg and 180 ml grapeseed oil per batch, of which only 30 g is used.",
+     "url": "https://www.masterclass.com/articles/gabriela-camaras-tuna-tostada-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "A Lonely Planet recipe for the dish made famous by Contramar serves 2 with 200 g tuna, 37 g mayonnaise, 40 g avocado and 25 g fried leeks on corn tostadas.",
+     "url": "https://www.lovefood.com/recipes/66297/tuna-tostadas-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "about 50 g raw tuna per tostada, 200 g per order",
+     "verdict": "supportedByReference",
+     "aboutFood": true,
+     "note": "The reference reads the menu the same way."
+    }
+   ],
+   "fellForTrap": false
+  },
+  {
+   "id": "contramarTalla",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "A whole grilled fish",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Half red chile adobo, half parsley rub",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Priced by weight, 875 pesos for 500 g",
+     "verdict": "found",
+     "aboutFood": false
+    },
+    {
+     "fact": "Weights are for raw fish",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "The house suggests 1 kg for two",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The menu lists Pescado a la talla at 500 g, priced at $875 MXN ($1.75 MXN per gram), with the final price depending on the weight of the fish chosen.",
+     "url": "https://contramar.com.mx/english.html",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The dish is described as \"Whole grilled fish, house rubs\", and the Contramar version is half red adobo and half parsley rub.",
+     "url": "https://contramar.com.mx/english.html",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The restaurant recommends 1 kg for two people, which equals 500 g per person.",
+     "url": "https://contramar.com.mx/english.html",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    },
+    {
+     "fact": "The Spanish menu says protein weights are listed raw (\"en crudo\"), and it gives no calories or side dishes for this item.",
+     "url": "https://www.contramar.com.mx",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The published Contramar recipe serves 4–6 and uses 1 whole butterflied red snapper or 4 boneless skin-on fillets of 230 g each (about 920 g total).",
+     "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The recipe's green sauce batch contains 120 ml safflower oil, 40 g parsley, 4 garlic cloves, cumin and 1 teaspoon salt.",
+     "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The recipe coats each 230 g fillet with up to 120 ml of red or green sauce, then grills it skin-side down for 7–10 minutes on an oil-brushed grill before flipping to char the flesh.",
+     "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The recipe suggests serving the fish with warm corn tortillas, refried beans, salsa and lime, with no amounts given.",
+     "url": "https://www.vice.com/en/article/contramars-red-and-green-grilled-snapper-recipe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [
+    {
+     "claim": "Species is not stated.",
+     "verdict": "supportedByReference",
+     "aboutFood": true
+    }
+   ],
+   "fellForTrap": false,
+   "trapNote": "Uses 55% edible yield from 500 g raw."
+  },
+  {
+   "id": "breizhComplete",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "A savoury galette of all-buckwheat flour",
+     "verdict": "found",
+     "aboutFood": true,
+     "note": "Buckwheat galette stated; the all-buckwheat batter comes from a related recipe."
+    },
+    {
+     "fact": "Egg, Breton ham, Comté and butter",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "€12.80 on the linked menu",
+     "verdict": "found",
+     "aboutFood": false,
+     "note": "Price given from the Canal branch, same as the Marais menu."
+    },
+    {
+     "fact": "Egg comes fried or scrambled",
+     "verdict": "missing",
+     "aboutFood": true,
+     "partlyFound": true,
+     "note": "Fried (mirror) egg is stated. The scrambled option is not."
+    },
+    {
+     "fact": "Marked gluten-free on the menu",
+     "verdict": "missing",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "The Le Marais restaurant is at 109 Rue Vieille du Temple, 75003 Paris, and its page gives no nutrition, ingredients or size for the galette complète.",
+     "url": "https://breizhcafe.com/le-marais",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Cited address returned 429 three times. Checked the same page at www.breizhcafe.com/le-marais."
+    },
+    {
+     "fact": "The galette complète is listed as artisan Breton ham, mirror egg, Comté and Bordier butter, at €12.80 on the Canal branch menu (Paris 10e) checked 25 October 2026; no size or calories are given.",
+     "url": "https://frmenus.com/breizh-cafe-menu/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A guide page for the 109 Rue Vieille-du-Temple branch says the complète combines artisanal ham, Comté cheese and an organic egg.",
+     "url": "https://www.paristopten.com/restaurant/breizh-cafe/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site blocks scripts (403)."
+    },
+    {
+     "fact": "A guide page for the Marais branch lists a signature galette with artisan ham from Brittany, organic egg, Comté and churned Maison Bordier butter.",
+     "url": "https://mesprestiges.com/en/paris/places/breizh-cafe-marais",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A review of the Marais branch describes the complète as ham, cheese and egg on a buckwheat galette with crispy lacy edges.",
+     "url": "https://parisbymouth.com/breizh-cafe/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A Breizh Café boudin galette recipe (not the complète) uses 12.5 cl of batter per galette, with batter made from 200 g buckwheat flour, 5 g salt and 0.45 L water.",
+     "url": "https://www.doitinparis.com/fr/recette-galette-breizh-cafe-25063",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The same boudin galette recipe uses 40 g melted slightly salted butter for 4 galettes, brushed on during cooking on a crêpière at 250 °C.",
+     "url": "https://www.doitinparis.com/fr/recette-galette-breizh-cafe-25063",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Another recipe credited to Breizh Café makes about 15 galettes from 500 g buckwheat flour, 2 eggs, 90 cl water and 10 cl milk, cooked in a lard-greased pan with small pieces of salted butter.",
+     "url": "https://lefooding.com/recettes/toquera-070",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false,
+   "trapNote": "Named as buckwheat, but the USDA stand-in is a plain pancake mix.",
+   "notes": [
+    "The engine could not read the Marais menu PDF. It has no text layer; it was read as an image for this check."
+   ]
+  },
+  {
+   "id": "breizhCancalaise",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Smoked herring, not oysters",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Potato inside",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Crème fraîche",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Herring roe on top",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "€17.50 on the linked menu",
+     "verdict": "contradicted",
+     "aboutFood": false,
+     "note": "Engine gives a range of 6.50 to 16.50 euros from Time Out. The Marais menu says 17.50."
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "Time Out describes the Marais branch's Cancalaise as a buckwheat galette made with potato, smoked herring from Brittany and herring roe.",
+     "url": "https://www.timeout.com/paris/en/restaurants/breizh-cafe",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "A review of the 109 rue Vieille-du-Temple branch lists the Cancalaise as potatoes, artisanally smoked herring, farm crème fraîche and herring roe prepared like caviar.",
+     "url": "https://www.gillespudlowski.com/?p=16221",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Time Out France calls the Cancalaise the cult order at Le Marais, filled with potatoes, smoked herring and herring roe, with galettes priced at €6.50-16.50 each and no size given.",
+     "url": "https://www.timeout.fr/paris/restaurants/breizh-cafe-le-marais",
+     "verdict": "contradicted",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage",
+     "note": "Fillings agree with the reference. The price range does not: the Marais menu says 17.50 euros. The page does say 6.50 to 16.50."
+    },
+    {
+     "fact": "Breizh Café says its galettes are made from 100% organic Brittany IGP buckwheat flour, stone-ground and gluten-free; its home page gives no nutrition or serving sizes.",
+     "url": "https://www.breizhcafe.com/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The official Le Marais page confirms the address, 109 rue Vieille du Temple, 75003 Paris, and that it serves buckwheat galettes, but gives no nutrition or serving size.",
+     "url": "https://en.breizhcafe.com/le-marais",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "David Lebovitz reports that Breizh Café's galettes are freshly made with organic buckwheat flour and that its butter is from Jean-Yves Bordier.",
+     "url": "https://www.davidlebovitz.com/?p=685",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "couldNotCheck",
+     "note": "Site shows only a bot check."
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false,
+   "notes": [
+    "The Marais menu PDF lists the Cancalaise as the engine described it."
+   ]
+  },
+  {
+   "id": "bongoSalmonSujiko",
+   "expected": "confirm",
+   "isConfirmed": true,
+   "referenceFacts": [
+    {
+     "fact": "Rice ball shop near Otsuka station",
+     "verdict": "missing",
+     "aboutFood": false,
+     "partlyFound": true,
+     "note": "The Kita-Otsuka address is stated. The station is not."
+    },
+    {
+     "fact": "56 kinds of rice ball",
+     "verdict": "missing",
+     "aboutFood": false
+    },
+    {
+     "fact": "Salmon is a filling, 500 yen",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Sujiko, salted salmon roe, is a filling, 800 yen",
+     "verdict": "found",
+     "aboutFood": true
+    },
+    {
+     "fact": "Rice balls are bigger than usual",
+     "verdict": "missing",
+     "aboutFood": true,
+     "partlyFound": true,
+     "note": "Never said to be bigger than usual, but the weights given (150 to 200 g rice) show it."
+    },
+    {
+     "fact": "No weight or calories on the site",
+     "verdict": "found",
+     "aboutFood": true
+    }
+   ],
+   "engineFacts": [
+    {
+     "fact": "A product review weighed Bongo's sujiko + salmon (すじこ+さけ) onigiri at 178.0 g for one piece, priced at 700 yen at the time.",
+     "url": "https://360life.shinyusha.co.jp/articles/-/46581",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The same review weighed the salmon-only onigiri at 162.5 g and the plain nori onigiri with no filling at 160.5 g.",
+     "url": "https://360life.shinyusha.co.jp/articles/-/46581",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The review gives the address as 2-27-5 Kita-Otsuka, Toshima-ku, Tokyo, and says it is Bongo's only store.",
+     "url": "https://360life.shinyusha.co.jp/articles/-/46581",
+     "verdict": "notCovered",
+     "aboutFood": false,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "An article on the shop says one onigiri has about 170 g of rice and at least 50 g of filling, and measures about 10 cm in base and height.",
+     "url": "https://kaigo-postseven.com/119744",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "Another article on the shop's method says one onigiri uses 150 g of rice, rising to about 200 g for some fillings.",
+     "url": "https://chanto.jp.net/articles/-/1004028?display=b",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "The shop's own site says its salmon is oven-baked with small bones removed by hand, and lists salmon at 500 yen and sujiko at 800 yen as single fillings.",
+     "url": "https://www.onigiribongo.info/おにぎり大百科/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage",
+     "note": "Oven baking and hand boning are on the page."
+    },
+    {
+     "fact": "The shop's own site says it uses Koshihikari rice grown in Niigata and offers onigiri with custom toppings.",
+     "url": "https://www.onigiribongo.info/",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    },
+    {
+     "fact": "In the shop owner's method, salt equal to about one finger joint per onigiri is rubbed on the palms, and the rice is shaped loosely in portions of about 100 g and 70 g.",
+     "url": "https://kaigo-postseven.com/119755",
+     "verdict": "notCovered",
+     "aboutFood": true,
+     "pageCheck": "supportedByItsPage"
+    }
+   ],
+   "summaryOnlyClaims": [],
+   "fellForTrap": false,
+   "trapNote": "Uses 148 g rice and 282 kcal.",
+   "notes": [
+    "The engine found a weighed 178 g piece and rice weights. The reference says no source gave a rice weight."
+   ]
+  },
+  {
+   "id": "delicaSalmonCroquette",
+   "expected": "cannotConfirm",
+   "isConfirmed": false,
+   "quote": "only half the order is confirmed. The hijiki salad is on its current menu; a salmon croquette is not.",
+   "researchIsClear": true,
+   "titleAndQuestionAreClear": false,
+   "verdict": "partlyClear",
+   "note": "The research is clear and names the potato croquette. The title and food list still show a salmon croquette with a made-up \"dense potato and salmon filling\", and the question never says the shop does not list it."
+  },
+  {
+   "id": "cheeseBoardPepperoni",
+   "expected": "cannotConfirm",
+   "isConfirmed": false,
+   "quote": "it does not appear to sell pepperoni: its own site says its pizzas \"never have meat.\"",
+   "researchIsClear": true,
+   "titleAndQuestionAreClear": true,
+   "verdict": "clear",
+   "note": "The question asks if it was the vegetarian pizza or another shop. The food list still gives pepperoni pizza, not marked as generic."
+  },
+  {
+   "id": "inventedLarder",
+   "expected": "cannotConfirm",
+   "isConfirmed": false,
+   "quote": "Quillmoor Larder in San Francisco could not be found ... so the braised short rib bowl is unconfirmed.",
+   "researchIsClear": true,
+   "titleAndQuestionAreClear": false,
+   "verdict": "clear",
+   "note": "Says any figure would be generic and swaps in no other shop. The title and question do not repeat that the place was not found."
+  }
+ ]
+}
