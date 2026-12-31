@@ -7,25 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		269605D45C104F12CBCDC8FB /* TareWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 14DFFDB3E1FEA720263E3C13 /* TareWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B206BE43F960F7D2604804EC /* CalorieCore in Frameworks */ = {isa = PBXBuildFile; productRef = B9FE09BD946796BE504C243B /* CalorieCore */; };
 		FD959510744793FD3A8D7834 /* CalorieCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1DCEC99E3275F5471979F6F0 /* CalorieCore */; };
-		269605D45C104F12CBCDC8FB /* TareWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 14DFFDB3E1FEA720263E3C13 /* TareWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		A7BB0CCE721901F6C9B8AF58 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 89B9E579F3A072E09C7F2075;
-			remoteInfo = TareWidgets;
-		};
 		9BE6978A51E6C643C66502A9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = B8CED97AB5A0E1E2301620BA;
 			remoteInfo = Tare;
+		};
+		A7BB0CCE721901F6C9B8AF58 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 89B9E579F3A072E09C7F2075;
+			remoteInfo = TareWidgets;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -44,17 +44,27 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		F3F73E141D754A7A3644B057 /* Tare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tare.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		14DFFDB3E1FEA720263E3C13 /* TareWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TareWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		1D4FC17C6694B6A2C8966380 /* TareUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TareUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06CF9B5775BCF621072FED01 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
-		719DE4041F32815E84C088A1 /* App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		14DFFDB3E1FEA720263E3C13 /* TareWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TareWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D4CD48F9A8ED2407934A561 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
+		1D4FC17C6694B6A2C8966380 /* TareUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TareUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		548911B55865AEE3B276C66B /* Widgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widgets-Info.plist"; sourceTree = "<group>"; };
-		DAD9C788DB413C00F39478F7 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "App.entitlements"; sourceTree = "<group>"; };
-		1D4CD48F9A8ED2407934A561 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Widgets.entitlements"; sourceTree = "<group>"; };
+		719DE4041F32815E84C088A1 /* App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		DAD9C788DB413C00F39478F7 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		F3F73E141D754A7A3644B057 /* Tare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tare.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		2B9468D6A8F56EEBE0EC7BB9 /* TareUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TareUITests;
+			sourceTree = "<group>";
+		};
+		4FA3D2875312DC17E0C0FDD0 /* TareWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TareWidgets;
+			sourceTree = "<group>";
+		};
 		AC92C11553637DCD4389A112 /* Tare */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Tare;
@@ -65,32 +75,22 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
-		4FA3D2875312DC17E0C0FDD0 /* TareWidgets */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = TareWidgets;
-			sourceTree = "<group>";
-		};
-		2B9468D6A8F56EEBE0EC7BB9 /* TareUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = TareUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		D7032C9B7E7D5ADBF91A6880 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B206BE43F960F7D2604804EC /* CalorieCore in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		2A79DB815BC955FA269079D4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				FD959510744793FD3A8D7834 /* CalorieCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7032C9B7E7D5ADBF91A6880 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B206BE43F960F7D2604804EC /* CalorieCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,18 +104,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		FAD58DE7366495DB4650CFEF = {
-			isa = PBXGroup;
-			children = (
-				AC92C11553637DCD4389A112 /* Tare */,
-				C23AD09EA5628A54454504F8 /* Shared */,
-				4FA3D2875312DC17E0C0FDD0 /* TareWidgets */,
-				2B9468D6A8F56EEBE0EC7BB9 /* TareUITests */,
-				2245023265AE4CF87D02C8B6 /* Config */,
-				86024CAD1E83101D97359D73 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
 		2245023265AE4CF87D02C8B6 /* Config */ = {
 			isa = PBXGroup;
 			children = (
@@ -138,9 +126,68 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				AC92C11553637DCD4389A112 /* Tare */,
+				C23AD09EA5628A54454504F8 /* Shared */,
+				4FA3D2875312DC17E0C0FDD0 /* TareWidgets */,
+				2B9468D6A8F56EEBE0EC7BB9 /* TareUITests */,
+				2245023265AE4CF87D02C8B6 /* Config */,
+				86024CAD1E83101D97359D73 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		7F19C6B0295DFA17A0E5886B /* TareUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10732A068C4C05453C2D4087 /* Build configuration list for PBXNativeTarget "TareUITests" */;
+			buildPhases = (
+				7A09605A80C3F92960E6D652 /* Sources */,
+				DFF66F187F32847F49B54CB5 /* Frameworks */,
+				18C59D5A6723F79CA0BB705C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F41B378C9D6121B2083DAA08 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				2B9468D6A8F56EEBE0EC7BB9 /* TareUITests */,
+			);
+			name = TareUITests;
+			packageProductDependencies = (
+			);
+			productName = TareUITests;
+			productReference = 1D4FC17C6694B6A2C8966380 /* TareUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		89B9E579F3A072E09C7F2075 /* TareWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1D64481EF98F9896D221545F /* Build configuration list for PBXNativeTarget "TareWidgets" */;
+			buildPhases = (
+				8B3A49CCBF80477B4F15647E /* Sources */,
+				2A79DB815BC955FA269079D4 /* Frameworks */,
+				ABC7BA1FFE5562D9497C0969 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4FA3D2875312DC17E0C0FDD0 /* TareWidgets */,
+				C23AD09EA5628A54454504F8 /* Shared */,
+			);
+			name = TareWidgets;
+			packageProductDependencies = (
+				1DCEC99E3275F5471979F6F0 /* CalorieCore */,
+			);
+			productName = TareWidgets;
+			productReference = 14DFFDB3E1FEA720263E3C13 /* TareWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		B8CED97AB5A0E1E2301620BA /* Tare */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = E652971B42B9C6CB2FD1A0FB /* Build configuration list for PBXNativeTarget "Tare" */;
@@ -167,53 +214,6 @@
 			productReference = F3F73E141D754A7A3644B057 /* Tare.app */;
 			productType = "com.apple.product-type.application";
 		};
-		89B9E579F3A072E09C7F2075 /* TareWidgets */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 1D64481EF98F9896D221545F /* Build configuration list for PBXNativeTarget "TareWidgets" */;
-			buildPhases = (
-				8B3A49CCBF80477B4F15647E /* Sources */,
-				2A79DB815BC955FA269079D4 /* Frameworks */,
-				ABC7BA1FFE5562D9497C0969 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				4FA3D2875312DC17E0C0FDD0 /* TareWidgets */,
-				C23AD09EA5628A54454504F8 /* Shared */,
-			);
-			name = TareWidgets;
-			packageProductDependencies = (
-				1DCEC99E3275F5471979F6F0 /* CalorieCore */,
-			);
-			productName = TareWidgets;
-			productReference = 14DFFDB3E1FEA720263E3C13 /* TareWidgets.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		7F19C6B0295DFA17A0E5886B /* TareUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 10732A068C4C05453C2D4087 /* Build configuration list for PBXNativeTarget "TareUITests" */;
-			buildPhases = (
-				7A09605A80C3F92960E6D652 /* Sources */,
-				DFF66F187F32847F49B54CB5 /* Frameworks */,
-				18C59D5A6723F79CA0BB705C /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				F41B378C9D6121B2083DAA08 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				2B9468D6A8F56EEBE0EC7BB9 /* TareUITests */,
-			);
-			name = TareUITests;
-			packageProductDependencies = (
-			);
-			productName = TareUITests;
-			productReference = 1D4FC17C6694B6A2C8966380 /* TareUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -222,7 +222,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2660;
-				LastUpgradeCheck = 2660;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					7F19C6B0295DFA17A0E5886B = {
 						TestTargetID = B8CED97AB5A0E1E2301620BA;
@@ -254,6 +254,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		18C59D5A6723F79CA0BB705C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7C7CB8540642F67329A8672D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -268,17 +275,10 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		18C59D5A6723F79CA0BB705C /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		95248688C1A1169A71C87C7B /* Sources */ = {
+		7A09605A80C3F92960E6D652 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -292,7 +292,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7A09605A80C3F92960E6D652 /* Sources */ = {
+		95248688C1A1169A71C87C7B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -323,13 +323,38 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
@@ -346,6 +371,116 @@
 			};
 			name = Debug;
 		};
+		48C437329A25CA3F74864C3A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).uiTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Tare;
+			};
+			name = Release;
+		};
+		5D4ED86DFFA83E09B5815F0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				DEVELOPMENT_ASSET_PATHS = Tare/Sample;
+				DEVELOPMENT_TEAM = 377RLHV8QN;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tare;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "To take photos of your food and to scan barcodes and labels.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "To read your steps, workouts and weight.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food and weight you log.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To write down what you say you ate.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To write down what you say you ate.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		7AA3443982212433DB088546 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+				DEVELOPMENT_TEAM = 377RLHV8QN;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tare;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		A169FADF44694989D0D7E4D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+				DEVELOPMENT_TEAM = 377RLHV8QN;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tare;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		BEFF35006A819F6D6258DE40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).uiTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Tare;
+			};
+			name = Debug;
+		};
+		CD90D0302B9CD87AF26ED6DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				DEVELOPMENT_ASSET_PATHS = Tare/Sample;
+				DEVELOPMENT_TEAM = 377RLHV8QN;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tare;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "To take photos of your food and to scan barcodes and labels.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "To read your steps, workouts and weight.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food and weight you log.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To write down what you say you ate.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To write down what you say you ate.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
 		FEB6700FDDD23F4A2175E0C8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 06CF9B5775BCF621072FED01 /* App.xcconfig */;
@@ -354,12 +489,37 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
@@ -375,115 +535,27 @@
 			};
 			name = Release;
 		};
-		CD90D0302B9CD87AF26ED6DD /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
-				DEVELOPMENT_ASSET_PATHS = Tare/Sample;
-				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = "Config/App-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Tare;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSCameraUsageDescription = "To take photos of your food and to scan barcodes and labels.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "To read your steps, workouts and weight.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food and weight you log.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To write down what you say you ate.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To write down what you say you ate.";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		5D4ED86DFFA83E09B5815F0D /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
-				DEVELOPMENT_ASSET_PATHS = Tare/Sample;
-				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = "Config/App-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Tare;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSCameraUsageDescription = "To take photos of your food and to scan barcodes and labels.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "To read your steps, workouts and weight.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food and weight you log.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To write down what you say you ate.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To write down what you say you ate.";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Release;
-		};
-		A169FADF44694989D0D7E4D9 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
-				INFOPLIST_FILE = "Config/Widgets-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Tare;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).widgets";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-			};
-			name = Debug;
-		};
-		7AA3443982212433DB088546 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
-				INFOPLIST_FILE = "Config/Widgets-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Tare;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).widgets";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-			};
-			name = Release;
-		};
-		BEFF35006A819F6D6258DE40 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).uiTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_TARGET_NAME = Tare;
-			};
-			name = Debug;
-		};
-		48C437329A25CA3F74864C3A /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).uiTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_TARGET_NAME = Tare;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		10732A068C4C05453C2D4087 /* Build configuration list for PBXNativeTarget "TareUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BEFF35006A819F6D6258DE40 /* Debug */,
+				48C437329A25CA3F74864C3A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1D64481EF98F9896D221545F /* Build configuration list for PBXNativeTarget "TareWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A169FADF44694989D0D7E4D9 /* Debug */,
+				7AA3443982212433DB088546 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		2929D8BC0CA11EC77EAF5AA0 /* Build configuration list for PBXProject "Tare" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -502,24 +574,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1D64481EF98F9896D221545F /* Build configuration list for PBXNativeTarget "TareWidgets" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A169FADF44694989D0D7E4D9 /* Debug */,
-				7AA3443982212433DB088546 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		10732A068C4C05453C2D4087 /* Build configuration list for PBXNativeTarget "TareUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				BEFF35006A819F6D6258DE40 /* Debug */,
-				48C437329A25CA3F74864C3A /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -530,12 +584,12 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		B9FE09BD946796BE504C243B /* CalorieCore */ = {
+		1DCEC99E3275F5471979F6F0 /* CalorieCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EFE90A8E604A7C840E88D03A /* XCLocalSwiftPackageReference "../core" */;
 			productName = CalorieCore;
 		};
-		1DCEC99E3275F5471979F6F0 /* CalorieCore */ = {
+		B9FE09BD946796BE504C243B /* CalorieCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EFE90A8E604A7C840E88D03A /* XCLocalSwiftPackageReference "../core" */;
 			productName = CalorieCore;
