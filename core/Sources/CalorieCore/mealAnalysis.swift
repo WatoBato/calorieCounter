@@ -106,8 +106,6 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
     public var shareEaten: Double
     /// 0 to 1: how sure the model is about the whole meal.
     public var confidence: Double
-    /// The one question whose answer would narrow the range the most, if any.
-    public var question: String?
     public var research: Research?
     public var sizes: MeasuredScene?
     public var kind: HealthScore.Kind
@@ -116,7 +114,7 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
 
     public init(
         title: String, items: [MealItem], servings: Double = 1, shareEaten: Double = 1, confidence: Double,
-        question: String? = nil, research: Research? = nil, sizes: MeasuredScene? = nil, kind: HealthScore.Kind = .food,
+        research: Research? = nil, sizes: MeasuredScene? = nil, kind: HealthScore.Kind = .food,
         plantShare: Double? = nil
     ) {
         self.title = title
@@ -124,7 +122,6 @@ public struct MealAnalysis: Codable, Equatable, Sendable {
         self.servings = servings
         self.shareEaten = shareEaten
         self.confidence = confidence
-        self.question = question
         self.research = research
         self.sizes = sizes
         self.kind = kind

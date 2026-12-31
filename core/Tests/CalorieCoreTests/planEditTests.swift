@@ -28,11 +28,13 @@ private func plan(_ profile: Profile) throws -> GoalPlan { try GoalPlanner.plan(
     #expect(ours.changed(toKcal: ours.kcal, for: profile, on: today, calendar: calendar) == ours)
 }
 
-@Test func caloriesByHandStopAtTheMinimum() throws {
+@Test func caloriesByHandCanGoUnderOurSuggestion() throws {
     let profile = person()
     let ours = try plan(profile)
-    #expect(ours.leastKcal == ours.minimumKcal)
-    #expect(ours.changed(toKcal: 0, for: profile, on: today, calendar: calendar).kcal == ours.minimumKcal)
+    let low = ours.changed(toKcal: 1000, for: profile, on: today, calendar: calendar)
+    #expect(low.kcal == 1000 && low.kcal < ours.minimumKcal)
+    // Typed by mistake, it still leaves macros to scale back up from.
+    #expect(ours.changed(toKcal: 0, for: profile, on: today, calendar: calendar).protein > 0)
 }
 
 @Test func noGoalDateWhenTheCaloriesDoNotLeadThere() throws {

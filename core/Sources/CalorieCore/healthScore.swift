@@ -123,14 +123,13 @@ public struct HealthScore: Equatable, Sendable {
     ///
     /// - Parameters:
     ///   - foods: One entry for each food and drink. A sum hides the sugar in drinks, and one gap in it costs the score.
-    ///   - minimumKcal: The plan's `minimumKcal`.
     ///   - plantShare: As in `meal`, for all food eaten, without drinks. When unknown, plants are left out of the score.
-    /// - Returns: `nil` under the minimum, so that eating very little never earns a score, and when a nutrient we need is unknown.
+    /// - Returns: `nil` with nothing eaten, and when a nutrient we need is unknown.
     ///   Alcoholic drinks count for their sugar only.
-    public static func day(_ foods: [Nutrients], minimumKcal: Int, plantShare: Double? = nil) -> HealthScore? {
+    public static func day(_ foods: [Nutrients], plantShare: Double? = nil) -> HealthScore? {
         let sober = foods.filter { !isAlcoholic($0) }
         let nutrients = sober.reduce(.zero, +)
-        guard nutrients.kcal >= Double(minimumKcal) else { return nil }
+        guard nutrients.kcal > 0 else { return nil }
         // Our own choice: foods with 2% of the day's energy may leave a value out. That moves the score by a few points at most.
         let slack = 0.02 * nutrients.kcal
         guard let sodium = total(.sodium, \.sodium, of: sober, slack: slack, in: \.kcal),

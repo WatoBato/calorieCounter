@@ -6,7 +6,7 @@ import SwiftUI
 
 extension AppModel {
     /// `-sample` starts with a full diary and `-empty` with none. `-open <name>` goes straight to a screen,
-    /// `-waiting` adds a meal that waits for a usage limit, `-dark` turns the lights off, and `-follow` goes to each screen
+    /// `-waiting` adds a meal that waits for a usage limit, `-ai` acts as if an AI were set up, `-dark` turns the lights off, and `-follow` goes to each screen
     /// that `takePictures.sh` names.
     static func sample(arguments: [String] = ["-sample"]) -> AppModel {
         let calendar = Calendar.autoupdatingCurrent
@@ -15,10 +15,15 @@ extension AppModel {
         var secrets = Secrets()
         secrets.service = "dev.transbay.tare.sample"
         secrets.deleteAll()
+        UserDefaults.standard.removeObject(forKey: "showsEaten")
         let model = AppModel(folder: folder, secrets: secrets, clock: { now })
         guard arguments.contains("-sample") else { return model }
         model.fill(now: now)
         if arguments.contains("-dark") { model.changeSettings { $0.look = .dark } }
+        if arguments.contains("-ai") {
+            model.secrets.apiKey = "sample"
+            model.changeSettings { $0.provider = .apiKey }
+        }
         if arguments.contains("-waiting") { model.addWaitingMeal(now: now) }
         if arguments.contains("-follow") { Task { await model.followPictures() } }
         if let index = arguments.firstIndex(of: "-open"), index + 1 < arguments.count { model.go(to: arguments[index + 1]) }
@@ -37,7 +42,7 @@ extension AppModel {
                 item("Hijiki salad", 95, 80, 114, Nutrients(kcal: 112, protein: 9, carbs: 10, fat: 4, fiber: 4, sugar: 6, saturatedFat: 1, sodium: 420, potassium: 310, calcium: 60, iron: 1.2), id: 170091),
                 item("Green beans", 85, 74, 98, Nutrients(kcal: 63, protein: 2, carbs: 7, fat: 3, fiber: 3, sugar: 3, saturatedFat: 0.5, sodium: 138, potassium: 178, calcium: 23, iron: 0.7), id: 169141),
             ],
-            confidence: 0.7, question: "Was the shrimp cake fried or grilled?",
+            confidence: 0.7,
             research: Research(
                 isConfirmed: true, summary: "Delica is a Japanese deli in the Ferry Building, San Francisco.",
                 facts: [ResearchFact(text: "The lunch box comes with one main, two salads and rice.", url: "https://www.example.com/menu")]),

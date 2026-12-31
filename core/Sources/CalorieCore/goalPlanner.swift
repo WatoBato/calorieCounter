@@ -43,7 +43,7 @@ public struct Profile: Codable, Equatable, Sendable {
 
 /// Daily targets. Protein, carbs, fat, fiber and sugar in grams; sodium in milligrams.
 public struct GoalPlan: Codable, Equatable, Sendable {
-    /// The goal we planned for. Always `maintain` for people under 18.
+    /// The goal we planned for. `maintain` for people under 18, unless they are overweight and want to lose.
     public var goal: Profile.Goal
     public var kcal: Int
     public var protein: Int
@@ -53,7 +53,7 @@ public struct GoalPlan: Codable, Equatable, Sendable {
     /// All sugars, as labels list them, not only added sugar.
     public var sugarLimit: Int
     public var sodiumLimit: Int
-    /// The least we suggest for this person, usual workouts included. Hand edits stop at `leastKcal`.
+    /// The least we suggest for this person, usual workouts included. Calories set by hand may be lower, down to `leastKcal`.
     public var minimumKcal: Int
     /// What the body burns at rest.
     public var restingKcal: Int
@@ -78,7 +78,10 @@ public enum PlanNote: Codable, Equatable, Sendable {
     /// The calorie minimum is more than this person burns, or more than their pace needs.
     case minimumAddsWeight(kgPerWeek: Double)
     case proteinCapped(grams: Int)
+    /// Holds the weight of someone under 18.
     case underEighteen
+    /// Under 18 and overweight for their age, so they may lose weight, slowly.
+    case stillGrowing
     case underweight
     case ketoCare
 
@@ -89,7 +92,7 @@ public enum PlanNote: Codable, Equatable, Sendable {
         case .gainSlowed(let pace):
             "We slowed this to \(weekly(pace)), about 500 extra kcal a day."
         case .raisedToMinimum(let kcal):
-            "We raised this to \(kcal) kcal a day. Go lower only with a clinician's help."
+            "We suggest \(kcal) kcal a day to start with. You can set any number in Daily goal."
         case .raisedToRestingBurn(let kcal):
             "We raised this to \(kcal) kcal a day, so what is left after workouts covers what your body burns at rest."
         case .minimumAddsWeight(let pace):
@@ -97,7 +100,9 @@ public enum PlanNote: Codable, Equatable, Sendable {
         case .proteinCapped(let grams):
             "We held protein to \(grams) g so it stays within the advised share of your calories."
         case .underEighteen:
-            "You are under 18, so this is a balanced plan that holds your weight. Ask a clinician before you try to change it."
+            "You are still growing, so this plan holds your weight. Ask a doctor before you try to change it."
+        case .stillGrowing:
+            "You are still growing, so this plan goes slowly and keeps your calories up. A doctor can help you with it."
         case .underweight:
             "Your weight is low for your height. Please talk to a clinician."
         case .ketoCare:
@@ -148,6 +153,12 @@ public enum GoalPlanner {
     // WHO growth reference 2007, BMI for age: thinness is 2 SD under the median. Ages 10 to 17, the higher of the girls'
     // and boys' values.
     static let lowestTeenBmi = [13.7, 14.1, 14.5, 14.9, 15.5, 16.0, 16.5, 16.9]
+    // The same reference: overweight is 1 SD over the median. Ages 12 to 17, the higher of the girls' and boys' values at the
+    // next birthday, rounded up, as the line rises through the year.
+    static let teenOverweightBmi = [21.8, 22.8, 23.6, 24.2, 24.6, 25.0]
+    // Barlow 2007, doi 10.1542/peds.2007-2329C, has children hold their weight and lets heavier teens from 12 lose up to 2 lb a
+    // week. Half of that is our own choice.
+    static let fastestTeenLossKg = 0.5
     // Hall 2008, doi 10.1038/sj.ijo.0803720: the common rule is 32.2 MJ per kg, about 7,700 kcal. It is only an average.
     static let kcalPerKg = IntakeHistory.kcalPerKg
     // NHS "Lose weight": 0.5 to 1 kg a week. CDC: 1 to 2 lb. We also stop at 1% of body weight, so small people get a gentler cap.
@@ -161,6 +172,9 @@ public enum GoalPlanner {
     // By Cunningham 1980 (500 + 22 x lean kg) that is 0.91 to 0.99 x resting burn at 45 to 60 kg lean. We use 1, then
     // add the workouts.
     static let restingFloor = 1.0
+    // Our own choice: we suggest no less than this, but someone who burns little more still gets a plan that loses weight.
+    static let leastSuggested = 1800.0
+    static let gentleDeficit = 250.0
     // Our own choice: a smaller deficit is lost in the error of the resting burn equation.
     static let smallestDeficit = 50.0
 
@@ -181,9 +195,10 @@ public enum GoalPlanner {
         guard (100...250).contains(profile.heightCm) else { throw .badInput(.height) }
         guard (20...400).contains(profile.weightKg) else { throw .badInput(.weight) }
 
-        // NIDDK: no weight loss plan for a child without a health professional. So we also skip diets that cut a macro.
+        // Under 18 we skip diets that cut a macro, and only plan a loss for teens who are overweight for their age.
         let isMinor = age < 18
-        let goal = isMinor ? .maintain : profile.goal
+        let isHeavyTeen = (12..<18).contains(age) && BodyMassIndex(kg: profile.weightKg, cm: profile.heightCm).value >= teenOverweightBmi[age - 12]
+        let goal = isMinor && !(isHeavyTeen && profile.goal == .lose) ? .maintain : profile.goal
         let cutsMacro = [.highProtein, .lowCarb, .keto].contains(profile.diet)
         let diet = isMinor && cutsMacro ? .balanced : profile.diet
         let weight = profile.weightKg
@@ -192,7 +207,7 @@ public enum GoalPlanner {
 
         var notes: [PlanNote] = []
         if isMinor ? bmi.value < lowestTeenBmi[age - 10] : bmi.band == .underweight { notes.append(.underweight) }
-        if isMinor { notes.append(.underEighteen) }
+        if isMinor { notes.append(isHeavyTeen ? .stillGrowing : .underEighteen) }
 
         let resting = restingBurn(profile, age: age)
         let maintenance = resting * activityFactor(profile.workouts)
@@ -203,7 +218,7 @@ public enum GoalPlanner {
         case .maintain:
             wanted = maintenance.rounded()
         case .lose:
-            let pace = min(profile.paceKgPerWeek, fastestLossKg, fastestLossShare * weight)
+            let pace = min(profile.paceKgPerWeek, isMinor ? fastestTeenLossKg : fastestLossKg, fastestLossShare * weight)
             if hundredths(pace) < hundredths(profile.paceKgPerWeek) { slowed = .lossSlowed(kgPerWeek: pace) }
             wanted = (maintenance - pace * kcalPerKg / 7).rounded(.up)
         case .gain:
@@ -215,12 +230,13 @@ public enum GoalPlanner {
         // Harvard Health "Calorie counting made easy": 1,200 kcal for women and 1,500 for men unless a professional
         // supervises. The 2013 AHA/ACC/TOS guideline (doi 10.1161/01.cir.0000437739.71477.ee) starts its ranges there too.
         let leastForSex = profile.sex == .male ? 1500.0 : 1200.0
-        let floor = max(leastForSex, (resting * restingFloor + exercise).rounded(.up))
+        let forBody = (resting * restingFloor + exercise).rounded(.up)
+        let floor = max(leastForSex, forBody, min(leastSuggested, (maintenance - gentleDeficit).rounded(.up)))
         if goal == .lose && maintenance - floor < smallestDeficit { throw .noSafeDeficit }
         let kcal = max(wanted, floor)
         let weeklyChange = goal == .maintain && kcal == wanted ? 0 : (kcal - maintenance) * 7 / kcalPerKg
         if kcal > wanted {
-            notes.append(floor > leastForSex ? .raisedToRestingBurn(kcal: Int(kcal)) : .raisedToMinimum(kcal: Int(kcal)))
+            notes.append(floor == forBody ? .raisedToRestingBurn(kcal: Int(kcal)) : .raisedToMinimum(kcal: Int(kcal)))
             if hundredths(weeklyChange) > 0 { notes.append(.minimumAddsWeight(kgPerWeek: weeklyChange)) }
         } else if let slowed {
             notes.append(slowed)

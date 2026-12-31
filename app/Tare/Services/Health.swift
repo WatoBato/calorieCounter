@@ -125,14 +125,16 @@ final class Health {
         }
     }
 
-    /// The newest weigh-in from another app or a scale. Our own are in the diary already.
-    func latestWeight(calendar: Calendar) async -> WeightEntry? {
+    /// Every weigh-in from other apps and scales. Our own are in the diary already.
+    func weights(calendar: Calendar) async -> [WeightEntry] {
         let notOurs = NSCompoundPredicate(notPredicateWithSubpredicate: HKQuery.predicateForObjects(from: HKSource.default()))
         let query = HKSampleQueryDescriptor(
             predicates: [.quantitySample(type: HKQuantityType(.bodyMass), predicate: notOurs)],
-            sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)], limit: 1)
-        guard let newest = try? await query.result(for: store).first else { return nil }
-        return WeightEntry(id: newest.uuid, date: newest.startDate, kg: newest.quantity.doubleValue(for: .gramUnit(with: .kilo)), calendar: calendar)
+            sortDescriptors: [SortDescriptor(\.startDate)])
+        let samples = (try? await query.result(for: store)) ?? []
+        return samples.map {
+            WeightEntry(id: $0.uuid, date: $0.startDate, kg: $0.quantity.doubleValue(for: .gramUnit(with: .kilo)), calendar: calendar)
+        }
     }
 
     private func started(on day: Day, _ calendar: Calendar) -> NSPredicate {

@@ -50,30 +50,42 @@ private struct SheetPage<Content: View>: View {
     }
 }
 
-/// Tells the AI what to change.
+/// Tells the AI what to change: in words, or with other details than the photo was sent with.
 struct ModifySheet: View {
-    let question: String?
-    let send: (String) -> Void
+    private let old: MealRequest
+    private let send: (String, MealRequest) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var words = ""
-    @FocusState private var isTyping: Bool
+    @State private var draft: MealRequest
+    @State private var grams: String
+    @FocusState private var focus: DetailsView.Field?
+
+    init(request: MealRequest, send: @escaping (String, MealRequest) -> Void) {
+        old = request
+        self.send = send
+        _draft = State(initialValue: request)
+        _grams = State(initialValue: request.gramsText)
+    }
 
     private var trimmed: String { words.trimmingCharacters(in: .whitespacesAndNewlines) }
-    private var example: LocalizedStringKey { question == nil ? "It was turkey, not beef" : "Your answer" }
+    private var request: MealRequest {
+        var request = draft
+        request.setGrams(grams)
+        return request
+    }
 
     var body: some View {
         SheetPage("Modify") {
-            if let question { Text(question).font(.system(size: 17, weight: .medium)) }
-            TextField(example, text: $words, axis: .vertical).font(.system(size: 20)).lineLimit(3...4).focused($isTyping).padding(18).card()
-            WideButton("Send") {
-                // The AI does not see its own question again, so it goes with the answer.
-                send([question, trimmed].compactMap { $0 }.joined(separator: " "))
+            TextField("It was turkey, not beef", text: $words, axis: .vertical).font(.system(size: 20)).lineLimit(2...4)
+                .focused($focus, equals: .note).padding(18).card().onTapGesture { focus = .note }
+            DetailRows(request: $draft, grams: $grams, focus: $focus)
+            WideButton("Count again") {
+                send(trimmed, request)
                 dismiss()
             }
-            .disabled(trimmed.isEmpty)
+            .disabled(trimmed.isEmpty && request.changedDetails(since: old).isEmpty)
         }
-        .presentationDetents([.height(question == nil ? 310 : 360)])
-        .onAppear { isTyping = true }
+        .presentationDetents([.height(510), .large])
     }
 }
 

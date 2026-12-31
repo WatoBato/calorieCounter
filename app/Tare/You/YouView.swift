@@ -9,10 +9,13 @@ struct YouView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("You").titleStyle().foregroundStyle(.ink)
-                RowGroup {
-                    LinkRow("Daily goal", value: model.diary.about.plan.map { Double($0.kcal).whole } ?? "", to: .dailyGoal)
-                    LinkRow("Weight goal", value: weightGoal, to: .weightGoal)
+                VStack(spacing: 10) {
+                    if let plan = model.diary.about.plan {
+                        NavigationLink(value: Route.dailyGoal) { DailyGoalCard(plan: plan) }
+                        NavigationLink(value: Route.weightGoal) { WeightGoalCard() }
+                    }
                 }
+                .buttonStyle(.plain)
                 settings.padding(.top, 4)
                 RowGroup {
                     LinkRow("Personal details", to: .personalDetails)
@@ -44,11 +47,6 @@ struct YouView: View {
             MenuRow("Units", [(.metric, "kg, ml"), (.us, "lb, fl oz")], selection: model.setting(\.units))
             MenuRow("Look", [(.automatic, "Automatic"), (.light, "Light"), (.dark, "Dark")], selection: model.setting(\.look))
         }
-    }
-
-    private var weightGoal: String {
-        guard let profile = model.diary.about.profile else { return "" }
-        return profile.goal == .maintain ? String(localized: "Hold") : profile.targetWeightKg.asWeight(model.settings.units)
     }
 
     private var provider: String {

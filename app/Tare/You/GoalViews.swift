@@ -71,7 +71,7 @@ private struct DailyGoalEditor: View {
         SettingsPage("Daily goal", save: plan == saved ? nil : { save() }) {
             VStack(spacing: 0) {
                 NumberField(value: calories).bigNumberStyle().multilineTextAlignment(.center).foregroundStyle(.ink)
-                Text(plan.kcal > plan.leastKcal ? "calories a day" : "\(Double(plan.leastKcal).whole) is your safe minimum")
+                Text(caption)
                     .font(.system(size: 15)).foregroundStyle(.muted)
             }
             .padding(.bottom, 12)
@@ -89,6 +89,13 @@ private struct DailyGoalEditor: View {
             if let refusal { NoteText(refusal.reason) }
             WideButton("Work it out again", isMain: false, action: workItOut).padding(.top, 4)
         }
+    }
+
+    /// Says why the number goes no lower, where it does not.
+    private var caption: LocalizedStringKey {
+        guard plan.kcal <= plan.leastKcal else { return "calories a day" }
+        return plan.holdsWeight ? "calories a day, which holds your weight"
+            : plan.notes.contains(.stillGrowing) ? "calories a day, the least while you are growing" : "calories a day"
     }
 
     private var macroKcal: Double {
@@ -210,7 +217,7 @@ private struct WeightGoalEditor: View {
         guard case .success(let plan) = outcome else { return nil }
         return {
             var profile = person
-            // Under 18 the plan holds the weight, whatever the user picked.
+            // Under 18 the plan can hold the weight, whatever the user picked.
             if plan.goal == .maintain { profile.goal = .maintain }
             model.change { $0.setPlan(plan, profile: profile, today: model.today) }
             dismiss()

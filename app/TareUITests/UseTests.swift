@@ -128,6 +128,59 @@ final class UseTests: XCTestCase {
         keepPicture("meal Label")
     }
 
+    @MainActor func testATapShowsTheCaloriesEaten() {
+        launch("-sample")
+        see(text("calories left"))
+        app.buttons["calories"].tap()
+        see(text("1,241"))
+        see(text("/ 2,050"))
+        keepPicture("today eaten")
+        app.buttons["calories"].tap()
+        see(text("809"))
+        app.buttons["macros"].tap()
+        see(text("Fiber"))
+    }
+
+    @MainActor func testSwipingAFoodDeletesIt() {
+        launch("-sample")
+        let food = text("Greek yogurt")
+        see(food)
+        food.swipeLeft(velocity: .slow)
+        see(app.buttons["Delete"])
+        keepPicture("swiped food")
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(food.waitForNonExistence(timeout: 5))
+        see(text("Delica lunch box"))
+        // 809 and the 277 of the yogurt.
+        see(text("1,086"))
+    }
+
+    @MainActor func testModifyChangesTheDetailsOfThePhoto() {
+        launch("-sample", "-ai", "-open", "meal")
+        see(app.buttons["Modify"])
+        app.buttons["Modify"].tap()
+        let send = app.buttons["Count again"]
+        see(send)
+        XCTAssertFalse(send.isEnabled)
+        see(app.textFields.matching(NSPredicate(format: "value == 'Delica SF'")).firstMatch)
+        keepPicture("modify with details")
+        text("Container").tap()
+        see(app.buttons["Side plate"])
+        app.buttons["Side plate"].tap()
+        XCTAssertTrue(send.waitForExistence(timeout: 5) && send.isEnabled)
+    }
+
+    @MainActor func testCaloriesCanGoUnderOurSuggestion() {
+        launch("-sample", "-open", "dailyGoal")
+        let field = app.textFields.firstMatch
+        see(field)
+        field.tap()
+        field.typeText("1000")
+        app.buttons["save"].tap()
+        see(text("1,000"))
+        keepPicture("you with a low goal")
+    }
+
     @MainActor func testTheStreakOnProgressOpensStreaks() {
         launch("-sample", "-open", "progress")
         see(text("day streak"))

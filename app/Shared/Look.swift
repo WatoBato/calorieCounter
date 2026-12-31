@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 // Colours come from Assets.xcassets/Colors: .base, .group, .card, .tile, .ink, .muted, .line, .track, .onInk, .mid, .segment,
-// and .protein, .carbs, .fat and .flame.
+// and .protein, .carbs, .fat, .flame and .good.
 
 enum IconName: String, CaseIterable {
     case back, barcode, bolt, bowl, burn, camera, carbs, chart, check, chevron, clock, close, fat, label, mic, more, pencil, person, photos, pin

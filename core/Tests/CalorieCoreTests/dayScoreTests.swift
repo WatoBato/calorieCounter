@@ -13,20 +13,20 @@ private func meal(_ nutrients: Nutrients, grams: Double = 100, plantShare: Doubl
 private func score(_ meals: LoggedMeal...) -> HealthScore? {
     var record = DayRecord()
     record.meals = meals
-    return record.healthScore(minimumKcal: 1200)
+    return record.healthScore()
 }
 
 @Test func dayScoreCountsOnlyWhatWasEaten() {
-    #expect(score(meal(good), meal(good))?.value == HealthScore.day([good, good], minimumKcal: 1200)?.value)
-    #expect(score(meal(good), meal(good, shareEaten: 0.25)) == nil)
+    #expect(score(meal(good), meal(good))?.value == HealthScore.day([good, good])?.value)
+    #expect(score(meal(good), meal(good, shareEaten: 0.25)) != nil)
     #expect(score() == nil)
 }
 
 @Test func dayScoreWeighsPlantsByGramsWithoutDrinks() {
-    let day = HealthScore.day([good, good, .zero], minimumKcal: 1200, plantShare: 0.25)
+    let day = HealthScore.day([good, good, .zero], plantShare: 0.25)
     #expect(score(meal(good, grams: 300, plantShare: 0), meal(good, plantShare: 1), meal(.zero, grams: 500, kind: .drink)) == day)
 }
 
 @Test func dayScoreLeavesPlantsOutWhenAMealDoesNotSay() {
-    #expect(score(meal(good, plantShare: 0), meal(good)) == HealthScore.day([good, good], minimumKcal: 1200))
+    #expect(score(meal(good, plantShare: 0), meal(good)) == HealthScore.day([good, good]))
 }

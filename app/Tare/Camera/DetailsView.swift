@@ -21,7 +21,7 @@ struct DetailsView: View {
         _request = request
         start = focus
         _draft = State(initialValue: request.wrappedValue)
-        _grams = State(initialValue: request.wrappedValue.knownGrams?.formatted(.number.precision(.fractionLength(0)).grouping(.never)) ?? "")
+        _grams = State(initialValue: request.wrappedValue.gramsText)
     }
 
     var body: some View {
@@ -30,12 +30,7 @@ struct DetailsView: View {
             ScrollView {
                 VStack(spacing: 14) {
                     note
-                    RowGroup {
-                        row("Place", .pin, .place, text: $draft.place)
-                        container
-                        row("Size", .ruler, .size, text: $draft.dimensions)
-                        row("Weight", .scale, .weight, text: $grams, unit: "g").keyboardType(.numberPad)
-                    }
+                    DetailRows(request: $draft, grams: $grams, focus: $focus)
                 }
                 .padding(.horizontal, 20).padding(.vertical, 22)
             }
@@ -71,39 +66,61 @@ struct DetailsView: View {
             .onTapGesture { focus = .note }
     }
 
+    private func save() {
+        draft.setGrams(grams)
+        request = draft
+        dismiss()
+    }
+}
+
+/// Place, container, size and weight, each to fill in on its own line. `grams` is what was typed: put it in with `setGrams`.
+struct DetailRows: View {
+    @Binding var request: MealRequest
+    @Binding var grams: String
+    let focus: FocusState<DetailsView.Field?>.Binding
+
+    var body: some View {
+        RowGroup {
+            row("Place", .pin, .place, text: $request.place)
+            container
+            row("Size", .ruler, .size, text: $request.dimensions)
+            row("Weight", .scale, .weight, text: $grams, unit: "g").keyboardType(.numberPad)
+        }
+    }
+
     private var container: some View {
-        ContainerMenu(vessel: $draft.vessel) {
+        ContainerMenu(vessel: $request.vessel) {
             ValueRow("Container", icon: .bowl) {
                 HStack(spacing: 4) {
-                    Text(draft.vessel?.name ?? "Add")
+                    Text(request.vessel?.name ?? "Add")
                     Icon(.chevron, size: 16).rotationEffect(.degrees(90))
                 }
-                .foregroundStyle(draft.vessel == nil ? Color.muted : .ink)
+                .foregroundStyle(request.vessel == nil ? Color.muted : .ink)
             }
         }
     }
 
     private func row(
-        _ title: LocalizedStringKey, _ icon: IconName, _ field: Field, text: Binding<String>, unit: LocalizedStringKey? = nil
+        _ title: LocalizedStringKey, _ icon: IconName, _ field: DetailsView.Field, text: Binding<String>, unit: LocalizedStringKey? = nil
     ) -> some View {
         ValueRow(title, icon: icon) {
             HStack(spacing: 4) {
                 TextField(title, text: text, prompt: Text("Add"))
                     .multilineTextAlignment(.trailing)
                     .submitLabel(.done)
-                    .focused($focus, equals: field)
+                    .focused(focus, equals: field)
                 if let unit, !text.wrappedValue.isEmpty { Text(unit) }
             }
             .foregroundStyle(.ink)
         }
-        .onTapGesture { focus = field }
+        .onTapGesture { focus.wrappedValue = field }
     }
+}
 
-    private func save() {
-        draft.knownGrams = (try? Double(grams, format: .number)).flatMap { $0 > 0 ? $0 : nil }
-        request = draft
-        dismiss()
-    }
+extension MealRequest {
+    /// The weight as text for a field, and back.
+    var gramsText: String { knownGrams?.formatted(.number.precision(.fractionLength(0)).grouping(.never)) ?? "" }
+    mutating func setGrams(_ text: String) { if text != gramsText { knownGrams = (try? Double(text, format: .number)).flatMap { $0 > 0 ? $0 : nil } } }
 }
 
 /// Picks the plate, bowl or cup. `face` is the button.

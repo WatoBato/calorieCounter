@@ -18,14 +18,44 @@ public struct QueuedMeal: Codable, Equatable, Sendable, Identifiable {
     public internal(set) var problem: String?
 }
 
-/// A correction in the user's words: "it was turkey", "half the rice".
+/// A correction in the user's words ("it was turkey", "half the rice"), by new details in the request, or both.
 public struct Modification: Codable, Equatable, Sendable {
+    /// `size` is the container too.
+    public enum Detail: String, Codable, Sendable { case place, size, weight }
+
     public var meal: MealAnalysis
     public var words: String
+    /// Nil in a queue from an earlier version.
+    public private(set) var details: Set<Detail>?
 
-    public init(meal: MealAnalysis, words: String) {
+    public init(meal: MealAnalysis, words: String, details: Set<Detail> = []) {
         self.meal = meal
         self.words = words
+        self.details = details
+    }
+
+    public func changes(_ detail: Detail) -> Bool { details?.contains(detail) == true }
+
+    /// For the AI, after the details as they are now.
+    var text: String {
+        var lines = [MealAnalyzer.describe(meal)]
+        if let details, !details.isEmpty {
+            let names = [(Detail.place, "place or brand"), (.size, "container or sizes"), (.weight, "weight")].filter { details.contains($0.0) }.map(\.1)
+            lines.append("The user has since changed the \(names.joined(separator: ", ")). The details above are the new ones: work out the amounts again with them.")
+        }
+        if !words.isEmpty { lines.append("The user says: \(words)") }
+        return lines.joined(separator: "\n")
+    }
+}
+
+extension MealRequest {
+    /// Which details differ from an earlier request.
+    public func changedDetails(since old: MealRequest) -> Set<Modification.Detail> {
+        var changed: Set<Modification.Detail> = []
+        if place != old.place { changed.insert(.place) }
+        if vessel != old.vessel || dimensions != old.dimensions { changed.insert(.size) }
+        if knownGrams != old.knownGrams { changed.insert(.weight) }
+        return changed
     }
 }
 

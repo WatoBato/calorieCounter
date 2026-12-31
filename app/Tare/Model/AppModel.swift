@@ -191,14 +191,6 @@ final class AppModel {
         if settings.usesHealth { Task { await health.save(entry) } }
     }
 
-    func addBodyPhoto(_ picture: Data) {
-        guard let name = try? store.savePhoto(picture) else {
-            notice = String(localized: "That photo could not be saved. Your phone may be out of space.")
-            return
-        }
-        change { $0.about.bodyPhotos.append(BodyPhoto(day: today, photo: name)) }
-    }
-
     func isSaved(_ meal: MealAnalysis) -> Bool { diary.about.saved.contains { !$0.isOwn && $0.meal.title == meal.title } }
 
     /// Saves a meal to log again, or takes it off the list.
@@ -240,13 +232,18 @@ final class AppModel {
         Task { _ = await Notices.ask() }
     }
 
-    /// Counts a meal again with the user's correction.
-    func modify(_ meal: LoggedMeal, words: String) {
-        var request = meal.request ?? MealRequest()
+    /// What the user told the AI about a meal, with the changes that still wait.
+    func request(for meal: LoggedMeal) -> MealRequest { queue.meals.first { $0.id == meal.id }?.request ?? meal.request ?? MealRequest() }
+
+    /// Counts a meal again with the user's correction, or with new details in `request`.
+    func modify(_ meal: LoggedMeal, words: String, request: MealRequest) {
+        let details = request.changedDetails(since: meal.request ?? MealRequest())
+        var request = request
+        request.photos = []
         if let picture = meal.photo.flatMap({ try? Data(contentsOf: store.photoFile($0)) }), meal.origin == .photo {
             request.photos = [MealPhoto(data: picture, mediaType: .jpeg)]
         }
-        changeQueue { $0.add(request, at: meal.date, calendar: calendar, id: meal.id, modifies: Modification(meal: meal.meal, words: words)) }
+        changeQueue { $0.add(request, at: meal.date, calendar: calendar, id: meal.id, modifies: Modification(meal: meal.meal, words: words, details: details)) }
         run()
     }
 
@@ -395,7 +392,7 @@ final class AppModel {
             guard let counter else { throw ModelError.missingKey }
             let outcome = try await counter.work(on: meal, now: now)
             // It may have been deleted, or corrected in other words, while we waited.
-            let isWanted = queue.meals.contains { $0.id == meal.id && $0.modifies?.words == meal.modifies?.words }
+            let isWanted = queue.meals.contains { $0.id == meal.id && $0.modifies?.words == meal.modifies?.words && $0.request == meal.request }
             switch outcome {
             case .counted(let analysis): if isWanted { finish(meal, analysis) }
             case .working(let id):
@@ -417,7 +414,11 @@ final class AppModel {
             meal: analysis, photo: meal.request.photos.isEmpty ? nil : Self.photoName(meal.id), request: meal.request)
         var analysis = analysis
         // The user may have changed these while the AI worked.
-        if meal.modifies != nil { (analysis.servings, analysis.shareEaten) = (logged.meal.servings, logged.meal.shareEaten) }
+        if meal.modifies != nil {
+            (analysis.servings, analysis.shareEaten) = (logged.meal.servings, logged.meal.shareEaten)
+            logged.request = meal.request
+            logged.request?.photos = []
+        }
         logged.meal = analysis
         guard log(logged) else {
             let problem = String(localized: "This meal could not be saved. Your phone may be out of space.")
@@ -628,11 +629,9 @@ final class AppModel {
                 }
             }
         }
-        let weight = await health.latestWeight(calendar: calendar)
-        guard settings.usesHealth, let weight else { return }
-        change { diary in
-            if !diary.about.weights.contains(where: { $0.day >= weight.day || $0.id == weight.id }), !diary.about.deletedIds.contains(weight.id) { diary.log(weight) }
-        }
+        let weights = await health.weights(calendar: calendar)
+        guard settings.usesHealth else { return }
+        change { $0.takeIn(healthWeights: weights) }
     }
 
     /// Today's numbers, and those of the days ahead for when the app does not run. A streak can outlive its last day by three at most.

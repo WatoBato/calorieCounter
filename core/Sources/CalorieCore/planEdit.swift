@@ -1,10 +1,12 @@
 import Foundation
 
 extension GoalPlan {
-    /// The least calories a person may set by hand. Under 18, or under a healthy weight, that is what holds their weight.
-    public var leastKcal: Int {
-        notes.contains(.underEighteen) || notes.contains(.underweight) ? max(minimumKcal, maintenanceKcal) : minimumKcal
-    }
+    /// Under a healthy weight, or under 18 and not overweight, calories set by hand stop at what holds their weight.
+    public var holdsWeight: Bool { notes.contains(.underEighteen) || notes.contains(.underweight) }
+
+    /// The least calories to set by hand. A teen who loses weight stops at our own suggestion's minimum. For everyone else it is
+    /// only so high that the macros can still scale from it.
+    public var leastKcal: Int { holdsWeight ? max(minimumKcal, maintenanceKcal) : notes.contains(.stillGrowing) ? minimumKcal : 100 }
 
     /// What to tell the user about the plan. The cap on protein changes nothing for them, so it stays out.
     public var advice: [String] { notes.compactMap { if case .proteinCapped = $0 { nil } else { $0.text } } }
@@ -23,7 +25,7 @@ extension GoalPlan {
         let days = ((profile.targetWeightKg - profile.weightKg) / plan.weeklyChangeKg * 7).rounded(.up)
         plan.goalDate = goal != .maintain && (1...5 * 365).contains(days) ? calendar.date(byAdding: .day, value: Int(days), to: today) : nil
         // The other notes tell how we came to our own number.
-        plan.notes = notes.filter { [.underEighteen, .underweight, .ketoCare].contains($0) }
+        plan.notes = notes.filter { [.underEighteen, .stillGrowing, .underweight, .ketoCare].contains($0) }
         return plan
     }
 }

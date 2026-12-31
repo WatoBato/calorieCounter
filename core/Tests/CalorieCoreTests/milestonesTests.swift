@@ -47,12 +47,8 @@ func onTargetIsTenPercentEitherWay(kcal: Double, isOnTarget wanted: Bool) throws
     #expect(try isOnTarget(kcal: kcal, goal: 2000, minimum: 1200) == wanted)
 }
 
-@Test func onTargetIsNeverBelowTheSafeMinimum() throws {
-    #expect(try !isOnTarget(kcal: 1080, goal: 1200, minimum: 1200))
-    #expect(try !isOnTarget(kcal: 1199, goal: 1200, minimum: 1200))
-    #expect(try isOnTarget(kcal: 1200, goal: 1200, minimum: 1200))
-    #expect(try isOnTarget(kcal: 1320, goal: 1200, minimum: 1200))
-    #expect(try !isOnTarget(kcal: 1448, goal: 1608, minimum: 1569))
+@Test func onTargetHasNoMinimumOfItsOwn() throws {
+    #expect(try isOnTarget(kcal: 1080, goal: 1200, minimum: 1200))
     #expect(try !isOnTarget(kcal: 0, goal: 0, minimum: 0))
 }
 

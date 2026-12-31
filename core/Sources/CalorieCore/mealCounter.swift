@@ -25,10 +25,10 @@ public struct MealCounter: Sendable {
         switch way {
         case .direct(let analyzer):
             guard let change = meal.modifies else { return .counted(try await analyzer.analyze(meal.request)) }
-            return .counted(try await analyzer.refine(change.meal, request: meal.request, correction: change.words))
+            return .counted(try await analyzer.refine(change, request: meal.request))
         case .routine(let client):
             guard let id = meal.relayId else {
-                let earlier = meal.modifies.map { "\(MealAnalyzer.describe($0.meal))\nThe user says: \($0.words)" }
+                let earlier = meal.modifies?.text
                 return .working(relayId: try await client.start(meal.request, correcting: earlier))
             }
             let isLate = meal.startedAt.map { now.timeIntervalSince($0) > Self.longestRoutine } ?? false

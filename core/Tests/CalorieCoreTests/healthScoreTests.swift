@@ -15,8 +15,8 @@ private func item(_ id: Int, _ grams: Double) throws -> MealItem {
         name: food.name, grams: grams, gramsLow: grams, gramsHigh: grams, per100: food.per100, source: .usda(id: id, name: food.name))
 }
 
-private func day(_ foods: [(Int, Double)], plants: Double? = nil, minimum: Int = 1200) throws -> HealthScore? {
-    HealthScore.day(try foods.map(amount), minimumKcal: minimum, plantShare: plants)
+private func day(_ foods: [(Int, Double)], plants: Double? = nil) throws -> HealthScore? {
+    HealthScore.day(try foods.map(amount), plantShare: plants)
 }
 
 // USDA FoodData Central ids.
@@ -154,33 +154,27 @@ func aDrinkOnTheSideNeverLiftsTheScore(food: Int, grams: Double, value: Int) thr
 @Test func dayMeetsOrMissesTheIndexLimits() {
     // At the index's best limits for 2,000 kcal: 6.5% sugar, 8% saturated fat, 2,200 mg sodium.
     let best = Nutrients(kcal: 2000, protein: 50, carbs: 250, fat: 70, fiber: 28, sugar: 32, saturatedFat: 17.7, sodium: 2200)
-    #expect(HealthScore.day([best], minimumKcal: 1200)?.value == 100)
-    #expect(HealthScore.day([best], minimumKcal: 1200, plantShare: 0.5)?.value == 100)
-    #expect(HealthScore.day([best], minimumKcal: 1200, plantShare: 0.5)?.reasons == [.goodFiber, .goodProtein, .manyPlants])
+    #expect(HealthScore.day([best])?.value == 100)
+    #expect(HealthScore.day([best], plantShare: 0.5)?.value == 100)
+    #expect(HealthScore.day([best], plantShare: 0.5)?.reasons == [.goodFiber, .goodProtein, .manyPlants])
 
     // At its worst limits: 26% sugar, 16% saturated fat, 4,000 mg sodium.
     let worst = Nutrients(kcal: 2000, protein: 0, carbs: 250, fat: 100, fiber: 0, sugar: 130, saturatedFat: 35.6, sodium: 4000)
-    #expect(HealthScore.day([worst], minimumKcal: 1200, plantShare: 0)?.value == 0)
-    #expect(HealthScore.day([worst], minimumKcal: 1200, plantShare: 0)?.reasons == [.highSugar, .highSaturatedFat, .highSodium, .lowFiber, .lowProtein, .fewPlants])
+    #expect(HealthScore.day([worst], plantShare: 0)?.value == 0)
+    #expect(HealthScore.day([worst], plantShare: 0)?.reasons == [.highSugar, .highSaturatedFat, .highSodium, .lowFiber, .lowProtein, .fewPlants])
 }
 
 @Test func dayBetweenTheLimits() {
     // Sugar 16.25%, saturated fat 12%, sodium 1.55 g and fiber 7 g per 1,000 kcal: half marks each. Protein: full marks.
     let middle = Nutrients(kcal: 2000, protein: 75, carbs: 250, fat: 78, fiber: 14, sugar: 81.25, saturatedFat: 80.0 / 3, sodium: 3100)
-    #expect(HealthScore.day([middle], minimumKcal: 1200)?.value == 60)
+    #expect(HealthScore.day([middle])?.value == 60)
     // A quarter plants: sugar falls to 12.19% (7.08 of 10) and plants earn 15 of 30, so 47.08 of 80.
-    #expect(HealthScore.day([middle], minimumKcal: 1200, plantShare: 0.25)?.value == 59)
+    #expect(HealthScore.day([middle], plantShare: 0.25)?.value == 59)
 }
 
-@Test func eatingVeryLittleEarnsNoDayScore() throws {
-    #expect(try day([(apple, 600)], plants: 1) == nil)
-    #expect(HealthScore.day([Nutrients(kcal: 1500, protein: 80, carbs: 150, fat: 50)], minimumKcal: 1200) == nil)
-    // 2.3 kg of broccoli is 805 kcal.
-    #expect(try day([(broccoli, 2300)], plants: 1) == nil)
-    let kcal = try wholeFoods.map(amount).reduce(.zero, +).kcal
-    let most = Int(kcal)
-    #expect(try day(wholeFoods, plants: 0.85, minimum: most) != nil)
-    #expect(try day(wholeFoods, plants: 0.85, minimum: most + 1) == nil)
+@Test func aDayGetsAScoreHoweverLittleWasLogged() throws {
+    #expect(try day([(broccoli, 300)], plants: 1) != nil)
+    #expect(HealthScore.day([], plantShare: 1) == nil)
 }
 
 @Test func wholeFoodDayBeatsSnackDay() throws {

@@ -112,13 +112,14 @@ extension Diary {
     private struct Facts: Codable, Equatable {
         var profile: Profile?
         var plan: GoalPlan?
+        var startKg: Double?
         var settings: Settings
     }
 
     private var facts: Facts {
         var settings = about.settings
         settings.keepPhoneOnly(from: Settings())
-        return Facts(profile: about.profile, plan: about.plan, settings: settings)
+        return Facts(profile: about.profile, plan: about.plan, startKg: about.startKg, settings: settings)
     }
 
     /// Every entry of some days with a way to encode it, and also those that belong to no day.
@@ -203,6 +204,7 @@ extension Diary {
             guard var facts = read(Facts.self) else { return }
             facts.settings.keepPhoneOnly(from: about.settings)
             (about.profile, about.plan, about.settings) = (facts.profile, facts.plan, facts.settings)
+            if let start = facts.startKg { about.startKg = start }
         case "deleted":
             if change.json != nil, let id { about.deletedIds.insert(id) }
         case "milestones":

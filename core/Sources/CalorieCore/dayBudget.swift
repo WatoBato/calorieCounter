@@ -22,19 +22,6 @@ public struct DayLog: Equatable, Sendable {
 /// Where one day stands against the plan.
 public struct DayBudget: Equatable, Sendable {
     public enum Balance: String, Sendable { case under, met, over }
-    /// Color of a day in the week strip: how far the food is outside the range from the minimum to the goal. A gain plan
-    /// has no range, only the goal. The 100 and 200 kcal steps are our own choice.
-    public enum Status: String, Sendable {
-        /// At most 100 kcal out.
-        case onTrack
-        /// 100 to 200 kcal out.
-        case close
-        case over
-        /// Only means something once the day is over.
-        case tooLow
-        case noData
-    }
-
     public struct Progress: Equatable, Sendable {
         public let eaten: Double
         public let goal: Double
@@ -62,10 +49,6 @@ public struct DayBudget: Equatable, Sendable {
     public let fiber: Progress?
     public let sugar: Progress?
     public let sodium: Progress?
-    public let status: Status
-    /// Food was logged, but less than the plan's safe minimum plus any burn the plan does not count.
-    /// Only means something once the day is over.
-    public let isBelowMinimum: Bool
 
     /// Whole calories left. Below zero when over. Stops at a million, because `Int` crashes on a huge or infinite entry.
     public var caloriesLeft: Int { Int(min(1e6, max(-1e6, calories.left)).rounded()) }
@@ -92,12 +75,5 @@ public struct DayBudget: Equatable, Sendable {
         fiber = eaten.fiber.map { Progress(eaten: $0, goal: Double(plan.fiber), isPartial: eaten.partial.contains(.fiber)) }
         sugar = eaten.sugar.map { Progress(eaten: $0, goal: Double(plan.sugarLimit), isPartial: eaten.partial.contains(.sugar)) }
         sodium = eaten.sodium.map { Progress(eaten: $0, goal: Double(plan.sodiumLimit), isPartial: eaten.partial.contains(.sodium)) }
-
-        let minimum = Double(plan.minimumKcal) + extraBurn(today)
-        isBelowMinimum = today.hasFood && eaten.kcal < minimum
-        let excess = -calories.left.rounded()
-        let shortfall = ((plan.goal == .gain ? max(minimum, calories.goal) : minimum) - eaten.kcal).rounded()
-        let miss = max(excess, shortfall)
-        status = !today.hasFood ? .noData : miss <= 100 ? .onTrack : miss <= 200 ? .close : excess > shortfall ? .over : .tooLow
     }
 }

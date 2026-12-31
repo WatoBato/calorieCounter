@@ -15,7 +15,7 @@ struct DayView: View {
                 if record.hasFood { nutrients }
                 if record.steps != nil || !record.exercises.isEmpty { activity }
                 credits
-                if let score = plan.flatMap({ record.healthScore(minimumKcal: $0.minimumKcal) }) { health(score) }
+                if let score = record.healthScore() { health(score) }
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
             .animation(.snappy, value: record)

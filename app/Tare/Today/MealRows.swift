@@ -42,7 +42,7 @@ private struct MealCard<Corner: View, Details: View>: View {
     }
 }
 
-/// A meal in the diary. Tap to open it, hold for more.
+/// A meal in the diary. Tap to open it, hold for more, swipe to delete it.
 struct MealRow: View {
     let meal: LoggedMeal
     let isPaused: Bool
@@ -54,7 +54,7 @@ struct MealRow: View {
     var body: some View {
         // The user's correction, until the AI has worked it in.
         let change = model.queue.meals.first { $0.id == meal.id }
-        NavigationLink(value: Route.meal(meal.id)) {
+        Button { model.push(.meal(meal.id)) } label: {
             MealCard(title: meal.meal.title, photo: meal.photo, origin: meal.origin) {
                 Text(meal.date, format: .dateTime.hour().minute()).smallStyle().fixedSize()
             } details: {

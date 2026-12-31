@@ -21,7 +21,7 @@ struct StartView: View {
     private func finish() {
         guard case .success(let plan) = answers.plan(on: model.now, calendar: model.calendar) else { return }
         var profile = answers.profile(calendar: model.calendar)
-        // Under 18, the plan holds the weight, whatever the user picked.
+        // Under 18 the plan can hold the weight, whatever the user picked.
         if plan.goal == .maintain { (profile.goal, profile.targetWeightKg) = (.maintain, profile.weightKg) }
         let today = model.today
         model.change { diary in

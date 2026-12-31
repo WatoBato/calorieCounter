@@ -47,7 +47,7 @@ private func item(
 
 private func meal(_ items: String..., confidence: Double = 0.7) -> String {
     """
-    {"scale":"s","title":"Lunch","kind":"food","items":[\(items.joined(separator: ","))],"plantShare":0.5,"confidence":\(confidence),"question":null}
+    {"scale":"s","title":"Lunch","kind":"food","items":[\(items.joined(separator: ","))],"plantShare":0.5,"confidence":\(confidence)}
     """
 }
 
@@ -71,7 +71,7 @@ private func earlierItem(_ name: String, grams: Double, kcal: Double, protein: D
 
 private func refine(_ earlier: MealAnalysis, reply: String, correction: String, knownGrams: Double? = nil) async throws -> MealAnalysis {
     try await MealAnalyzer(client: ScriptedModel([.estimate: reply]), matchesFoodTable: false)
-        .refine(earlier, request: MealRequest(photos: [photo], knownGrams: knownGrams), correction: correction)
+        .refine(Modification(meal: earlier, words: correction), request: MealRequest(photos: [photo], knownGrams: knownGrams))
 }
 
 @Test func sumsAreDoneInCodeFromTheMatchedRow() async throws {
@@ -155,7 +155,7 @@ private func refine(_ earlier: MealAnalysis, reply: String, correction: String, 
         confidence: 0.6)
     earlier.servings = 2
     let refined = try await MealAnalyzer(client: model, matchesFoodTable: false, measuresFirst: false)
-        .refine(earlier, request: MealRequest(photos: [photo]), correction: "It was brown rice and I left half")
+        .refine(Modification(meal: earlier, words: "It was brown rice and I left half"), request: MealRequest(photos: [photo]))
     let text = await model.text(of: .estimate)
     #expect(text.contains("White rice: 120 g") && text.contains("It was brown rice and I left half"))
     #expect(refined.servings == 2)
@@ -407,4 +407,19 @@ private struct LimitedAtMeasuring: ModelClient {
     await #expect(throws: ModelError.rateLimited(retryAfter: 60)) {
         try await MealAnalyzer(client: LimitedAtMeasuring(), matchesFoodTable: false).analyze(MealRequest(photos: [photo]))
     }
+}
+
+@Test func changedDetailsAreWorkedOutAgain() async throws {
+    var earlier = analysis(earlierItem("Rice", grams: 100, kcal: 130))
+    earlier.sizes = try JSONDecoder().decode(MeasuredScene.self, from: Data(#"{"vesselWidthCm":27,"foods":[]}"#.utf8))
+    let old = MealRequest(photos: [photo]), new = MealRequest(photos: [photo], place: "Deli", vessel: .sidePlate, knownGrams: 250)
+    let details = new.changedDetails(since: old)
+    #expect(details == [.place, .size, .weight] && old.changedDetails(since: old).isEmpty)
+    let model = ScriptedModel([.research: research(), .estimate: meal(item("Rice", grams: 160, kcal: 130))])
+    let refined = try await MealAnalyzer(client: model, matchesFoodTable: false).refine(Modification(meal: earlier, words: "", details: details), request: new)
+    #expect(refined.items.map(\.grams) == [250])  // the new weight counts in full
+    #expect(refined.research != nil && refined.sizes == nil)  // no script measures here, and the old sizes no longer hold
+    let asked = await model.text(of: .estimate)
+    #expect(asked.contains("Side plate") && asked.contains("changed the place or brand, container or sizes, weight") && !asked.contains("The user says"))
+    #expect(await Set(model.steps()) == [.research, .measure, .estimate])
 }

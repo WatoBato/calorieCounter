@@ -17,7 +17,7 @@ struct StartQuestion: View {
         return refusal
     }
 
-    /// Without a target and a pace when the plan holds the weight, as it does for everyone under 18.
+    /// Without a target and a pace when the plan holds the weight, as it does for most people under 18.
     private var steps: [StartStep] {
         guard case .success(let plan) = plan, plan.goal == .maintain else { return StartStep.allCases }
         return StartStep.allCases.filter { $0 != .target && $0 != .pace }

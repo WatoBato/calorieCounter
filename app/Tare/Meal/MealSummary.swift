@@ -20,7 +20,7 @@ struct MealSummary: View {
             calories
             RangeBar(range: meal.meal.kcalRange, kcal: total.kcal).padding(.top, 14)
             macros.padding(.top, 12)
-            MealNote(meal: meal, open: open)
+            MealNote(meal: meal)
             items.disabled(isLocked).padding(.top, 10)
             amounts.padding(.top, 14)
         }
@@ -180,10 +180,9 @@ private struct RangeBar: View {
     }
 }
 
-/// One line on what the AI is doing with this meal, or the question it still has.
+/// One line on what the AI is doing with this meal.
 private struct MealNote: View {
     let meal: LoggedMeal
-    let open: (MealPanel) -> Void
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -208,16 +207,6 @@ private struct MealNote: View {
                 .font(.system(size: 15, weight: .semibold)).foregroundStyle(.ink)
             }
             .buttonStyle(.plain).font(.system(size: 15)).foregroundStyle(.muted).padding(.top, 14)
-        } else if let question = meal.meal.question {
-            Button { open(.modify(question: question)) } label: {
-                HStack(spacing: 10) {
-                    Text(question).font(.system(size: 15)).multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
-                    Icon(.chevron, size: 16)
-                }
-                .foregroundStyle(.muted).padding(.top, 14).padding(.bottom, 4).contentShape(.rect)
-            }
-            .buttonStyle(.plain)
         }
     }
 }

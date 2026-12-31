@@ -132,6 +132,7 @@ private protocol Dated {
 
 extension LoggedMeal: Dated {}
 extension Exercise: Dated {}
+extension WeightEntry: Dated {}
 
 /// Everything the user has logged and set. The app holds one and saves it with `DiaryStore`.
 public struct Diary: Equatable, Sendable {
@@ -144,8 +145,10 @@ public struct Diary: Equatable, Sendable {
         public var plan: GoalPlan?
         public var settings = Settings()
         public var weights: [WeightEntry] = []
+        /// The weight that the way to the goal is measured from. Set before older weights come in from Apple Health.
+        public var startKg: Double?
         public var saved: [SavedFood] = []
-        /// Oldest first.
+        /// From versions that kept progress photos. Not shown any more, but still here, so that nobody's pictures are deleted unasked.
         public var bodyPhotos: [BodyPhoto] = []
         /// Workouts and weights the user deleted, so that Apple Health does not bring them back.
         public var deletedIds: Set<UUID> = []
@@ -194,6 +197,24 @@ public struct Diary: Equatable, Sendable {
         about.weights.removeAll { $0.day == weight.day }
         about.weights.append(weight)
         about.weights.sort { $0.day < $1.day }
+    }
+
+    /// Fills the days without a weigh-in from Apple Health, however old. Where a day has several, its last one counts.
+    /// What the user logged here stays, and what they deleted does not come back.
+    public mutating func takeIn(healthWeights: [WeightEntry]) {
+        let start = startKg
+        let ids = Set(healthWeights.map(\.id)), here = Dictionary(about.weights.map { ($0.day, $0.id) }) { $1 }
+        var isNew = false
+        for (day, entries) in Dictionary(grouping: healthWeights, by: \.day) {
+            guard !entries.contains(where: { about.deletedIds.contains($0.id) }), let last = entries.max(by: Self.isEarlier) else { continue }
+            if let id = here[day], id == last.id || !ids.contains(id) { continue }
+            about.weights.removeAll { $0.day == day }
+            about.weights.append(last)
+            isNew = true
+        }
+        guard isNew else { return }
+        about.weights.sort { $0.day < $1.day }
+        if about.startKg == nil { about.startKg = start }
     }
 
     public mutating func setSteps(_ steps: Int?, on day: Day) { self[day].steps = steps }
@@ -260,6 +281,8 @@ public struct Diary: Equatable, Sendable {
 
     public var intake: IntakeHistory { IntakeHistory(days.map { (day: $0.key, nutrients: $0.value.total) }) }
     public var weightHistory: WeightHistory { WeightHistory(about.weights) }
+    /// The weight at the start: the first weigh-in, or what the user gave on the first launch.
+    public var startKg: Double? { about.startKg ?? about.weights.first?.kg ?? about.profile?.weightKg }
     /// The newest weigh-in, or the weight the user gave at the start.
     public var weightKg: Double? { about.weights.last?.kg ?? about.profile?.weightKg }
 
@@ -283,7 +306,7 @@ public struct Diary: Equatable, Sendable {
             longestStreak: loggingStreak(now: now, calendar: calendar).longest, mealsLogged: meals.reduce(0, +), mostMealsInADay: meals.max() ?? 0,
             daysOnTarget: daysOnGoal(calendar: calendar).filter { $0 < today }.count,
             barcodesScanned: days.values.reduce(0) { $0 + $1.meals.filter { $0.origin == .barcode }.count },
-            startWeight: about.weights.first?.kg ?? about.profile?.weightKg, weight: weightKg,
+            startWeight: startKg, weight: weightKg,
             goalWeight: about.profile.flatMap { $0.goal == .maintain ? nil : $0.targetWeightKg })
     }
 

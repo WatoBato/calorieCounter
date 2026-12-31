@@ -13,6 +13,8 @@ struct ProgressScreen: View {
                 CurrentWeightCard()
                 CaloriesCard()
                 WeightProgress()
+                BodyMassCard()
+                BodyFacts()
             }
             .padding(EdgeInsets(top: 11, leading: 16, bottom: 110, trailing: 16))
         }
@@ -103,20 +105,8 @@ private struct CurrentWeightCard: View {
         }
         .font(.system(size: 13)).foregroundStyle(.muted).padding(.top, 8)
         // Without a date when the last four weeks do not lead to the goal.
-        if goal.share < 1, let day = model.diary.weightHistory.goalDate(goalKg: goal.target, today: model.today) {
-            Text("At this pace, you get there \(Text(about(day)).foregroundStyle(.ink).fontWeight(.semibold)).").smallStyle().padding(.top, 12)
-        }
-    }
-
-    /// "in late July", or "in Jul 2028" for a day that is far off.
-    private func about(_ day: Day) -> String {
-        let date = day.noon(in: model.calendar)
-        if day > model.today.adding(300) { return String(localized: "in \(date.formatted(.dateTime.month(.abbreviated).year()))") }
-        let month = date.formatted(.dateTime.month(.wide))
-        switch model.calendar.component(.day, from: date) {
-        case ...10: return String(localized: "in early \(month)")
-        case ...20: return String(localized: "in mid \(month)")
-        default: return String(localized: "in late \(month)")
+        if goal.share < 1, let day = model.goalDay(goal) {
+            Text("At this pace, you get there \(Text(model.about(day)).foregroundStyle(.ink).fontWeight(.semibold)).").smallStyle().padding(.top, 12)
         }
     }
 }
@@ -132,9 +122,26 @@ extension AppModel {
     /// Nil for a plan that holds the weight steady.
     var weightGoal: WeightGoal? {
         guard let plan = diary.about.plan, plan.goal != .maintain, let target = diary.about.profile?.targetWeightKg, let kg = diary.weightKg,
-              let start = diary.about.weights.first?.kg ?? diary.about.profile?.weightKg else { return nil }
+              let start = diary.startKg else { return nil }
         let isThere = plan.goal == .lose ? kg <= target : kg >= target
         return WeightGoal(start: start, target: target, share: isThere ? 1 : start == target ? 0 : min(1, max(0, (kg - start) / (target - start))))
+    }
+}
+
+extension AppModel {
+    /// Nil when the last four weeks do not lead to the goal.
+    func goalDay(_ goal: WeightGoal) -> Day? { diary.weightHistory.goalDate(goalKg: goal.target, today: today) }
+
+    /// "in late July", or "in Jul 2028" for a day that is far off.
+    func about(_ day: Day) -> String {
+        let date = day.noon(in: calendar)
+        if day > today.adding(300) { return String(localized: "in \(date.formatted(.dateTime.month(.abbreviated).year()))") }
+        let month = date.formatted(.dateTime.month(.wide))
+        switch calendar.component(.day, from: date) {
+        case ...10: return String(localized: "in early \(month)")
+        case ...20: return String(localized: "in mid \(month)")
+        default: return String(localized: "in late \(month)")
+        }
     }
 }
 

@@ -32,7 +32,7 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 | Result | Items with grams, servings, edit, fix in plain words, range, sources, nutrition label, health score |
 | Day | Calories left, macros, fibre, sugar, sodium, steps, burned calories, roll over, day score |
 | Exercise | Run, weights, common activities, describe, type calories |
-| Progress | Weight trend, goal percent, BMI, photos, average calories, eaten against burned |
+| Progress | Weight trend, goal percent, BMI, average calories, eaten against burned |
 | Habit | Two streaks, for logging and for meeting the goal, with one free rest day a month, milestones, reminders |
 | Account | Copy of the diary in the user's Transbay account, on once signed in, kept the same on every phone |
 | Limits | Meals wait for a usage limit to reset |
@@ -79,4 +79,4 @@ Tokens and keys stay in the phone's Keychain. `ModelClient` is a small protocol,
 
 ## Safety
 
-Goals never go under 1,200 kcal (1,500 for men). The planner refuses a loss goal for anyone under 18 or under a healthy weight. No badge rewards eating very little.
+The planner suggests no less than 1,800 kcal, or 250 under what the body burns where that is lower, and never under 1,200 (1,500 for men). A goal set by hand may be lower. The planner refuses a loss goal for anyone under a healthy weight. Under 18, only teens from 12 who are overweight for their age by WHO's reference can plan a loss, of at most 0.5 kg a week.

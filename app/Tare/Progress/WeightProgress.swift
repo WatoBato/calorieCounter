@@ -2,7 +2,7 @@ import CalorieCore
 import Charts
 import SwiftUI
 
-/// The line of the weigh-ins, and what they say about the body.
+/// The line of the weigh-ins, from here and from Apple Health.
 struct WeightProgress: View {
     /// How far back the line goes, in days.
     private enum Span: Int, CaseIterable {
@@ -20,23 +20,19 @@ struct WeightProgress: View {
 
     @Environment(AppModel.self) private var model
     @State private var span = Span.quarter
-    @State private var showsWeights = false
 
     var body: some View {
         let history = model.diary.weightHistory
         let points = history.points.filter { $0.day > model.today.adding(-span.rawValue) }
-        Group {
-            VStack(alignment: .leading, spacing: 16) {
-                header
-                if points.isEmpty { QuietLine(history.points.isEmpty ? "Nothing logged yet" : "Nothing logged in this time") } else {
-                    WeightLine(points: points, today: model.today, isUs: model.settings.units == .us)
-                }
-                if !history.points.isEmpty { PillPicker(Span.allCases.map { ($0, $0.title) }, selection: $span) }
+        VStack(alignment: .leading, spacing: 16) {
+            header
+            if points.isEmpty { QuietLine(history.points.isEmpty ? "Nothing logged yet" : "Nothing logged in this time") } else {
+                WeightLine(points: points, today: model.today, isUs: model.settings.units == .us)
             }
-            .progressCard()
-            facts(history)
+            if !history.points.isEmpty { PillPicker(Span.allCases.map { ($0, $0.title) }, selection: $span) }
+            if !model.settings.usesHealth { connect }
         }
-        .sheet(isPresented: $showsWeights) { WeightsView() }
+        .progressCard()
     }
 
     private var header: some View {
@@ -50,42 +46,22 @@ struct WeightProgress: View {
         }
     }
 
-    private func facts(_ history: WeightHistory) -> some View {
-        VStack(spacing: 0) {
-            if let index = bodyMassIndex {
-                ValueRow("Body mass index") {
-                    HStack(spacing: 5) {
-                        Text(index.value.short)
-                        Text(index.band.title)
-                    }
+    /// Without Apple Health the line has only what was logged here.
+    private var connect: some View {
+        Button {
+            Task {
+                guard await model.health.ask() else {
+                    model.notice = String(localized: "Apple Health is not available on this device.")
+                    return
                 }
-                Thin()
+                model.changeSettings { $0.usesHealth = true }
+                model.wake()
             }
-            if let kcal = model.diary.intake.measuredExpenditure(weights: history, today: model.today) {
-                // It can be some 250 calories off, so the last digits would mean nothing.
-                ValueRow("Measured burn") { Text("about \(((kcal / 50).rounded() * 50).whole) a day") }
-                Thin()
-            }
-            if !history.points.isEmpty {
-                Button { showsWeights = true } label: {
-                    ValueRow("All weights") { Icon(.chevron, size: 16).foregroundStyle(.mid) }
-                }
-                .buttonStyle(.plain)
-                Thin()
-            }
-            ValueRow("Progress photos") {}
-            BodyPhotoStrip().padding(.horizontal, -16).padding(.bottom, 16)
+        } label: {
+            Text("Use weights from Apple Health").font(.system(size: 15, weight: .semibold)).foregroundStyle(.ink)
+                .frame(maxWidth: .infinity).frame(height: 44).background(.track, in: .capsule).contentShape(.capsule)
         }
-        .padding(.horizontal, 16)
-        .background(.card)
-        .clipShape(.rect(cornerRadius: 26))
-    }
-
-    /// Nil under 18, where the bands for adults do not hold.
-    private var bodyMassIndex: BodyMassIndex? {
-        guard let profile = model.diary.about.profile, let kg = model.diary.weightKg,
-              model.today.number - profile.birthDate.number >= 18 * 366 else { return nil }
-        return BodyMassIndex(kg: kg, cm: profile.heightCm)
+        .buttonStyle(.plain)
     }
 }
 
@@ -129,16 +105,5 @@ private struct WeightLine: View {
         let (low, high) = (kgs.min() ?? 0, kgs.max() ?? 0)
         let room = max(0.5, (high - low) * 0.2)
         return (low - room)...(high + room)
-    }
-}
-
-private extension BodyMassIndex.Band {
-    var title: LocalizedStringKey {
-        switch self {
-        case .underweight: "underweight"
-        case .healthy: "healthy"
-        case .overweight: "overweight"
-        case .obese: "obese"
-        }
     }
 }

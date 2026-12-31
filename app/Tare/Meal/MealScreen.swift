@@ -19,10 +19,8 @@ struct MealScreen: View {
 
 /// The small sheets of a meal.
 enum MealPanel: Identifiable {
-    /// Holds the AI's question when the user is answering it.
-    case modify(question: String?)
     case item(MealItem)
-    case addItem, sources, copy, time
+    case modify, addItem, sources, copy, time
 
     var id: String { String(describing: self) }
 }
@@ -91,7 +89,7 @@ struct MealView: View {
     private var bar: some View {
         GlassEffectContainer(spacing: 12) {
             HStack(spacing: 12) {
-                WideButton("Modify", isMain: false) { open(.modify(question: nil)) }
+                WideButton("Modify", isMain: false) { open(.modify) }
                     .frame(maxWidth: isNew ? 121 : .infinity).disabled(model.isBeingModified(meal))
                 if isNew { WideButton("Save", action: save).accessibilityIdentifier("save") } else { more }
             }
@@ -148,9 +146,9 @@ struct MealView: View {
         model.cover = nil
     }
 
-    private func send(_ words: String) {
+    private func send(_ words: String, _ request: MealRequest) {
         if isNew { save() }
-        if isLogged { model.modify(meal, words: words) }
+        if isLogged { model.modify(meal, words: words, request: request) }
     }
 
     private func put(_ item: MealItem) {
@@ -164,7 +162,7 @@ struct MealView: View {
 
     @ViewBuilder private func sheet(_ panel: MealPanel) -> some View {
         switch panel {
-        case .modify(let question): ModifySheet(question: question, send: send)
+        case .modify: ModifySheet(request: model.request(for: meal), send: send)
         case .item(let item):
             let isListed = meal.meal.items.contains { $0.id == item.id }
             ItemSheet(item: item, save: put, delete: isListed ? { edit { $0.meal.items.removeAll { $0.id == item.id } } } : nil)

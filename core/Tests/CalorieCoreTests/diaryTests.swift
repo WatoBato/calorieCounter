@@ -204,3 +204,24 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     old["waterMl"] = 1600
     #expect(try JSONDecoder().decode(GoalPlan.self, from: JSONSerialization.data(withJSONObject: old)) == plan(2000))
 }
+
+@Test func weightsFromAppleHealthFillTheDaysWithoutOne() throws {
+    func weight(_ kg: Double, days: Int, hours: Double = 0) -> WeightEntry {
+        WeightEntry(date: noon.addingTimeInterval(Double(days) * 86_400 + hours * 3600), kg: kg, calendar: calendar)
+    }
+    var diary = Diary()
+    let typed = weight(80, days: -10), gone = weight(70, days: -3)
+    diary.log(typed)
+    diary.about.deletedIds = [gone.id]
+    let old = weight(95, days: -900), early = weight(79, days: -5), late = weight(78.5, days: -5, hours: 2)
+    diary.takeIn(healthWeights: [late, old, weight(81, days: -10, hours: 1), early, gone])
+    #expect(diary.about.weights.map(\.kg) == [95, 80, 78.5])
+    #expect(diary.startKg == 80)  // not the weight of years ago
+    let before = diary
+    diary.takeIn(healthWeights: [old, early, late])
+    #expect(diary == before)
+    // A later reading of the same day takes the place of the one from this morning.
+    let evening = weight(78, days: -5, hours: 5)
+    diary.takeIn(healthWeights: [old, early, late, evening])
+    #expect(diary.about.weights.map(\.kg) == [95, 80, 78])
+}
