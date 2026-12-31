@@ -45,7 +45,7 @@ enum SharedFolder {
 
 /// Addresses that open one part of the app, for widgets: `<bundle id>://camera`.
 enum DeepLink: String {
-    case today, camera, barcode, search, water
+    case today, camera, barcode, search
 
     var url: URL { URL(string: "\(Self.scheme)://\(rawValue)")! }
 

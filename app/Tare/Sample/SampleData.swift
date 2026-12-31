@@ -59,7 +59,7 @@ extension AppModel {
             targetWeightKg: 71, paceKgPerWeek: 0.35)
         change { diary in
             if var plan = try? GoalPlanner.plan(for: profile, on: now, calendar: calendar) {
-                (plan.kcal, plan.protein, plan.carbs, plan.fat, plan.waterMl, plan.minimumKcal) = (2050, 128, 205, 80, 2500, 1700)
+                (plan.kcal, plan.protein, plan.carbs, plan.fat, plan.minimumKcal) = (2050, 128, 205, 80, 1700)
                 diary.setPlan(plan, profile: profile, today: Day(date(90), calendar: calendar))
             }
             diary.about.settings.hasStarted = true
@@ -71,8 +71,6 @@ extension AppModel {
             for (index, kg) in [78.0, 77.7, 77.8, 77.2, 76.9, 77.0, 76.3, 76.0, 75.6, 75.7, 75.1, 74.6].enumerated() {
                 diary.log(WeightEntry(date: date((11 - index) * 8, hour: 7), kg: kg, calendar: calendar))
             }
-            diary.log(Water(date: date(0, hour: 9), ml: 500, calendar: calendar))
-            diary.log(Water(date: date(0, hour: 14), ml: 750, calendar: calendar))
             diary.log(Exercise(date: date(0, hour: 7), activity: .run, effort: .medium, minutes: 32, weightKg: 74.6), on: today)
             diary.setSteps(7420, on: today)
             diary.about.saved = [
@@ -104,11 +102,12 @@ extension AppModel {
 
     /// Closes what is open and goes to a screen.
     private func go(to name: String) {
-        (cover, panel, showsMenu, path, tab) = (nil, nil, false, [:], .today)
+        (cover, panel, showsMenu, menuPull, path, tab) = (nil, nil, false, 0, [:], .today)
         switch name {
         case "progress": tab = .progress
         case "you": tab = .you
         case "menu": showsMenu = true
+        case "menuHalf": menuPull = 0.5
         case "camera": cover = .camera(.photo)
         case "photos": cover = .photos
         case "barcode": cover = .camera(.barcode)
@@ -116,7 +115,6 @@ extension AppModel {
         case "search": cover = .search(.recent)
         case "describe": panel = .describe
         case "exercise": panel = .exercise
-        case "water": panel = .water
         case "weight": panel = .weight
         case "meal": path[.today] = [.meal(Self.sampleLunchId)]
         case "day": path[.today] = [.day(today)]

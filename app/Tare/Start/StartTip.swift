@@ -1,7 +1,7 @@
 import CalorieCore
 import SwiftUI
 
-/// The plus button: tap for the camera, hold for the menu. Trying it ends the first launch.
+/// The plus button: tap for the camera, swipe up for the menu. Trying it ends the first launch.
 struct StartTip: View {
     let finish: () -> Void
     @Environment(AppModel.self) private var model
@@ -18,7 +18,7 @@ struct StartTip: View {
             .frame(maxWidth: .infinity, alignment: .trailing)
             HStack(spacing: 0) {
                 move("Tap") { camera } sign: { Circle().strokeBorder(.mid, lineWidth: 2).frame(width: 28, height: 28) }
-                move("Hold") { menu } sign: { Ring(0.71, width: 4).frame(width: 30, height: 30) }
+                move("Swipe up") { menu } sign: { Icon(.chevron, size: 18).rotationEffect(.degrees(-90)).offset(y: -15) }
             }
             .padding(.horizontal, 20).padding(.top, 87)
             Spacer(minLength: 0)
@@ -72,13 +72,13 @@ struct StartTip: View {
     private var menu: some View {
         Color.mid.overlay(alignment: .bottom) {
             VStack(alignment: .trailing, spacing: 7) {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
-                    ForEach([IconName.photos, .barcode, .label, .search, .mic, .saved, .run, .water, .scale], id: \.self) { icon in
-                        Icon(icon, size: 17).frame(maxWidth: .infinity).frame(height: 34).background(.track, in: .rect(cornerRadius: 11))
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 4), spacing: 5) {
+                    ForEach([IconName.photos, .barcode, .label, .search, .mic, .saved, .run, .scale], id: \.self) { icon in
+                        Icon(icon, size: 14).frame(maxWidth: .infinity).frame(height: 32).background(.track, in: .rect(cornerRadius: 9))
                     }
                 }
-                .padding(7)
-                .background(.card, in: .rect(cornerRadius: 19))
+                .padding(6)
+                .background(.card, in: .rect(cornerRadius: 15))
                 Icon(.close, size: 12).foregroundStyle(.onInk).frame(width: 24, height: 24).background(.ink, in: .circle)
             }
             .padding(.horizontal, 12).padding(.bottom, 11)

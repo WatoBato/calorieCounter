@@ -53,8 +53,6 @@ public struct GoalPlan: Codable, Equatable, Sendable {
     /// All sugars, as labels list them, not only added sugar.
     public var sugarLimit: Int
     public var sodiumLimit: Int
-    /// Water from drinks. Food brings about a fifth more.
-    public var waterMl: Int
     /// The least we suggest for this person, usual workouts included. Hand edits stop at `leastKcal`.
     public var minimumKcal: Int
     /// What the body burns at rest.
@@ -252,7 +250,6 @@ public enum GoalPlanner {
             sugarLimit: min(Int(sugar.rounded()), macros.carbs),
             // Dietary Guidelines for Americans 2025-2030: under 2,300 mg from age 14, under 1,800 mg at 9 to 13.
             sodiumLimit: age < 14 ? 1800 : 2300,
-            waterMl: water(profile.sex),
             minimumKcal: Int(floor), restingKcal: Int(resting.rounded()), maintenanceKcal: Int(maintenance.rounded()),
             exerciseKcal: Int(exercise.rounded()), bmi: bmi.value, weeklyChangeKg: weeklyChange, goalDate: goalDate, notes: notes)
     }
@@ -298,15 +295,6 @@ public enum GoalPlanner {
         case .zeroToTwo: 1.375
         case .threeToFive: 1.55
         case .sixOrMore: 1.725
-        }
-    }
-
-    /// EFSA 2010 (EFSA Journal 8(3):1459): 2.0 L a day for women and 2.5 L for men from all sources, about 80% from drinks.
-    private static func water(_ sex: Profile.Sex) -> Int {
-        switch sex {
-        case .female: 1600
-        case .male: 2000
-        case .unspecified: 1800
         }
     }
 

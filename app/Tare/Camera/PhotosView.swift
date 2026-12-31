@@ -15,15 +15,19 @@ struct PhotosView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if let shot { StillPicture(image: shot.image) } else if !picked.isEmpty { ProgressView().controlSize(.large).tint(.white) }
-            VStack(spacing: 32) {
+            VStack(spacing: 28) {
                 RoundButton(.close) { model.cover = nil }
                     .foregroundStyle(.ink).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20)
                     .environment(\.colorScheme, .dark)
                 Spacer(minLength: 0)
                 if let shot {
-                    MealFields(request: $request, showsNote: true)
+                    GlassField("Add a note", text: $request.note).padding(.horizontal, 20).environment(\.colorScheme, .dark)
+                    ZStack {
+                        Shutter(isCheck: true) { model.count(shot, with: request) }
+                        DetailsButton(request: $request).frame(maxWidth: .infinity, alignment: .trailing)
+                    }
                     // The same place as in the camera, above its switch.
-                    Shutter(isCheck: true) { model.count(shot, with: request) }.padding(.bottom, 56)
+                    .padding(.horizontal, 32).padding(.bottom, 56)
                 }
             }
         }

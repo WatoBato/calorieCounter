@@ -6,7 +6,6 @@ public struct DiaryReport: Sendable {
         public let day: Day
         /// Nil when no food was logged.
         public let eaten: Nutrients?
-        public let waterMl: Double
         public let kg: Double?
 
         public var id: Int { day.number }
@@ -20,9 +19,6 @@ public struct DiaryReport: Sendable {
     public let eaten: Nutrients?
     /// Average goal of the same days.
     public let goal: Nutrients?
-    /// Average of the days with water, and their goal.
-    public let waterMl: Double?
-    public let waterGoalMl: Double?
     /// Weigh-ins, oldest first.
     public let weights: [WeightEntry]
     /// Days with something logged, oldest first.
@@ -37,9 +33,9 @@ public struct DiaryReport: Sendable {
         let kilograms = Dictionary(weights.map { ($0.day, $0.kg) }) { $1 }
         let days = diary.intake.days(from: first, through: last)
         rows = days.compactMap { day in
-            let (water, kg) = (diary[day.day].waterMl, kilograms[day.day])
-            guard day.hasFood || water > 0 || kg != nil else { return nil }
-            return Row(day: day.day, eaten: day.hasFood ? day.total : nil, waterMl: water, kg: kg)
+            let kg = kilograms[day.day]
+            guard day.hasFood || kg != nil else { return nil }
+            return Row(day: day.day, eaten: day.hasFood ? day.total : nil, kg: kg)
         }
 
         let withFood = rows.filter { $0.eaten != nil }
@@ -55,16 +51,11 @@ public struct DiaryReport: Sendable {
                     sodium: Double(plan.sodiumLimit))
             }
         })
-        let withWater = rows.filter { $0.waterMl > 0 }
-        waterMl = Self.average(withWater.map(\.waterMl))
-        waterGoalMl = Self.average(withWater.compactMap { diary.plan(on: $0.day).map { Double($0.waterMl) } })
     }
 
     private static func average(_ foods: [Nutrients]) -> Nutrients? {
         foods.isEmpty ? nil : foods.reduce(.zero, +).scaled(by: 1 / Double(foods.count))
     }
-
-    private static func average(_ numbers: [Double]) -> Double? { numbers.isEmpty ? nil : numbers.reduce(0, +) / Double(numbers.count) }
 }
 
 extension Diary {
@@ -84,7 +75,7 @@ extension Diary {
         return try encoder.encode(Everything(about: about, days: days.keys.sorted().map { .init(date: $0.iso, log: self[$0]) }))
     }
 
-    /// A line for each food, drink, workout, step count and weigh-in, with the nutrients as eaten.
+    /// A line for each food, workout, step count and weigh-in, with the nutrients as eaten.
     public func csv(calendar: Calendar) -> String {
         var lines = [
             "Date,Time,Type,Meal,Name,Amount,Unit,Calories,Protein (g),Carbs (g),Fat (g),Fiber (g),Sugar (g),Saturated fat (g),Trans fat (g),"
@@ -116,7 +107,6 @@ extension Diary {
                     ])
                 }
             }
-            for drink in record.water { add(day, drink.date, "Water", drink.ml, "ml") }
             for exercise in record.exercises { add(day, exercise.date, "Exercise", name: exercise.name, exercise.minutes, "min", [exercise.kcal]) }
             if let steps = record.steps { add(day, nil, "Steps", Double(steps), "steps") }
         }

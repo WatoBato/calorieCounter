@@ -61,7 +61,7 @@ private struct MilestoneMark: View {
     }
 
     private static let icons: [String: IconName] = [
-        "meals1": .carbs, "waterGoal": .water, "onTarget7": .target, "onTarget30": .ruler, "firstBarcode": .barcode, "weightGoal": .scale,
+        "meals1": .carbs, "onTarget7": .target, "onTarget30": .ruler, "firstBarcode": .barcode, "weightGoal": .scale,
     ]
     private static let symbols = [
         "streak3": "cup.and.saucer", "streak7": "fork.knife", "streak14": "stove", "streak30": "calendar", "streak50": "leaf",

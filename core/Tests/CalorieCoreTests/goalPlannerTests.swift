@@ -79,7 +79,6 @@ private let steadyLoss = person(.female, age: 30, cm: 165, kg: 70, .threeToFive,
     // 45 x 1.762 = 79.3
     #expect(plan.sugarLimit == 79)
     #expect(plan.sodiumLimit == 2300)
-    #expect(plan.waterMl == 1600)
 }
 
 @Test func manHoldingWeight() throws {
@@ -98,7 +97,6 @@ private let steadyLoss = person(.female, age: 30, cm: 165, kg: 70, .threeToFive,
     // Male 1730, female 800 + 1125 - 200 - 161 = 1564. Mean 1647.
     let plan = try plan(person(.unspecified, age: 40, cm: 180, kg: 80))
     #expect(plan.restingKcal == 1647)
-    #expect(plan.waterMl == 1800)
 }
 
 @Test func gainStopsAtFiveHundredExtra() throws {

@@ -1,11 +1,22 @@
 import SwiftUI
 import WidgetKit
 
-// Colours come from Assets.xcassets/Colors: .base, .group, .card, .tile, .ink, .muted, .line, .track, .onInk, .mid, .segment.
+// Colours come from Assets.xcassets/Colors: .base, .group, .card, .tile, .ink, .muted, .line, .track, .onInk, .mid, .segment,
+// and .protein, .carbs, .fat and .flame.
 
 enum IconName: String, CaseIterable {
     case back, barcode, bolt, bowl, burn, camera, carbs, chart, check, chevron, clock, close, fat, label, mic, more, pencil, person, photos, pin
-    case plus, protein, `repeat`, ruler, run, saved, scale, search, share, steps, streak, target, today, trash, water
+    case plus, protein, `repeat`, ruler, run, saved, scale, search, share, steps, streak, target, today, trash, tune
+
+    /// Protein, carbs and fat each have a colour of their own. The rest are ink.
+    var color: Color {
+        switch self {
+        case .protein: .protein
+        case .carbs: .carbs
+        case .fat: .fat
+        default: .ink
+        }
+    }
 }
 
 /// One of our own line icons. Takes the foreground style, like an SF Symbol.

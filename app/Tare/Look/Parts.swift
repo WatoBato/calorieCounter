@@ -8,7 +8,7 @@ extension View {
     func card(radius: CGFloat = 26) -> some View { background(.card, in: .rect(cornerRadius: radius)) }
 
     /// Big title of a tab.
-    func titleStyle() -> some View { font(.system(size: 34, weight: .bold)).tracking(-0.7) }
+    func titleStyle(_ size: CGFloat = 34) -> some View { font(.system(size: size, weight: .bold)).tracking(-size * 0.02) }
 
     /// The one big number of a screen.
     func bigNumberStyle(_ size: CGFloat = 60) -> some View { font(.system(size: size, weight: .bold)).tracking(-size * 0.04).monospacedDigit() }
@@ -103,22 +103,26 @@ struct PillPicker<Choice: Hashable>: View {
 /// Protein, carbs and fat in one small line, each with its icon.
 struct MacroLine: View {
     let nutrients: Nutrients
+    let size: CGFloat
 
-    init(_ nutrients: Nutrients) { self.nutrients = nutrients }
+    init(_ nutrients: Nutrients, size: CGFloat = 13) {
+        self.nutrients = nutrients
+        self.size = size
+    }
 
     var body: some View {
-        HStack(spacing: 11) {
+        HStack(spacing: size - 2) {
             part(.protein, nutrients.protein)
             part(.carbs, nutrients.carbs)
             part(.fat, nutrients.fat)
         }
-        .font(.system(size: 13)).monospacedDigit().foregroundStyle(.muted).fixedSize()
+        .font(.system(size: size)).monospacedDigit().foregroundStyle(.muted).fixedSize()
     }
 
     private func part(_ icon: IconName, _ grams: Double) -> some View {
         HStack(spacing: 3) {
-            Icon(icon, size: 15)
-            Text(grams.whole)
+            Icon(icon, size: size + 2).foregroundStyle(icon.color)
+            Text(size > 13 ? "\(grams.whole) g" : grams.whole)
         }
     }
 }
@@ -230,7 +234,7 @@ struct ValueRow<Value: View>: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            if let icon { Icon(icon) }
+            if let icon { Icon(icon).foregroundStyle(icon.color) }
             Text(title)
             Spacer(minLength: 8)
             value.foregroundStyle(.muted)
@@ -281,7 +285,7 @@ struct NumberTile: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            if let icon { Icon(icon, size: 24).padding(.bottom, 7) }
+            if let icon { Icon(icon, size: 24).foregroundStyle(icon.color).padding(.bottom, 7) }
             Text(value).font(.system(size: 24, weight: .bold)).tracking(-0.5).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
             Text(title).smallStyle()
         }

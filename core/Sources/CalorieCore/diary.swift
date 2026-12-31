@@ -37,7 +37,6 @@ public struct LoggedMeal: Codable, Equatable, Identifiable, Sendable {
 public struct DayRecord: Codable, Equatable, Sendable {
     public var meals: [LoggedMeal] = []
     public var exercises: [Exercise] = []
-    public var water: [Water] = []
     /// From Apple Health.
     public var steps: Int?
     /// The plan that applied, so a later change of goal does not rewrite this day.
@@ -47,10 +46,9 @@ public struct DayRecord: Codable, Equatable, Sendable {
 
     public var total: Nutrients { meals.reduce(.zero) { $0 + $1.meal.total } }
     public var burnedKcal: Double { exercises.reduce(0) { $0 + $1.kcal } }
-    public var waterMl: Double { water.reduce(0) { $0 + $1.ml } }
     /// Water and black coffee alone don't make a logged day.
     public var hasFood: Bool { total.kcal > 0 }
-    var isEmpty: Bool { meals.isEmpty && exercises.isEmpty && water.isEmpty && steps == nil }
+    var isEmpty: Bool { meals.isEmpty && exercises.isEmpty && steps == nil }
 }
 
 /// A meal or food kept to log again.
@@ -134,7 +132,6 @@ private protocol Dated {
 
 extension LoggedMeal: Dated {}
 extension Exercise: Dated {}
-extension Water: Dated {}
 
 /// Everything the user has logged and set. The app holds one and saves it with `DiaryStore`.
 public struct Diary: Equatable, Sendable {
@@ -192,13 +189,6 @@ public struct Diary: Equatable, Sendable {
         }
     }
 
-    public mutating func log(_ water: Water) {
-        change(water.day) { record in
-            record.water.append(water)
-            record.water.sort(by: Self.isEarlier)
-        }
-    }
-
     /// The last weigh-in of a day stands for that day.
     public mutating func log(_ weight: WeightEntry) {
         about.weights.removeAll { $0.day == weight.day }
@@ -216,16 +206,9 @@ public struct Diary: Equatable, Sendable {
         for (day, record) in days where record.exercises.contains(where: { $0.id == id }) { self[day].exercises.removeAll { $0.id == id } }
     }
 
-    mutating func remove(waterId id: UUID) {
-        for (day, record) in days where record.water.contains(where: { $0.id == id }) { self[day].water.removeAll { $0.id == id } }
-    }
-
     mutating func setFacts(steps: Int?, plan: GoalPlan?, on day: Day) {
         change(day) { ($0.steps, $0.plan) = (steps, plan) }
     }
-
-    /// Takes back the last drink of a day.
-    public mutating func removeLastWater(on day: Day) { _ = self[day].water.popLast() }
 
     public func meal(_ id: UUID) -> LoggedMeal? { days.values.lazy.flatMap(\.meals).first { $0.id == id } }
 
@@ -298,7 +281,6 @@ public struct Diary: Equatable, Sendable {
         let meals = days.values.map(\.meals.count)
         return MilestoneFacts(
             longestStreak: loggingStreak(now: now, calendar: calendar).longest, mealsLogged: meals.reduce(0, +), mostMealsInADay: meals.max() ?? 0,
-            daysWaterGoalMet: days.filter { day, record in plan(on: day).map { $0.waterMl > 0 && record.waterMl >= Double($0.waterMl) } ?? false }.count,
             daysOnTarget: daysOnGoal(calendar: calendar).filter { $0 < today }.count,
             barcodesScanned: days.values.reduce(0) { $0 + $1.meals.filter { $0.origin == .barcode }.count },
             startWeight: about.weights.first?.kg ?? about.profile?.weightKg, weight: weightKg,

@@ -388,7 +388,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "To take photos of your food and to scan barcodes and labels.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "To read your steps, workouts and weight.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food, water and weight you log.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food and weight you log.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To write down what you say you ate.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To write down what you say you ate.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -415,7 +415,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "To take photos of your food and to scan barcodes and labels.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "To read your steps, workouts and weight.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food, water and weight you log.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "To save the food and weight you log.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "To write down what you say you ate.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "To write down what you say you ate.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

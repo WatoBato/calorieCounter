@@ -127,7 +127,6 @@ extension Diary {
             guard let record = self.days[day] else { continue }
             for meal in record.meals { use(.init(collection: "meals", key: meal.id.uuidString), meal) }
             for exercise in record.exercises { use(.init(collection: "exercises", key: exercise.id.uuidString), DayExercise(day: day, exercise: exercise)) }
-            for drink in record.water { use(.init(collection: "water", key: drink.id.uuidString), drink) }
             let facts = DayFacts(steps: record.steps, plan: record.plan)
             if facts != DayFacts() { use(.init(collection: "days", key: String(day.number)), facts) }
         }
@@ -191,10 +190,6 @@ extension Diary {
             guard change.json == nil || read(DayExercise.self) != nil, let id else { return }
             remove(exerciseId: id)
             if let entry = read(DayExercise.self) { log(entry.exercise, on: entry.day) }
-        case "water":
-            guard change.json == nil || read(Water.self) != nil, let id else { return }
-            remove(waterId: id)
-            if let drink = read(Water.self) { log(drink) }
         case "weights":
             if change.json == nil { about.weights.removeAll { String($0.day.number) == change.id.key } } else if let weight = read(WeightEntry.self) { log(weight) }
         case "saved":

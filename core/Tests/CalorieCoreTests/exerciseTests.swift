@@ -112,31 +112,3 @@ func badAnswersThrow(json: String) async {
     #expect(Set(try #require(schema["required"] as? [String])) == Set(keys))
     #expect(schema["additionalProperties"] as? Bool == false)
 }
-
-@Test func waterAddsUpByTheDayItWasDrunk() throws {
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
-    // Noon UTC is 4 am in Los Angeles, so 5 hours before is the day before.
-    var drinks = [
-        Water(date: noon, ml: 500, calendar: calendar), Water(date: noon.addingTimeInterval(3600), ml: 250, calendar: calendar),
-        Water(date: noon.addingTimeInterval(-5 * 3600), ml: 1000, calendar: calendar),
-    ]
-    // Saved days stay put, even when read back in Tokyo.
-    drinks = try JSONDecoder().decode([Water].self, from: JSONEncoder().encode(drinks))
-    let total = Water.totalMl(drinks, on: StreakTracker.Day(noon, calendar: calendar))
-    #expect(total == 750)
-    #expect(Water.goalShare(totalMl: total, goalMl: 2000) == 0.375)
-    #expect(Water.goalShare(totalMl: total, goalMl: 500) == 1.5)
-    #expect(Water.goalShare(totalMl: total, goalMl: 0) == 0)
-}
-
-@Test func ouncesConvert() {
-    // A US gallon is 128 fl oz, or 3785.411784 ml.
-    #expect(abs(Water.ml(flOz: 128) - 3785.411784) < 1e-6)
-    #expect(abs(Water(date: noon, ml: 3785.411784, calendar: Calendar(identifier: .gregorian)).flOz - 128) < 1e-9)
-}
-
-@Test(arguments: [(Water.Preset.cup, 8.0), (.glass, 12.0), (.bottle, 17.0), (.largeBottle, 25.0)])
-func presetsAreRoundInOunces(preset: Water.Preset, ounces: Double) {
-    #expect(abs(preset.ml - Water.ml(flOz: ounces)) < 5)
-}

@@ -11,9 +11,9 @@ struct TodayView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 18) {
+            VStack(spacing: 14) {
                 HStack {
-                    model.title(of: model.shownDay).titleStyle().lineLimit(1).minimumScaleFactor(0.7)
+                    model.title(of: model.shownDay).titleStyle(28).lineLimit(1).minimumScaleFactor(0.7)
                     Spacer(minLength: 12)
                     StreakPill()
                 }
@@ -30,7 +30,7 @@ struct TodayView: View {
             .animation(.snappy, value: record)
             .animation(.snappy, value: model.queue.meals.count)
         }
-        .background(.base)
+        .background(.group)
         .overlay(alignment: .top) { MilestoneToast() }
         .task(id: model.queue.pausedUntil) { await waitOutPause() }
     }
@@ -38,17 +38,9 @@ struct TodayView: View {
     @ViewBuilder private var meals: some View {
         let waiting = Array(model.waiting(on: model.shownDay).reversed())
         let logged = Array(record.meals.reversed())
-        if let first = waiting.first?.id ?? logged.first?.id {
-            VStack(spacing: 0) {
-                ForEach(waiting) { meal in
-                    WaitingRow(meal: meal, isPaused: isPaused).overlay(alignment: .top) { if meal.id != first { Thin() } }
-                }
-                ForEach(logged) { meal in
-                    MealRow(meal: meal, isPaused: isPaused).overlay(alignment: .top) { if meal.id != first { Thin() } }
-                }
-            }
-            .padding(.horizontal, 8)
-            .card(radius: 30)
+        if !waiting.isEmpty || !logged.isEmpty {
+            ForEach(waiting) { WaitingRow(meal: $0, isPaused: isPaused) }
+            ForEach(logged) { MealRow(meal: $0, isPaused: isPaused) }
         } else {
             Text("Nothing logged yet").font(.system(size: 15)).foregroundStyle(.muted).padding(.top, 28)
         }
@@ -82,14 +74,14 @@ private struct StreakPill: View {
     var body: some View {
         NavigationLink(value: Route.streaks) {
             HStack(spacing: 7) {
-                Icon(.streak, size: 20)
+                Icon(.streak, size: 18)
                 Text(model.diary.loggingStreak(now: model.now, calendar: model.calendar).current, format: .number)
-                Icon(.target, size: 20).padding(.leading, 12)
+                Icon(.target, size: 18).padding(.leading, 10)
                 Text(model.diary.goalStreak(now: model.now, calendar: model.calendar).current, format: .number)
             }
-            .font(.system(size: 17, weight: .semibold)).monospacedDigit()
+            .font(.system(size: 15, weight: .semibold)).monospacedDigit()
             .padding(.leading, 13).padding(.trailing, 16)
-            .frame(height: 44).contentShape(.capsule)
+            .frame(height: 38).contentShape(.capsule)
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .capsule)
@@ -103,26 +95,26 @@ private struct DayCard: View {
     var body: some View {
         let budget = model.diary.budget(on: model.shownDay, calendar: model.calendar)
         let total = model.diary[model.shownDay].total
-        VStack(spacing: 24) {
-            Ring(budget?.calories.fraction ?? 0, width: 16) {
+        VStack(spacing: 16) {
+            Ring(budget?.calories.fraction ?? 0, width: 12) {
                 VStack(spacing: 0) {
                     Text((budget.map { Double(abs($0.caloriesLeft)) } ?? total.kcal).whole)
-                        .bigNumberStyle().lineLimit(1).minimumScaleFactor(0.5).contentTransition(.numericText())
-                    Text(words(budget?.balance)).font(.system(size: 15)).foregroundStyle(.muted)
+                        .bigNumberStyle(44).lineLimit(1).minimumScaleFactor(0.5).contentTransition(.numericText())
+                    Text(words(budget?.balance)).smallStyle()
                 }
-                .padding(.horizontal, 22)
+                .padding(.horizontal, 18)
             }
-            .frame(width: 212, height: 212)
+            .frame(width: 156, height: 156)
             HStack(spacing: 0) {
                 macro("Protein", .protein, total.protein, budget?.protein)
                 macro("Carbs", .carbs, total.carbs, budget?.carbs)
                 macro("Fat", .fat, total.fat, budget?.fat)
             }
         }
-        .padding(.top, 14).padding(.bottom, 16)
+        .padding(.vertical, 14)
         .frame(maxWidth: .infinity)
-        .card(radius: 30)
-        .contentShape(.rect(cornerRadius: 30))
+        .card()
+        .contentShape(.rect(cornerRadius: 26))
     }
 
     private func words(_ balance: DayBudget.Balance?) -> LocalizedStringKey {
@@ -134,11 +126,11 @@ private struct DayCard: View {
     }
 
     private func macro(_ title: LocalizedStringKey, _ icon: IconName, _ eaten: Double, _ progress: DayBudget.Progress?) -> some View {
-        VStack(spacing: 8) {
-            Ring(progress?.fraction ?? 0, width: 7) { Icon(icon, size: 27) }.frame(width: 74, height: 74)
-            VStack(spacing: 2) {
+        VStack(spacing: 6) {
+            Ring(progress?.fraction ?? 0, width: 5.5, color: icon.color) { Icon(icon, size: 21).foregroundStyle(icon.color) }.frame(width: 56, height: 56)
+            VStack(spacing: 0) {
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text(eaten.whole).font(.system(size: 17, weight: .semibold)).contentTransition(.numericText())
+                    Text(eaten.whole).font(.system(size: 15, weight: .semibold)).contentTransition(.numericText())
                     if let progress { Text("/ \(progress.goal.whole) g").smallStyle() } else { Text("g").smallStyle() }
                 }
                 .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)

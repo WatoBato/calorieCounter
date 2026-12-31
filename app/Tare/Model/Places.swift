@@ -8,7 +8,7 @@ enum AppTab: String, Hashable { case today, progress, you }
 /// Screens pushed onto a tab.
 enum Route: Hashable {
     case meal(UUID)
-    /// The day's other nutrients, water, steps and exercise.
+    /// The day's other nutrients, steps and exercise.
     case day(Day)
     case streaks, milestones
     case dailyGoal, weightGoal, personalDetails, reminders, account, exportAndPrivacy, provider
@@ -29,7 +29,7 @@ enum Cover: Hashable, Identifiable {
 
 /// Small sheets.
 enum Panel: String, Hashable, Identifiable {
-    case describe, exercise, water, weight
+    case describe, exercise, weight
 
     var id: Self { self }
 }

@@ -45,7 +45,7 @@ struct Macros: View {
 
     private func macro(_ icon: IconName, _ part: DaySnapshot.Part) -> some View {
         HStack(spacing: 7) {
-            Icon(icon, size: 20)
+            Icon(icon, size: 20).foregroundStyle(icon.color)
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(part.eaten.whole).font(.system(size: 15, weight: .semibold)).contentTransition(.numericText())
                 Text("/ \(part.goal.whole) g").font(.system(size: 12)).foregroundStyle(.muted)

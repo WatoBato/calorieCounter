@@ -63,7 +63,7 @@ print(meal.total.kcal, meal.kcalRange)
 
 ## Privacy
 
-Photos go from the phone to the AI provider you choose, under your own key or plan. Keys stay in the Keychain. If you choose a Claude routine, photos, notes and answers pass through a small relay server ([`relay/`](relay)), which deletes the photo once there is an answer and the rest after a day. The routine needs a sign-in; the API key does not. Once you sign in, your meals, weights and goals are also kept in your Transbay account, so that a new phone gets them back. You can turn that off in You, Account. Photos are not sent, and what you delete is deleted there too. A scanned barcode goes to Open Food Facts. With Apple Health on, food, water and weight go there. Your phone's backup holds the diary and its photos, not the keys. There is no tracking. Claude Opus 5.6 needs 30-day data retention at Anthropic.
+Photos go from the phone to the AI provider you choose, under your own key or plan. Keys stay in the Keychain. If you choose a Claude routine, photos, notes and answers pass through a small relay server ([`relay/`](relay)), which deletes the photo once there is an answer and the rest after a day. The routine needs a sign-in; the API key does not. Once you sign in, your meals, weights and goals are also kept in your Transbay account, so that a new phone gets them back. You can turn that off in You, Account. Photos are not sent, and what you delete is deleted there too. A scanned barcode goes to Open Food Facts. With Apple Health on, food and weight go there. Your phone's backup holds the diary and its photos, not the keys. There is no tracking. Claude Opus 5.6 needs 30-day data retention at Anthropic.
 
 ## Not medical advice
 

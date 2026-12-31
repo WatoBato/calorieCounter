@@ -48,17 +48,42 @@ final class UseTests: XCTestCase {
         keepPicture("meal without AI")
     }
 
-    @MainActor func testHoldingThePlusOpensNineWaysToLog() {
+    @MainActor func testHoldingThePlusOpensEightWaysToLog() {
         launch("-sample")
         see(plus)
         plus.press(forDuration: 0.7)
-        for name in ["Photos", "Barcode", "Label", "Search", "Describe", "Saved", "Exercise", "Water", "Weight"] { see(app.buttons[name]) }
+        for name in ["Photos", "Barcode", "Label", "Search", "Describe", "Saved", "Exercise", "Weight"] { see(app.buttons[name]) }
         app.buttons["closeMenu"].tap()
         XCTAssertTrue(app.buttons["Barcode"].waitForNonExistence(timeout: 5))
         see(plus)
         plus.press(forDuration: 0.7)
         app.buttons["Search"].tap()
         see(app.textFields["searchField"])
+    }
+
+    /// Pulls the menu out of the plus. A short pull that stops lets it go back in, and opens nothing.
+    @MainActor func testSwipingUpFromThePlusOpensTheMenu() {
+        launch("-sample")
+        see(plus)
+        let start = plus.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.01, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -45)), withVelocity: 150, thenHoldForDuration: 0.5)
+        XCTAssertTrue(app.buttons["Barcode"].waitForNonExistence(timeout: 5))
+        see(plus)
+        start.press(forDuration: 0.01, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -150)), withVelocity: .fast, thenHoldForDuration: 0)
+        see(app.buttons["Barcode"])
+        keepPicture("menu after a swipe")
+        app.buttons["Weight"].tap()
+        see(app.buttons["Save"])
+    }
+
+    @MainActor func testTheCameraKeepsItsDetailsBehindAButton() {
+        launch("-sample", "-open", "camera")
+        see(app.buttons["tune"])
+        XCTAssertFalse(text("Container").exists)
+        app.buttons["tune"].tap()
+        for name in ["Place", "Container", "Size", "Weight"] { see(text(name)) }
+        Thread.sleep(forTimeInterval: 1)
+        keepPicture("camera details")
     }
 
     @MainActor func testAFoodFromSearchCountsAtOnce() {
@@ -81,12 +106,21 @@ final class UseTests: XCTestCase {
 
     @MainActor func testViewsBehindASwitch() {
         launch("-sample", "-open", "progress")
-        for name in ["Month", "Weight"] {
-            see(app.buttons[name])
-            app.buttons[name].firstMatch.tap()
-            Thread.sleep(forTimeInterval: 1)
-            keepPicture("progress \(name)")
-        }
+        see(text("1,878"))
+        let bars = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.74))
+        bars.press(forDuration: 0.05, thenDragTo: bars.withOffset(CGVector(dx: 300, dy: 0)))
+        XCTAssertTrue(text("1,878").waitForNonExistence(timeout: 5), "the average did not follow the week in view")
+        keepPicture("progress last week")
+        app.swipeUp(velocity: .slow)
+        see(app.buttons["Month"])
+        app.buttons["Month"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 1)
+        keepPicture("progress Month")
+        app.swipeUp()
+        see(app.buttons["1Y"])
+        app.buttons["1Y"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 1)
+        keepPicture("progress weight in a year")
         launch("-sample", "-open", "meal")
         see(app.buttons["Label"])
         app.buttons["Label"].firstMatch.tap()
@@ -94,9 +128,18 @@ final class UseTests: XCTestCase {
         keepPicture("meal Label")
     }
 
+    @MainActor func testTheStreakOnProgressOpensStreaks() {
+        launch("-sample", "-open", "progress")
+        see(text("day streak"))
+        text("day streak").tap()
+        see(text("On goal"))
+        Thread.sleep(forTimeInterval: 1)
+        keepPicture("streaks from progress")
+    }
+
     @MainActor func testTheKeyboardLeavesTheLastFieldInView() {
         launch("-sample", "-open", "dailyGoal")
-        see(text("Water"))
+        see(text("Sodium limit"))
         let field = app.textFields.element(boundBy: app.textFields.count - 1)
         field.tap()
         see(app.keyboards.firstMatch)
@@ -112,12 +155,7 @@ final class UseTests: XCTestCase {
         keepPicture("account")
     }
 
-    @MainActor func testWaterAndWeight() {
-        launch("-sample", "-open", "water")
-        see(text("Water"))
-        app.buttons.matching(NSPredicate(format: "label CONTAINS '350' OR label CONTAINS '12'")).firstMatch.tap()
-        see(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1,600'")).firstMatch)
-        keepPicture("water after a glass")
+    @MainActor func testWeight() {
         launch("-sample", "-open", "weight")
         see(app.buttons["Save"])
         app.buttons["Save"].tap()

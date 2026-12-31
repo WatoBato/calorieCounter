@@ -12,9 +12,9 @@ private func progress(_ id: String, _ facts: MilestoneFacts) -> Double? {
 
 @Test func newUserHasNothingYet() {
     let all = Milestones.all(for: MilestoneFacts())
-    #expect(all.count == 17)
-    #expect(Set(all.map(\.id)).count == 17)
-    #expect(Set(all.map(\.title)).count == 17)
+    #expect(all.count == 16)
+    #expect(Set(all.map(\.id)).count == 16)
+    #expect(Set(all.map(\.title)).count == 16)
     #expect(all.allSatisfy { $0.progress == 0 && !$0.title.isEmpty && !$0.detail.isEmpty })
 }
 
@@ -27,7 +27,7 @@ private func progress(_ id: String, _ facts: MilestoneFacts) -> Double? {
 @Test func countsReachTheirMilestones() {
     #expect(reached(MilestoneFacts(mealsLogged: 4)) == ["meals1"])
     #expect(reached(MilestoneFacts(mealsLogged: 50, mostMealsInADay: 3)) == ["meals1", "meals5", "meals50", "threeMeals"])
-    #expect(reached(MilestoneFacts(daysWaterGoalMet: 1, daysOnTarget: 7, barcodesScanned: 2)) == ["waterGoal", "onTarget7", "firstBarcode"])
+    #expect(reached(MilestoneFacts(daysOnTarget: 7, barcodesScanned: 2)) == ["onTarget7", "firstBarcode"])
     #expect(progress("onTarget30", MilestoneFacts(daysOnTarget: 6)) == 0.2)
 }
 

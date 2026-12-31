@@ -106,7 +106,6 @@ private struct ReportPage: View {
             line("Fiber, g", [detail(.fiber, eaten?.fiber), whole(goal?.fiber)])
             line("Sugar, g", [detail(.sugar, eaten?.sugar), limit(goal?.sugar)])
             line("Sodium, mg", [detail(.sodium, eaten?.sodium), limit(goal?.sodium)])
-            line(isMetric ? "Water, ml" : "Water, fl oz", [whole(report.waterMl.map(water)), whole(report.waterGoalMl.map(water))])
         }
     }
 
@@ -114,7 +113,6 @@ private struct ReportPage: View {
         line(
             "", [
                 String(localized: "Calories"), String(localized: "Protein, g"), String(localized: "Carbs, g"), String(localized: "Fat, g"),
-                isMetric ? String(localized: "Water, ml") : String(localized: "Water, fl oz"),
                 isMetric ? String(localized: "Weight, kg") : String(localized: "Weight, lb"),
             ], isHeading: true)
     }
@@ -123,8 +121,7 @@ private struct ReportPage: View {
         let eaten = row.eaten
         let weight = row.kg.map { (isMetric ? $0 : BodyUnits.pounds(kilograms: $0)).formatted(.number.precision(.fractionLength(1))) }
         return line("\(date(row.day))", [
-            whole(eaten?.kcal), whole(eaten?.protein), whole(eaten?.carbs), whole(eaten?.fat), whole(row.waterMl > 0 ? water(row.waterMl) : nil),
-            weight ?? "",
+            whole(eaten?.kcal), whole(eaten?.protein), whole(eaten?.carbs), whole(eaten?.fat), weight ?? "",
         ])
     }
 
@@ -138,7 +135,6 @@ private struct ReportPage: View {
         .overlay(alignment: .bottom) { Rectangle().fill(Color.black.opacity(isHeading ? 1 : 0.15)).frame(height: 0.5) }
     }
 
-    private func water(_ ml: Double) -> Double { isMetric ? ml : Water.flOz(ml: ml) }
     private func whole(_ number: Double?) -> String { number?.whole ?? "" }
     private func limit(_ number: Double?) -> String { number.map { String(localized: "under \($0.whole)") } ?? "" }
 

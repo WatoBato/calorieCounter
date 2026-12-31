@@ -12,7 +12,6 @@ public struct MilestoneFacts: Equatable, Sendable {
     public var longestStreak: Int
     public var mealsLogged: Int
     public var mostMealsInADay: Int
-    public var daysWaterGoalMet: Int
     /// Finished days that pass `Milestones.isOnTarget`. They need not be in a row.
     public var daysOnTarget: Int
     public var barcodesScanned: Int
@@ -21,13 +20,12 @@ public struct MilestoneFacts: Equatable, Sendable {
     public var goalWeight: Double?
 
     public init(
-        longestStreak: Int = 0, mealsLogged: Int = 0, mostMealsInADay: Int = 0, daysWaterGoalMet: Int = 0, daysOnTarget: Int = 0,
+        longestStreak: Int = 0, mealsLogged: Int = 0, mostMealsInADay: Int = 0, daysOnTarget: Int = 0,
         barcodesScanned: Int = 0, startWeight: Double? = nil, weight: Double? = nil, goalWeight: Double? = nil
     ) {
         self.longestStreak = longestStreak
         self.mealsLogged = mealsLogged
         self.mostMealsInADay = mostMealsInADay
-        self.daysWaterGoalMet = daysWaterGoalMet
         self.daysOnTarget = daysOnTarget
         self.barcodesScanned = barcodesScanned
         self.startWeight = startWeight
@@ -63,7 +61,6 @@ public enum Milestones {
             .map { counted("onTarget\($0)", $1, "Finish \($0) days within 10% of your calorie goal and not under your safe minimum.", facts.daysOnTarget, of: $0) }
         return streaks + meals + [
             counted("threeMeals", "Three Squares", "Log three meals in one day.", facts.mostMealsInADay, of: 3),
-            counted("waterGoal", "Full Jug", "Meet your water goal for a day.", facts.daysWaterGoalMet, of: 1),
         ] + onTarget + [
             counted("firstBarcode", "Shelf Reader", "Scan your first barcode.", facts.barcodesScanned, of: 1),
             Milestone(id: "weightGoal", title: "Scale Settled", detail: "Reach your goal weight.", progress: facts.weightProgress),

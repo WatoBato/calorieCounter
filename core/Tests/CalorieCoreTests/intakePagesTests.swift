@@ -64,3 +64,12 @@ private func pages(_ diary: Diary, span: Int = 7) -> IntakePages { IntakePages(d
     #expect(pages(diary([1: 2600])).highestKcal == 2600)
     #expect(pages(diary([1: 26000])).highestKcal == 4000)
 }
+
+@Test func aBarIsSplitByMacrosAndStillAddsUp() throws {
+    // 2000 kcal, of which the macros give 4 x 100 + 4 x 10 + 9 x 5 = 485.
+    let bar = try #require(pages(diary([1: 2000])).bars.dropLast().last)
+    #expect(abs(bar.proteinKcal + bar.carbsKcal + bar.fatKcal - 2000) < 0.001)
+    #expect(abs(bar.proteinKcal - 2000 * 400 / 485) < 0.001 && abs(bar.fatKcal - 2000 * 45 / 485) < 0.001)
+    let empty = try #require(pages(diary([1: 2000])).bars.last)
+    #expect(empty.kcal == 0 && empty.proteinKcal == 0)
+}

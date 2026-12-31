@@ -10,14 +10,14 @@ struct DetailsView: View {
     }
 
     @Binding var request: MealRequest
-    /// Where the keyboard starts.
-    let start: Field
+    /// Where the keyboard starts. Nil leaves it down, and the sheet low.
+    let start: Field?
     @Environment(\.dismiss) private var dismiss
     @State private var draft: MealRequest
     @State private var grams: String
     @FocusState private var focus: Field?
 
-    init(request: Binding<MealRequest>, focus: Field) {
+    init(request: Binding<MealRequest>, focus: Field? = nil) {
         _request = request
         start = focus
         _draft = State(initialValue: request.wrappedValue)
@@ -42,7 +42,7 @@ struct DetailsView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .foregroundStyle(.ink)
-        .presentationDetents([.large])
+        .presentationDetents(start == nil ? [.height(450), .large] : [.large])
         .presentationBackground(.group)
         .onAppear { focus = start }
     }

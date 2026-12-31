@@ -2,7 +2,7 @@ import CalorieCore
 import Charts
 import SwiftUI
 
-/// The newest weight, its line, how far the goal is, and what the weigh-ins say about the body.
+/// The line of the weigh-ins, and what they say about the body.
 struct WeightProgress: View {
     /// How far back the line goes, in days.
     private enum Span: Int, CaseIterable {
@@ -10,9 +10,9 @@ struct WeightProgress: View {
 
         var title: LocalizedStringKey {
             switch self {
-            case .month: "30 days"
-            case .quarter: "90 days"
-            case .year: "1 year"
+            case .month: "30D"
+            case .quarter: "90D"
+            case .year: "1Y"
             case .all: "All"
             }
         }
@@ -25,75 +25,28 @@ struct WeightProgress: View {
     var body: some View {
         let history = model.diary.weightHistory
         let points = history.points.filter { $0.day > model.today.adding(-span.rawValue) }
-        VStack(alignment: .leading, spacing: 0) {
-            header(hasWeights: !history.points.isEmpty)
-            Group {
+        Group {
+            VStack(alignment: .leading, spacing: 16) {
+                header
                 if points.isEmpty { QuietLine(history.points.isEmpty ? "Nothing logged yet" : "Nothing logged in this time") } else {
-                    WeightLine(points: points, today: model.today)
+                    WeightLine(points: points, today: model.today, isUs: model.settings.units == .us)
                 }
+                if !history.points.isEmpty { PillPicker(Span.allCases.map { ($0, $0.title) }, selection: $span) }
             }
-            .padding(.top, 18)
-            VStack(spacing: 10) {
-                goal(history)
-                facts(history)
-            }
-            .padding(.top, 24)
+            .progressCard()
+            facts(history)
         }
         .sheet(isPresented: $showsWeights) { WeightsView() }
     }
 
-    private func header(hasWeights: Bool) -> some View {
-        HStack(spacing: 0) {
-            if let kg = model.diary.weightKg {
-                let isUs = model.settings.units == .us
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text((isUs ? BodyUnits.pounds(kilograms: kg) : kg).short).bigNumberStyle(48).foregroundStyle(.ink).contentTransition(.numericText())
-                    Text(isUs ? "lb" : "kg")
-                }
+    private var header: some View {
+        HStack {
+            Text("Weight progress").font(.system(size: 17, weight: .semibold)).foregroundStyle(.ink)
+            Spacer(minLength: 8)
+            if let goal = model.weightGoal {
+                Text("\(Text(goal.share.formatted(.percent.precision(.fractionLength(0)))).foregroundStyle(.ink).fontWeight(.semibold)) of goal")
+                    .smallStyle().padding(.horizontal, 12).frame(height: 28).background(.track, in: .capsule)
             }
-            Spacer()
-            if hasWeights { spanMenu }
-        }
-        .font(.system(size: 17)).foregroundStyle(.muted)
-        .animation(.snappy, value: model.diary.weightKg)
-    }
-
-    private var spanMenu: some View {
-        Menu {
-            Picker("Time", selection: $span.animation(.snappy)) {
-                ForEach(Span.allCases, id: \.self) { Text($0.title) }
-            }
-        } label: {
-            HStack(spacing: 4) {
-                Text(span.title)
-                Icon(.chevron, size: 16).rotationEffect(.degrees(90))
-            }
-            .foregroundStyle(.muted).frame(height: 44).contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-    }
-
-    /// Without a date when the last four weeks do not lead to the goal, and empty without a goal.
-    @ViewBuilder private func goal(_ history: WeightHistory) -> some View {
-        if let plan = model.diary.about.plan, plan.goal != .maintain, let target = model.diary.about.profile?.targetWeightKg,
-           let kg = model.diary.weightKg {
-            let left = max(0, plan.goal == .lose ? kg - target : target - kg)
-            HStack(spacing: 10) {
-                NumberTile(left.asWeight(model.settings.units, decimals: 0...1), "to your goal")
-                if left > 0, let day = history.goalDate(goalKg: target, today: model.today) { NumberTile(about(day), "at this pace") }
-            }
-        }
-    }
-
-    /// "Late July", or "Jul 2028" for a day that is far off.
-    private func about(_ day: Day) -> String {
-        let date = day.noon(in: model.calendar)
-        if day > model.today.adding(300) { return date.formatted(.dateTime.month(.abbreviated).year()) }
-        let month = date.formatted(.dateTime.month(.wide))
-        switch model.calendar.component(.day, from: date) {
-        case ...10: return String(localized: "Early \(month)")
-        case ...20: return String(localized: "Mid \(month)")
-        default: return String(localized: "Late \(month)")
         }
     }
 
@@ -124,8 +77,8 @@ struct WeightProgress: View {
             BodyPhotoStrip().padding(.horizontal, -16).padding(.bottom, 16)
         }
         .padding(.horizontal, 16)
-        .background(.tile)
-        .clipShape(.rect(cornerRadius: 24))
+        .background(.card)
+        .clipShape(.rect(cornerRadius: 26))
     }
 
     /// Nil under 18, where the bands for adults do not hold.
@@ -140,34 +93,39 @@ struct WeightProgress: View {
 private struct WeightLine: View {
     let points: [WeightHistory.Point]
     let today: Day
+    let isUs: Bool
 
     var body: some View {
-        VStack(spacing: 0) {
-            Chart {
-                ForEach(points, id: \.day) { point in
-                    LineMark(x: .value("Day", point.day.number), y: .value("Weight", point.kg))
-                }
-                .lineStyle(StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
-                .foregroundStyle(Color.ink)
-                if let newest = points.last {
-                    PointMark(x: .value("Day", newest.day.number), y: .value("Weight", newest.kg)).symbol { dot }
-                }
+        Chart {
+            ForEach(points, id: \.day) { point in
+                LineMark(x: .value("Day", point.day.number), y: .value("Weight", shown(point.kg)))
             }
-            .chartXScale(domain: days, range: .plotDimension(padding: 8))
-            .chartYScale(domain: weights)
-            .chartXAxis(.hidden)
-            .chartYAxis(.hidden)
-            .frame(height: 178)
-            Thin()
+            .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+            .foregroundStyle(Color.ink)
+            if let newest = points.last {
+                PointMark(x: .value("Day", newest.day.number), y: .value("Weight", shown(newest.kg))).symbol { dot }
+            }
         }
+        .chartXScale(domain: days, range: .plotDimension(padding: 8))
+        .chartYScale(domain: weights)
+        .chartXAxis(.hidden)
+        .chartYAxis {
+            AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
+                AxisGridLine().foregroundStyle(Color.line)
+                AxisValueLabel(horizontalSpacing: 8) { if let weight = value.as(Double.self) { Text(weight.short).font(.system(size: 12)).foregroundStyle(.muted) } }
+            }
+        }
+        .frame(height: 160)
     }
 
-    private var dot: some View { Circle().fill(Color.ink).frame(width: 11, height: 11).padding(3).background(Color.base, in: .circle) }
+    private func shown(_ kg: Double) -> Double { isUs ? BodyUnits.pounds(kilograms: kg) : kg }
+
+    private var dot: some View { Circle().fill(Color.ink).frame(width: 11, height: 11).padding(3).background(Color.card, in: .circle) }
 
     private var days: ClosedRange<Int> { min(points[0].day.number, today.number - 1)...max(points[points.count - 1].day.number, today.number) }
 
     private var weights: ClosedRange<Double> {
-        let kgs = points.map(\.kg)
+        let kgs = points.map { shown($0.kg) }
         let (low, high) = (kgs.min() ?? 0, kgs.max() ?? 0)
         let room = max(0.5, (high - low) * 0.2)
         return (low - room)...(high + room)

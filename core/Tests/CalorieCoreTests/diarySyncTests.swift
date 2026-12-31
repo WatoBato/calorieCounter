@@ -89,7 +89,6 @@ private func fullDiary() throws -> Diary {
     diary.setPlan(plan, profile: profile, today: today.adding(-3))
     for days in -3...0 { diary.log(meal("Meal \(days)", days: days)) }
     diary.log(Exercise(date: start, activity: .run, effort: .high, minutes: 30, weightKg: 66), on: today)
-    diary.log(Water(date: start, ml: 350, calendar: calendar))
     diary.log(WeightEntry(date: start, kg: 66, calendar: calendar))
     diary.setSteps(5000, on: today)
     diary.about.saved = [SavedFood(meal: meal("Toast").meal)]

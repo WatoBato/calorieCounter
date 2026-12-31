@@ -26,11 +26,11 @@ It covers the features people expect from a photo calorie tracker. The name, loo
 
 | Area | Included |
 | --- | --- |
-| Plus button | Tap for the camera, hold for a menu of nine. A first-launch screen shows both. |
+| Plus button | Tap for the camera, swipe up or hold for a menu of eight. A first-launch screen shows both. |
 | Add food | Photo, gallery, barcode, label scan, search, describe by text or voice, saved foods, own foods and meals, copy to another day |
 | Help the AI | Note, place, container dropdown, sizes, scale weight, share eaten |
 | Result | Items with grams, servings, edit, fix in plain words, range, sources, nutrition label, health score |
-| Day | Calories left, macros, fibre, sugar, sodium, water, steps, burned calories, roll over, day score |
+| Day | Calories left, macros, fibre, sugar, sodium, steps, burned calories, roll over, day score |
 | Exercise | Run, weights, common activities, describe, type calories |
 | Progress | Weight trend, goal percent, BMI, photos, average calories, eaten against burned |
 | Habit | Two streaks, for logging and for meeting the goal, with one free rest day a month, milestones, reminders |

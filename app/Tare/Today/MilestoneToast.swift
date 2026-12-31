@@ -32,7 +32,6 @@ struct MilestoneToast: View {
 
     private func icon(_ id: String) -> IconName {
         switch id {
-        case "waterGoal": .water
         case "firstBarcode": .barcode
         case "weightGoal": .scale
         case _ where id.hasPrefix("streak"): .streak

@@ -22,6 +22,8 @@ final class AppModel {
     var cover: Cover?
     var panel: Panel?
     var showsMenu = false
+    /// How far the menu is pulled out of the plus by a finger that is still on it, 0 to about 1.
+    var menuPull = 0.0
     /// A short message for the user, shown as an alert.
     var notice: String?
     /// Milestones reached just now, for a small celebration.
@@ -174,22 +176,9 @@ final class AppModel {
         if isGone { Task { await health.remove(weightId: weight.id) } }
     }
 
-    /// Takes back the last drink of a day.
-    func removeLastWater(on day: Day) {
-        guard let drink = diary[day].water.last else { return }
-        if change({ $0.removeLastWater(on: day) }) { Task { await health.remove(waterId: drink.id) } }
-    }
-
     func log(_ exercise: Exercise) {
         let day = Day(exercise.date, calendar: calendar)
         change { $0.log(exercise, on: day) }
-    }
-
-    func log(water ml: Double) {
-        let drink = Water(date: logDate, ml: ml, calendar: calendar)
-        guard change({ $0.log(drink) }) else { return }
-        celebrate()
-        if settings.usesHealth { Task { await health.save(drink) } }
     }
 
     func log(weightKg kg: Double) {
@@ -234,7 +223,7 @@ final class AppModel {
 
     func thumbnail(_ name: String) -> UIImage? {
         if let known = thumbnails.object(forKey: name as NSString) { return known }
-        guard let small = photo(name)?.preparingThumbnail(of: CGSize(width: 240, height: 240 * 4 / 3)) else { return nil }
+        guard let small = photo(name)?.preparingThumbnail(of: CGSize(width: 360, height: 360 * 4 / 3)) else { return nil }
         thumbnails.setObject(small, forKey: name as NSString)
         return small
     }
@@ -619,7 +608,6 @@ final class AppModel {
         case .camera: (panel, cover) = (nil, .camera(.photo))
         case .barcode: (panel, cover) = (nil, .camera(.barcode))
         case .search: (panel, cover) = (nil, .search(.recent))
-        case .water: (cover, panel) = (nil, .water)
         }
     }
 

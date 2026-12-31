@@ -31,7 +31,7 @@ struct ExportView: View {
                 line("Photos and notes go to the AI you picked. For a routine they pass through a relay, which deletes them within a day.")
                 line("A barcode goes to Open Food Facts.")
                 line("Transbay Accounts gets your sign-in and your diary, unless you turn that off in Account. Photos stay here.")
-                line("With Apple Health on, food, water and weight go there.")
+                line("With Apple Health on, food and weight go there.")
                 line("Your phone's backup holds the diary and photos, not the keys.")
             }
             Text("Nothing else leaves it. No tracking.").smallStyle().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 18)

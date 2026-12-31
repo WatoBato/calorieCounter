@@ -85,11 +85,6 @@ private struct DailyGoalEditor: View {
                 NumberRow("Fiber", unit: "g", value: part(\.fiber))
                 NumberRow("Sugar limit", unit: "g", value: part(\.sugarLimit))
                 NumberRow("Sodium limit", unit: "mg", value: part(\.sodiumLimit))
-                if model.settings.units == .metric {
-                    NumberRow("Water", unit: "ml", value: part(\.waterMl))
-                } else {
-                    NumberRow("Water", unit: "fl oz", value: part(\.waterMl, perUnit: Water.mlPerFlOz))
-                }
             }
             if let refusal { NoteText(refusal.reason) }
             WideButton("Work it out again", isMain: false, action: workItOut).padding(.top, 4)
@@ -108,9 +103,9 @@ private struct DailyGoalEditor: View {
         }
     }
 
-    private func part(_ path: WritableKeyPath<GoalPlan, Int>, perUnit: Double = 1) -> Binding<Double> {
-        Binding { Double(plan[keyPath: path]) / perUnit } set: { number in
-            plan[keyPath: path] = Int((number * perUnit).rounded())
+    private func part(_ path: WritableKeyPath<GoalPlan, Int>) -> Binding<Double> {
+        Binding { Double(plan[keyPath: path]) } set: { number in
+            plan[keyPath: path] = Int(number.rounded())
             setByHand.insert(path)
         }
     }

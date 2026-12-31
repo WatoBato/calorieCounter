@@ -1,7 +1,7 @@
 import CalorieCore
 import HealthKit
 
-/// Apple Health: saves food, water and weight, and reads steps, workouts and weight. Does nothing until the user turns it on.
+/// Apple Health: saves food and weight, and reads steps, workouts and weight. Does nothing until the user turns it on.
 final class Health {
     private let store = HKHealthStore()
     private var lastChange: Task<Void, Never>?
@@ -9,7 +9,7 @@ final class Health {
     /// Asks for access. False when this device has no Health.
     func ask() async -> Bool {
         guard HKHealthStore.isHealthDataAvailable() else { return false }
-        let writes: Set<HKSampleType> = Set(foodTypes + [HKQuantityType(.dietaryWater), HKQuantityType(.bodyMass)])
+        let writes: Set<HKSampleType> = Set(foodTypes + [HKQuantityType(.bodyMass)])
         let reads: Set<HKObjectType> = [
             HKQuantityType(.stepCount), HKQuantityType(.activeEnergyBurned), HKQuantityType(.bodyMass), HKObjectType.workoutType(),
         ]
@@ -30,7 +30,7 @@ final class Health {
         await replace(meal.id, foodTypes + [HKCorrelationType(.food)], with: food)
     }
 
-    /// Deletes all that the app ever saved to Health.
+    /// Deletes all that the app ever saved to Health, also the water of earlier versions.
     func removeAll() async {
         await lastChange?.value
         let ours = HKQuery.predicateForObjects(from: HKSource.default())
@@ -39,7 +39,6 @@ final class Health {
         }
     }
 
-    func remove(waterId: UUID) async { await remove(waterId, .init(.dietaryWater)) }
     func remove(weightId: UUID) async { await remove(weightId, .init(.bodyMass)) }
 
     private func remove(_ id: UUID, _ type: HKQuantityType) async {
@@ -51,10 +50,6 @@ final class Health {
     func remove(mealId: UUID) async {
         guard foodTypes.contains(where: isAllowed) else { return }
         await replace(mealId, foodTypes + [HKCorrelationType(.food)], with: nil)
-    }
-
-    func save(_ water: Water) async {
-        await save(HKQuantityType(.dietaryWater), water.ml, .literUnit(with: .milli), at: water.date, id: water.id)
     }
 
     func save(_ weight: WeightEntry) async {

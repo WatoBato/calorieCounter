@@ -27,7 +27,7 @@ struct WeekStrip: View {
         .scrollPosition(id: $week)
         .defaultScrollAnchor(.trailing)
         .scrollIndicators(.hidden)
-        .frame(height: 62)
+        .frame(height: 54)
         // At midnight every page starts a day later, also when an older day is shown.
         .onChange(of: [model.shownDay, model.today]) { withAnimation(.snappy) { week = weekStart(model.shownDay) } }
         .sensoryFeedback(.selection, trigger: model.shownDay)
@@ -45,13 +45,13 @@ struct WeekStrip: View {
         let date = day.noon(in: model.calendar)
         let isShown = day == model.shownDay
         return Button { model.shownDay = day } label: {
-            VStack(spacing: 6) {
+            VStack(spacing: 4) {
                 Text(date, format: .dateTime.weekday(.narrow))
-                    .font(.system(size: 13, weight: isShown ? .bold : .medium)).foregroundStyle(isShown ? Color.ink : .muted).frame(height: 16)
+                    .font(.system(size: 12, weight: isShown ? .bold : .medium)).foregroundStyle(isShown ? Color.ink : .muted).frame(height: 16)
                 Ring(model.diary.budget(on: day, calendar: model.calendar)?.calories.fraction ?? 0, width: 3) {
-                    Text(model.calendar.component(.day, from: date), format: .number).font(.system(size: 15, weight: isShown ? .bold : .medium))
+                    Text(model.calendar.component(.day, from: date), format: .number).font(.system(size: 13, weight: isShown ? .bold : .medium))
                 }
-                .frame(width: 40, height: 40)
+                .frame(width: 34, height: 34)
             }
             .contentShape(.rect)
         }

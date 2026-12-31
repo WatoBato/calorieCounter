@@ -2,7 +2,7 @@
 # Keeps a picture of every screen, light and dark, in app/screens. Needs a booted simulator and a debug build in app/build.
 set -eu
 cd "$(dirname "$0")"
-screens="today menu camera barcode label search describe exercise water weight meal day streaks milestones progress you
+screens="today menuHalf menu camera barcode label search describe exercise weight meal day streaks milestones progress you
   provider dailyGoal weightGoal personalDetails reminders export"
 mkdir -p screens
 xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/Tare.app

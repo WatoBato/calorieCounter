@@ -1,121 +1,176 @@
 import CalorieCore
-import Charts
 import SwiftUI
 
-/// Calories by day, a week or a month at a time. The numbers follow the days in view.
+/// The average and the bars of a week or a month, in the colours of the macros. The numbers follow the days in view.
 struct PeriodView: View {
     let log: IntakePages
-    /// Days in view.
+    /// Days in view, in whole weeks.
     let span: Int
     @Environment(AppModel.self) private var model
-    /// The left edge of the chart, in days from its start.
-    @State private var position: Double
+    /// The first week in view. Nil is the newest page.
+    @State private var first: Int?
 
-    init(log: IntakePages, span: Int) {
-        self.log = log
-        self.span = span
-        _position = State(initialValue: Double(log.bars.count - span))
-    }
-
-    /// The week that the chart is nearest to.
-    private var week: Int { Int(min(Double(log.pages.count - 1), max(0, (position / 7).rounded()))) }
+    private var week: Int { min(log.pages.count - 1, max(0, first ?? .max)) }
     private var page: IntakePages.Page { log.pages[week] }
 
     var body: some View {
-        if log.pages.isEmpty {
-            QuietLine("Nothing logged yet")
-        } else {
-            VStack(spacing: 18) {
-                header
-                chart
-                tiles
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Daily average calories").font(.system(size: 17, weight: .semibold)).foregroundStyle(.ink)
+                Spacer(minLength: 8)
+                if !log.pages.isEmpty {
+                    Text((noon(page.first)..<noon(page.last)).formatted(.interval.day().month(.abbreviated))).smallStyle().monospacedDigit()
+                }
             }
+            if log.pages.isEmpty {
+                QuietLine("Nothing logged yet")
+            } else {
+                average.contentTransition(.numericText()).animation(.snappy, value: page)
+                HStack(alignment: .top, spacing: 8) {
+                    scale
+                    chart
+                }
+                macros.contentTransition(.numericText()).animation(.snappy, value: page)
+            }
+        }
+        .lineLimit(1)
+    }
+
+    private var average: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(page.average?.kcal.whole ?? "–").bigNumberStyle(40).foregroundStyle(.ink)
+                Text("cal").font(.system(size: 15))
+                if let change {
+                    HStack(spacing: 2) {
+                        Image(systemName: change < 0 ? "arrow.down" : "arrow.up").font(.system(size: 12, weight: .bold))
+                        Text(abs(change).formatted(.percent.precision(.fractionLength(0)))).font(.system(size: 15, weight: .semibold))
+                    }
+                    .padding(.leading, 4)
+                }
+            }
+            if page.finished > 0, page.goalKcal != nil { Text("\(page.onGoal) of \(page.finished) days on goal").font(.system(size: 13)) }
+        }
+        .foregroundStyle(.muted).monospacedDigit()
+    }
+
+    /// Against the week or month before. Nil when either has no finished day, or when they are as good as equal.
+    private var change: Double? {
+        let before = week - span / 7
+        guard before >= 0, let now = page.average?.kcal, let then = log.pages[before].average?.kcal, then > 0 else { return nil }
+        let change = now / then - 1
+        return abs(change) < 0.005 ? nil : change
+    }
+
+    /// The averages, which also say what the colours in the bars mean.
+    private var macros: some View {
+        HStack(spacing: 0) {
+            macro(.protein, page.average?.protein, "Protein")
+            Spacer(minLength: 4)
+            macro(.carbs, page.average?.carbs, "Carbs")
+            Spacer(minLength: 4)
+            macro(.fat, page.average?.fat, "Fat")
         }
     }
 
-    private var header: some View {
-        HStack(alignment: .lastTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(page.average?.kcal.whole ?? "–").bigNumberStyle(48).foregroundStyle(.ink).minimumScaleFactor(0.5)
-                Text("calories a day")
-            }
-            Spacer()
-            Text((noon(page.first)..<noon(page.last)).formatted(.interval.day().month(.abbreviated)))
-                .monospacedDigit().minimumScaleFactor(0.7)
+    private func macro(_ icon: IconName, _ grams: Double?, _ name: LocalizedStringKey) -> some View {
+        HStack(spacing: 5) {
+            Icon(icon, size: 20).foregroundStyle(icon.color)
+            Text(grams.map { String(localized: "\($0.whole) g") } ?? "–").font(.system(size: 15, weight: .semibold)).monospacedDigit().foregroundStyle(.ink)
+            Text(name).smallStyle()
         }
-        .font(.system(size: 17)).foregroundStyle(.muted).lineLimit(1)
-        .contentTransition(.numericText())
-        .animation(.snappy, value: page)
     }
-
-    private var tiles: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                NumberTile(grams(page.average?.protein), "protein", icon: .protein)
-                NumberTile(grams(page.average?.carbs), "carbs", icon: .carbs)
-                NumberTile(grams(page.average?.fat), "fat", icon: .fat)
-            }
-            HStack(spacing: 10) {
-                NumberTile(String(localized: "\(page.logged) of \(span)"), "days logged")
-                NumberTile(daysOnGoal, "days on goal")
-            }
-        }
-        .contentTransition(.numericText())
-        .animation(.snappy, value: page)
-    }
-
-    private var daysOnGoal: String {
-        page.finished > 0 && page.goalKcal != nil ? String(localized: "\(page.onGoal) of \(page.finished)") : "–"
-    }
-
-    private func grams(_ grams: Double?) -> String { grams.map { String(localized: "\($0.whole) g") } ?? "–" }
 
     private func noon(_ day: Day) -> Date { day.noon(in: model.calendar) }
 
     // MARK: The chart
 
-    /// Only the days in view and one view to each side are drawn, so that years pan as smoothly as a month.
-    private var near: Range<Int> { max(0, week * 7 - span)..<min(log.bars.count, week * 7 + 2 * span) }
-    /// Every day of a week, and one day in each week of a month.
-    private var labelled: [Double] { near.filter { span == 7 || $0 % 7 == 3 }.map { Double($0) + 0.5 } }
-    private var top: Double { log.highestKcal * 1.16 }
+    /// Without the days below it.
+    private static let height = 170.0
+    private var top: Double { log.highestKcal * 1.06 }
 
-    private var chart: some View {
-        Chart {
-            ForEach(near, id: \.self) { index in bar(index) }
-            if let goal = page.goalKcal {
-                RuleMark(y: .value("Goal", Double(goal)))
-                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [3, 5]))
-                    .foregroundStyle(Color.muted)
-            }
-        }
-        .chartXScale(domain: 0...Double(log.bars.count))
-        .chartYScale(domain: 0...top)
-        .chartScrollableAxes(.horizontal)
-        .chartXVisibleDomain(length: Double(span))
-        .chartScrollPosition(x: $position)
-        .chartScrollTargetBehavior(.valueAligned(unit: 7.0))
-        .chartYAxis(.hidden)
-        .chartXAxis {
-            AxisMarks(values: labelled) { value in
-                AxisValueLabel(anchor: .top, collisionResolution: .disabled, verticalSpacing: 9) {
-                    if let x = value.as(Double.self) { Text(label(Int(x))).font(.system(size: 13)).foregroundStyle(.muted) }
-                }
-            }
-        }
-        .frame(height: 186)
+    /// Two or three round numbers from zero up.
+    private var steps: [Double] {
+        let step = [250.0, 500, 1000, 2000, 5000].first { top / $0 < 3.2 } ?? 10_000
+        return Array(stride(from: 0, through: top, by: step))
     }
 
-    /// Today is grey, as it is still open. A day with nothing logged is a stub.
-    private func bar(_ index: Int) -> some ChartContent {
-        let kcal = log.bars[index].kcal
-        let isToday = index == log.bars.count - 1
-        return BarMark(
-            x: .value("Day", Double(index) + 0.5), yStart: .value("Calories", 0.0), yEnd: .value("Calories", min(top, max(top / 32, kcal))),
-            width: .fixed(span == 7 ? 30 : 7)
-        )
-        .foregroundStyle(kcal == 0 ? Color.track : isToday ? Color.mid : Color.ink)
-        .cornerRadius(kcal == 0 ? 2.5 : span == 7 ? 7 : 3.5)
+    private var scale: some View {
+        ZStack(alignment: .topTrailing) {
+            ForEach(steps, id: \.self) { step in
+                Text(step.whole).font(.system(size: 12)).monospacedDigit().foregroundStyle(.muted).fixedSize()
+                    .frame(height: 16).offset(y: y(step) - 8)
+            }
+        }
+        .frame(height: Self.height, alignment: .top)
+    }
+
+    /// Our own bars in a scroll view. Swift Charts can lose the place it starts at, and then shows none.
+    private var chart: some View {
+        ScrollView(.horizontal) {
+            LazyHStack(spacing: 0) {
+                ForEach(0..<log.bars.count / 7, id: \.self) { week in
+                    HStack(spacing: 0) { ForEach(week * 7..<week * 7 + 7, id: \.self) { column($0) } }
+                        .containerRelativeFrame(.horizontal, count: span / 7, spacing: 0)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.viewAligned)
+        .scrollPosition(id: $first, anchor: .leading)
+        .defaultScrollAnchor(.trailing)
+        .scrollIndicators(.hidden)
+        .frame(height: Self.height + 26)
+        .background(alignment: .top) { ForEach(steps, id: \.self) { line(at: $0, .line, StrokeStyle(lineWidth: 1)) } }
+        .overlay(alignment: .top) {
+            if let goal = page.goalKcal {
+                line(at: Double(goal), .muted, StrokeStyle(lineWidth: 1.5, dash: [3, 5])).allowsHitTesting(false).animation(.snappy, value: goal)
+            }
+        }
+    }
+
+    private func y(_ kcal: Double) -> Double { Self.height * (1 - kcal / top) }
+
+    private func line(at kcal: Double, _ color: Color, _ style: StrokeStyle) -> some View {
+        GeometryReader { space in
+            Path { $0.addLines([.zero, CGPoint(x: space.size.width, y: 0)]) }.stroke(color, style: style)
+        }
+        .frame(height: 1).offset(y: y(kcal))
+    }
+
+    /// A day: its bar, and its name. A month names one day of each week.
+    private func column(_ index: Int) -> some View {
+        VStack(spacing: 8) {
+            bar(index).frame(height: Self.height, alignment: .bottom)
+            Text(span == 7 || index % 7 == 3 ? label(index) : "").font(.system(size: 13)).foregroundStyle(.muted).fixedSize().frame(width: 0, height: 18)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    /// Fat, carbs and protein from the bottom up. Today is paler, as it is still open. A day with nothing logged is a stub.
+    private func bar(_ index: Int) -> some View {
+        let day = log.bars[index]
+        let points = Self.height / max(top, day.kcal, 1)
+        let (protein, carbs, fat) = (day.proteinKcal * points, day.carbsKcal * points, day.fatKcal * points)
+        let corner = span == 7 ? 6.0 : 2.5
+        return VStack(spacing: 0) {
+            if protein + carbs + fat > 0 {
+                part(protein, .protein, isTop: true)
+                part(carbs, .carbs, isTop: protein <= 0)
+                part(fat, .fat, isTop: protein + carbs <= 0)
+            } else {
+                // Nothing logged, or only food that says nothing of its macros, such as a beer.
+                part(max(4, day.kcal * points), day.kcal > 0 ? .mid : .track, isTop: true)
+            }
+        }
+        .frame(width: span == 7 ? 28 : 6)
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: corner, topTrailingRadius: corner))
+        .opacity(index == log.bars.count - 1 ? 0.5 : 1)
+    }
+
+    /// One colour of a bar, with a thin gap to the one above it.
+    private func part(_ height: Double, _ color: Color, isTop: Bool) -> some View {
+        color.padding(.top, isTop ? 0 : min(1.5, height)).frame(height: height)
     }
 
     private func label(_ index: Int) -> String {

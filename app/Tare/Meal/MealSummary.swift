@@ -68,7 +68,7 @@ struct MealSummary: View {
 
     private func macro(_ icon: IconName, _ grams: Double, _ name: LocalizedStringKey) -> some View {
         HStack(spacing: 5) {
-            Icon(icon, size: 24).padding(.trailing, 3)
+            Icon(icon, size: 24).foregroundStyle(icon.color).padding(.trailing, 3)
             Text("\(grams.whole) g").font(.system(size: 17, weight: .semibold)).monospacedDigit().contentTransition(.numericText())
             Text(name).font(.system(size: 15)).foregroundStyle(.muted)
         }

@@ -49,7 +49,6 @@ struct RootView: View {
                 switch panel {
                 case .describe: DescribeView()
                 case .exercise: ExerciseView()
-                case .water: WaterView()
                 case .weight: WeightView()
                 }
             }

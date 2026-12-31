@@ -3,45 +3,23 @@ import SwiftUI
 
 // What the camera and the photo library both show over a picture of food.
 
-/// What the user can tell about the food: four chips, and a line for a note.
-struct MealFields: View {
+/// Opens what the user can tell about the food: place, container, size and weight. White once something is filled in.
+struct DetailsButton: View {
     @Binding var request: MealRequest
-    let showsNote: Bool
-    @State private var field: DetailsView.Field?
+    @State private var isOpen = false
+
+    private var isFilled: Bool { !request.place.isEmpty || request.vessel != nil || !request.dimensions.isEmpty || request.knownGrams != nil }
 
     var body: some View {
-        GlassEffectContainer(spacing: 8) {
-            VStack(spacing: 10) {
-                if showsNote { GlassField("Add a note", text: $request.note) }
-                HStack(spacing: 10) {
-                    chip(.pin, request.place.isEmpty ? Text("Place") : Text(request.place), opens: .place)
-                    ContainerMenu(vessel: $request.vessel) { face(.bowl, Text(request.vessel?.name ?? "Container")) }
-                        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 22))
-                    chip(.ruler, request.dimensions.isEmpty ? Text("Size") : Text(request.dimensions), opens: .size)
-                    chip(.scale, request.knownGrams.map { Text("\($0.whole) g") } ?? Text("Weight"), opens: .weight)
+        RoundButton(.tune, size: 52) { isOpen = true }
+            .overlay {
+                if isFilled {
+                    Icon(.tune, size: 21).foregroundStyle(.onInk).frame(width: 52, height: 52).background(.ink, in: .circle).allowsHitTesting(false)
                 }
             }
-        }
-        .padding(.horizontal, 20)
-        .environment(\.colorScheme, .dark)
-        .sheet(item: $field) { DetailsView(request: $request, focus: $0) }
-    }
-
-    private func chip(_ icon: IconName, _ text: Text, opens target: DetailsView.Field) -> some View {
-        Button { field = target } label: { face(icon, text) }
-            .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 22))
-    }
-
-    private func face(_ icon: IconName, _ text: Text) -> some View {
-        VStack(spacing: 4) {
-            Icon(icon, size: 21)
-            text.font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.85)
-        }
-        .foregroundStyle(.ink)
-        .padding(.horizontal, 6)
-        .frame(maxWidth: .infinity).frame(height: 64)
-        .contentShape(.rect(cornerRadius: 22))
+            .foregroundStyle(.ink)
+            .sheet(isPresented: $isOpen) { DetailsView(request: $request) }
+            .environment(\.colorScheme, .dark)
     }
 }
 

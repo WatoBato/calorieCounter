@@ -96,7 +96,6 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     diary.about.settings.provider = .routine
     diary.log(food(300, days: -20))
     diary.log(food(400))
-    diary.log(Water(date: noon, ml: 350, calendar: calendar))
     diary.log(WeightEntry(date: noon, kg: 66, calendar: calendar))
     try store.save(diary, replacing: Diary())
     #expect(try store.load() == diary)
@@ -192,4 +191,16 @@ private func folder() -> URL { FileManager.default.temporaryDirectory.appendingP
     let counter = MealCounter(.routine(client))
     await #expect(throws: ModelError.rateLimited(retryAfter: 864_000)) { try await counter.work(on: queue.inHand[0], now: noon.addingTimeInterval(60)) }
     await #expect(throws: ModelError.badAnswer("The routine did not answer.")) { try await counter.work(on: queue.inHand[0], now: noon.addingTimeInterval(1900)) }
+}
+
+@Test func aDayFromBeforeWaterWasDroppedStillOpens() throws {
+    var diary = Diary()
+    diary.setPlan(plan(2000), profile: nil, today: today)
+    diary.log(food(400))
+    var record = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(diary[today])) as? [String: Any])
+    record["water"] = [["id": UUID().uuidString, "date": 0, "day": ["number": today.number], "ml": 350]]
+    #expect(try JSONDecoder().decode(DayRecord.self, from: JSONSerialization.data(withJSONObject: record)) == diary[today])
+    var old = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(plan(2000))) as? [String: Any])
+    old["waterMl"] = 1600
+    #expect(try JSONDecoder().decode(GoalPlan.self, from: JSONSerialization.data(withJSONObject: old)) == plan(2000))
 }

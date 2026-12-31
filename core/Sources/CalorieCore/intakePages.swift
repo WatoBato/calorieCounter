@@ -7,6 +7,18 @@ public struct IntakePages: Sendable {
         public let day: Day
         /// Zero when nothing was logged.
         public let kcal: Double
+        /// The calories by where they come from. They add up to `kcal`, and are zero when the food says nothing of its macros.
+        public let proteinKcal: Double
+        public let carbsKcal: Double
+        public let fatKcal: Double
+
+        init(_ intake: IntakeHistory.Day) {
+            day = intake.day
+            kcal = intake.total?.kcal ?? 0
+            let sum = intake.proteinKcal + intake.carbsKcal + intake.fatKcal
+            let scale = sum > 0 ? kcal / sum : 0
+            (proteinKcal, carbsKcal, fatKcal) = (intake.proteinKcal * scale, intake.carbsKcal * scale, intake.fatKcal * scale)
+        }
     }
 
     /// What is in view with the chart at rest.
@@ -39,7 +51,7 @@ public struct IntakePages: Sendable {
         let weeks = max(span / 7, (today.number - firstLogged.number) / 7 + 1)
         let days = diary.intake.days(from: today.adding(1 - 7 * weeks), through: today)
         let onGoal = diary.daysOnGoal(calendar: calendar)
-        let bars = days.map { Bar(day: $0.day, kcal: $0.total?.kcal ?? 0) }
+        let bars = days.map(Bar.init)
         self.bars = bars
         pages = stride(from: 0, through: days.count - span, by: 7).map { start in
             let part = days[start..<start + span]

@@ -1,6 +1,47 @@
 import CalorieCore
 import SwiftUI
 
+/// A card of its own for each food on Today: the picture fills the left side, and the words stand beside it.
+private struct MealCard<Corner: View, Details: View>: View {
+    let title: String
+    let photo: String?
+    let origin: LoggedMeal.Origin
+    @ViewBuilder let corner: Corner
+    @ViewBuilder let details: Details
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Color.track
+                .overlay {
+                    if let image = photo.flatMap({ model.thumbnail($0) }) {
+                        Image(uiImage: image).resizable().scaledToFill()
+                    } else {
+                        Icon(origin.icon, size: 34).foregroundStyle(.muted)
+                    }
+                }
+                .frame(width: 112)
+                .clipped()
+            VStack(alignment: .leading, spacing: 7) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(title).font(.system(size: 17, weight: .medium)).lineLimit(2)
+                    Spacer(minLength: 0)
+                    corner
+                }
+                details
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 16).padding(.vertical, 14)
+        }
+        .foregroundStyle(.ink)
+        .frame(minHeight: 112)
+        .fixedSize(horizontal: false, vertical: true)
+        .background(.card)
+        .clipShape(.rect(cornerRadius: 26))
+        .contentShape([.interaction, .contextMenuPreview], .rect(cornerRadius: 26))
+    }
+}
+
 /// A meal in the diary. Tap to open it, hold for more.
 struct MealRow: View {
     let meal: LoggedMeal
@@ -14,17 +55,19 @@ struct MealRow: View {
         // The user's correction, until the AI has worked it in.
         let change = model.queue.meals.first { $0.id == meal.id }
         NavigationLink(value: Route.meal(meal.id)) {
-            FoodRow(meal.meal.title, detail: change?.problem, nutrients: meal.meal.total, photo: meal.photo, origin: meal.origin) {
-                VStack(alignment: .trailing, spacing: 1) {
+            MealCard(title: meal.meal.title, photo: meal.photo, origin: meal.origin) {
+                Text(meal.date, format: .dateTime.hour().minute()).smallStyle().fixedSize()
+            } details: {
+                HStack(spacing: 8) {
+                    Text("\(Text(meal.meal.total.kcal.whole).font(.system(size: 20, weight: .bold))) \(Text("calories").foregroundStyle(.muted))")
+                        .font(.system(size: 15)).monospacedDigit()
                     if let change, change.problem == nil {
-                        if isPaused, change.relayId == nil { Icon(.clock, size: 21) } else { TurningRing() }
-                    } else {
-                        Text(meal.meal.total.kcal.whole).font(.system(size: 17, weight: .semibold)).monospacedDigit()
+                        if isPaused, change.relayId == nil { Icon(.clock, size: 18) } else { TurningRing().scaleEffect(0.8) }
                     }
-                    Text(meal.date, format: .dateTime.hour().minute()).smallStyle()
                 }
+                if let problem = change?.problem { Text(problem).smallStyle().lineLimit(2) }
+                MacroLine(meal.meal.total, size: 15)
             }
-            .multilineTextAlignment(.leading)
         }
         .buttonStyle(.plain)
         .contextMenu {
@@ -63,7 +106,7 @@ struct WaitingRow: View {
     private var isWaiting: Bool { isPaused && meal.relayId == nil }
 
     var body: some View {
-        HStack(spacing: 13) {
+        Group {
             Menu {
                 if isWaiting || meal.problem != nil, model.hasProvider { RowAction("Try again", .repeat) { model.retry() } }
                 RowAction("Type it in", .pencil) {
@@ -72,13 +115,16 @@ struct WaitingRow: View {
                 }
                 RowAction("Delete", .trash, role: .destructive) { isDeleting = true }
             } label: {
-                FoodRow(title, detail: detail, photo: AppModel.photoName(meal.id), origin: meal.request.photos.isEmpty ? .describe : .photo) {
+                MealCard(title: title, photo: AppModel.photoName(meal.id), origin: meal.request.photos.isEmpty ? .describe : .photo) {
                     if meal.problem == nil { state }
+                } details: {
+                    Text(detail).font(.system(size: 15)).foregroundStyle(.muted).lineLimit(3)
+                    // Room for the button, which lies over the card so that it is not part of the menu.
+                    if meal.problem != nil { mainButton.hidden() }
                 }
-                .multilineTextAlignment(.leading)
             }
             .buttonStyle(.plain)
-            if meal.problem != nil { mainButton }
+            .overlay(alignment: .bottomTrailing) { if meal.problem != nil { mainButton.padding(14) } }
         }
         .confirmationDialog("Delete this meal?", isPresented: $isDeleting, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { model.drop(meal) }
@@ -104,9 +150,9 @@ struct WaitingRow: View {
     @ViewBuilder private var state: some View {
         if isWaiting, let until = model.queue.pausedUntil {
             let time = Date.FormatStyle.dateTime.hour().minute()
-            VStack(alignment: .trailing, spacing: 1) {
-                Icon(.clock, size: 21)
-                Text(until, format: model.calendar.isDate(until, inSameDayAs: model.now) ? time : time.weekday()).smallStyle()
+            HStack(spacing: 4) {
+                Icon(.clock, size: 16).foregroundStyle(.muted)
+                Text(until, format: model.calendar.isDate(until, inSameDayAs: model.now) ? time : time.weekday()).smallStyle().fixedSize()
             }
         } else {
             TurningRing()

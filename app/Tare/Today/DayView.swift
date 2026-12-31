@@ -1,7 +1,7 @@
 import CalorieCore
 import SwiftUI
 
-/// The rest of a day: other nutrients, water, steps, exercise and the health score.
+/// The rest of a day: other nutrients, steps, exercise and the health score.
 struct DayView: View {
     let day: Day
     @Environment(AppModel.self) private var model
@@ -13,7 +13,6 @@ struct DayView: View {
         ScrollView {
             VStack(spacing: 20) {
                 if record.hasFood { nutrients }
-                water
                 if record.steps != nil || !record.exercises.isEmpty { activity }
                 credits
                 if let score = plan.flatMap({ record.healthScore(minimumKcal: $0.minimumKcal) }) { health(score) }
@@ -53,39 +52,6 @@ struct DayView: View {
     /// "18 / 30 g", or "18 g" without a goal.
     private func figures(_ amount: Double, of goal: Double?, _ unit: String) -> String {
         goal.map { "\(amount.whole) / \($0.whole) \(unit)" } ?? "\(amount.whole) \(unit)"
-    }
-
-    private var water: some View {
-        RowGroup {
-            HStack(spacing: 12) {
-                Icon(.water)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Water").font(.system(size: 17))
-                    Text(waterText).smallStyle().monospacedDigit().contentTransition(.numericText())
-                }
-                Spacer(minLength: 0)
-                if !record.water.isEmpty {
-                    waterButton(Image(systemName: "minus").font(.system(size: 17, weight: .medium))) { model.removeLastWater(on: day) }
-                }
-                waterButton(Icon(.plus, size: 20)) {
-                    // The sheet logs on the day that Today shows, which moves on at midnight.
-                    model.shownDay = day
-                    model.panel = .water
-                }
-            }
-            .foregroundStyle(.ink)
-            .frame(minHeight: 68)
-        }
-    }
-
-    private var waterText: String {
-        let isUs = model.settings.units == .us
-        func shown(_ ml: Double) -> Double { isUs ? Water.flOz(ml: ml) : ml }
-        return figures(shown(record.waterMl), of: plan.map { shown(Double($0.waterMl)) }, isUs ? "fl oz" : "ml")
-    }
-
-    private func waterButton(_ icon: some View, action: @escaping () -> Void) -> some View {
-        Button(action: action) { icon.frame(width: 44, height: 44).background(.track, in: .circle).contentShape(.circle) }.buttonStyle(.plain)
     }
 
     private var activity: some View {

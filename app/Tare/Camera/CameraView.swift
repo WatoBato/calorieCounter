@@ -82,7 +82,9 @@ struct CameraView: View {
         VStack(spacing: 0) {
             topBar
             Spacer(minLength: 0)
-            if mode == .photo { MealFields(request: $request, showsNote: shot != nil).padding(.bottom, 32) }
+            if shot != nil {
+                GlassField("Add a note", text: $request.note).padding(.horizontal, 20).padding(.bottom, 28).environment(\.colorScheme, .dark)
+            }
             VStack(spacing: 12) {
                 Group { if mode == .barcode { typing } else { shutterRow } }.padding(.horizontal, 32).frame(height: 76)
                 modeSwitch
@@ -117,6 +119,7 @@ struct CameraView: View {
             if shot == nil {
                 RoundButton(.photos, size: 52) { showsLibrary = true }.foregroundStyle(.ink).frame(maxWidth: .infinity, alignment: .leading)
             }
+            if mode == .photo, !camera.isRefused || shot != nil { DetailsButton(request: $request).frame(maxWidth: .infinity, alignment: .trailing) }
         }
     }
 
