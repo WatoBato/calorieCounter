@@ -27,7 +27,7 @@ BUNDLE_ID = your.own.id
 RELAY_URL = https:/$()/your-relay.example.com
 ```
 
-The relay is only for the Claude routine. With an API key, leave that line out. Then open You, AI Provider.
+The relay is only for the Claude routine. Leave that line out to use ours, at `api.transbay.dev/tare`. Then open You, AI Provider.
 
 ## Try the engine
 

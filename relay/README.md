@@ -28,4 +28,4 @@ go test ./... && go run .
 | `MONTHLY_BUDGET_DOLLARS` | `0.40` | It adds up its own cost at Railway's prices. It answers 429 from 5 cents below this sum, and stops listening until the next month once it is spent |
 | `PORT` | `8080` | |
 
-On Railway: set the root folder to `relay`, add a 0.5 GB volume at `/data`, and turn on Serverless so that it sleeps. Then put its address in `app/Config/Local.xcconfig` as `RELAY_URL`.
+On Railway: set the root folder to `relay`, add a 0.5 GB volume at `/data`, and turn on Serverless so that it sleeps. Then put its address in `app/Config/Local.xcconfig` as `RELAY_URL`. The app comes set to ours, `https://api.transbay.dev/tare`, which the transbay.dev server passes on to it.
